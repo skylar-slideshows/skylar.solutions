@@ -28,11 +28,12 @@ HEADER_BODY = 2.54                    # plastic body of the ring's 1x04 header
 RING_Z = SOCKET_TOP + HEADER_BODY     # ring board underside
 KNOB_SCALE = 0.85                     # knob size relative to the 11.6 mm Sifam-style first version
 KNOB_H = 15.22 * KNOB_SCALE           # knob body height; the encoder shafts are cut to fit under it
-LEVER_IN_CAP = 5.0                    # how far the fader lever reaches into its cap
+CAP_SCALE = 0.6                       # fader caps at 60% of their original 9 x 20 x 10 mm
+LEVER_IN_CAP = 5.0 * CAP_SCALE        # how far the fader lever reaches into its cap
 
 MASK_GREEN, COPPER_GREEN = (58, 89, 78), (86, 125, 90)   # same as the analog cards
 ANODIZED = (34, 34, 38)
-SILK_WHITE, SILK_GREY = (238, 238, 232), (74, 74, 74)
+SILK_WHITE, SILK_GREY = (206, 208, 212), (74, 74, 74)     # markings are engraved: bare aluminium
 LED_WHITE = (236, 236, 230)
 P48_LED = (51.24 * 25.4 / 72, 500 - 174.50 * 25.4 / 72)   # +48 V LED hole, panel mm (y up), from the silkscreen art
 KNOB, KNOB_GROOVE, KNOB_TOP = (34, 34, 37), (22, 22, 24), (240, 240, 236)
@@ -224,18 +225,19 @@ def nidec_switch(m, cap_top):
 
 
 def fader_cap(m, z0):
-    """Narrow brushed-aluminium fader cap, 9 mm across the slot and 20 mm along it. Its top
-    rises at the two ends of its length and dips to its lowest point across the middle,
-    with a few fine ribs on the slopes."""
-    W, L, H = 9.0, 20.0, 10.0
-    yv, depth = L / 2 - 1.4, 2.2
-    prof = [(-L / 2, 0.0), (L / 2, 0.0), (L / 2 - 0.3, H - 0.6), (L / 2 - 0.55, H - 0.12), (L / 2 - 0.95, H)]
+    """Narrow brushed-aluminium fader cap, 5.4 mm across the slot and 12 mm along it (60% of
+    the original 9 x 20 mm). Its top rises at the two ends of its length and dips to its
+    lowest point across the middle, with a few fine ribs on the slopes."""
+    k_ = CAP_SCALE
+    W, L, H = 9.0 * k_, 20.0 * k_, 10.0 * k_
+    yv, depth = L / 2 - 1.4 * k_, 2.2 * k_
+    prof = [(-L / 2, 0.0), (L / 2, 0.0), (L / 2 - 0.3 * k_, H - 0.6 * k_), (L / 2 - 0.55 * k_, H - 0.12 * k_), (L / 2 - 0.95 * k_, H)]
     n = 16
     for k in range(n + 1):
         y = yv - 2 * yv * k / n
-        rib = 0.1 if k in (2, 4, 12, 14) else 0.0
+        rib = 0.1 * k_ if k in (2, 4, 12, 14) else 0.0
         prof.append((y, H - depth * (1 - (y / yv) ** 2) + rib))
-    prof += [(-(L / 2 - 0.95), H), (-(L / 2 - 0.55), H - 0.12), (-(L / 2 - 0.3), H - 0.6)]
+    prof += [(-(L / 2 - 0.95 * k_), H), (-(L / 2 - 0.55 * k_), H - 0.12 * k_), (-(L / 2 - 0.3 * k_), H - 0.6 * k_)]
     e = extrude(prof, [], -W / 2, W / 2, colour_index(m, FADER_CAP))
     e.pos = [(w, u, v + z0) for u, v, w in e.pos]          # profile (y, z), run across the slot (x)
     e.nrm = [(w, u, v) for u, v, w in e.nrm]

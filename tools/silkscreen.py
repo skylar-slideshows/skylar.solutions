@@ -22,7 +22,9 @@ ARIAL_BOLD.update({".": 278, ":": 333, "/": 278, "-": 333, "+": 584, "\u2212": 5
 
 def _styles(svg):
     """Each class's declarations, from the art's own <style> block."""
-    css = re.search(r"<style>(.*?)</style>", svg, re.S).group(1)
+    found = re.search(r"<style[^>]*>(.*?)</style>", svg, re.S)
+    if not found: return {}                  # styling may all be attributes (as in engraving exports)
+    css = found.group(1)
     props = {}
     for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
         decl = {k.strip(): v.strip() for k, v in (d.split(":", 1) for d in body.split(";") if ":" in d)}
@@ -39,8 +41,9 @@ def _colour(v):
     return "grey" if v.lower() in ("#4a4a4a",) else "white"
 
 
-def _path_loops(d):
-    """Subpaths of an SVG path's d attribute, flattened to closed point lists."""
+def _path_loops(d, unit=1.0):
+    """Subpaths of an SVG path's d attribute, flattened to closed point lists (unit: mm per
+    drawing unit, so curves get about one segment per 0.2 mm)."""
     toks = re.findall(r"[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?", d)
     loops, cur, i = [], [], 0
     x = y = sx = sy = 0.0
@@ -52,6 +55,8 @@ def _path_loops(d):
         return v
 
     def bez(pts, n):
+        span = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)) * unit
+        n = max(2, min(n, int(math.ceil(span / 0.2))))
         out = []
         for k in range(1, n + 1):
             t = k / n
@@ -135,6 +140,12 @@ def parse_all(path):
     root = ET.fromstring(raw.encode("utf-8"))
     NS = "{http://www.w3.org/2000/svg}"
     W, H = [float(v) for v in root.get("viewBox").replace(",", " ").split()[2:4]]
+    # mm per drawing unit: from the canvas width when it carries units, else points
+    # (Illustrator's default, as in the earlier exports)
+    unit = PT
+    m_w = re.match(r"\s*([\d.]+)\s*(mm|cm|in|pt)\s*$", root.get("width") or "")
+    if m_w:
+        unit = float(m_w.group(1)) * {"mm": 1.0, "cm": 10.0, "in": 25.4, "pt": 25.4 / 72}[m_w.group(2)] / W
     INHERITED = ("fill", "stroke", "stroke-width", "font-size", "font-weight", "font-family", "text-anchor")
     texts, boxes, lines, shapes = [], [], [], []
 
@@ -156,7 +167,8 @@ def parse_all(path):
         return -0.5 <= x <= W + 0.5 and -0.5 <= y <= H + 0.5
 
     def walk(el, parent, ox, oy):
-        if "REFERENCE" in (el.get("id") or "").upper(): return
+        ident = (el.get("id") or "").upper()
+        if "REFERENCE" in ident or "DO_NOT" in ident or "ALIGN_ONLY" in ident: return
         p = props(el, parent)
         if p.get("display") == "none": return
         dx, dy = shift(el); ox, oy = ox + dx, oy + dy
@@ -173,26 +185,26 @@ def parse_all(path):
                 size = _num(p.get("font-size", "12"))
                 adv = sum(ARIAL_BOLD.get(c, 556) for c in text) / 1000 * size
                 x -= {"middle": adv / 2, "end": adv}.get(p.get("text-anchor", "start"), 0.0)
-                texts.append({"x": x * PT, "y": y * PT, "size": size * PT, "text": text, "id": el.get("id", ""),
+                texts.append({"x": x * unit, "y": y * unit, "size": size * unit, "text": text, "id": el.get("id", ""),
                               "colour": None if fill == "none" else _colour(fill),     # None: outline only
-                              "stroke": sw * PT, "width": sum(ARIAL_BOLD.get(c, 556) for c in text) / 1000 * size * PT})
+                              "stroke": sw * unit, "width": sum(ARIAL_BOLD.get(c, 556) for c in text) / 1000 * size * unit})
             return
         if tag == "rect":
             x, y = ox + float(el.get("x", 0)), oy + float(el.get("y", 0))
             if on_board(x, y):
                 filled = fill != "none" and stroke == "none"
-                boxes.append({"x": x * PT, "y": y * PT, "w": float(el.get("width")) * PT, "h": float(el.get("height")) * PT,
-                              "r": float(el.get("rx", 0) or 0) * PT, "kind": "fill" if filled else "outline",
-                              "stroke": 0.0 if filled else sw * PT})
+                boxes.append({"x": x * unit, "y": y * unit, "w": float(el.get("width")) * unit, "h": float(el.get("height")) * unit,
+                              "r": float(el.get("rx", 0) or 0) * unit, "kind": "fill" if filled else "outline",
+                              "stroke": 0.0 if filled else sw * unit})
         elif tag == "path" and fill != "none":
-            loops = [[(ox + px, oy + py) for px, py in l] for l in _path_loops(el.get("d", ""))]
+            loops = [[(ox + px, oy + py) for px, py in l] for l in _path_loops(el.get("d", ""), unit)]
             if loops and on_board(*loops[0][0]):
-                shapes.append({"loops": [[(px * PT, py * PT) for px, py in l] for l in loops], "colour": _colour(fill)})
+                shapes.append({"loops": [[(px * unit, py * unit) for px, py in l] for l in loops], "colour": _colour(fill)})
         elif tag == "line":
             x1, y1 = ox + float(el.get("x1", 0)), oy + float(el.get("y1", 0))
             x2, y2 = ox + float(el.get("x2", 0)), oy + float(el.get("y2", 0))
             if on_board(x1, y1) and on_board(x2, y2):
-                lines.append({"x1": x1 * PT, "y1": y1 * PT, "x2": x2 * PT, "y2": y2 * PT, "stroke": sw * PT})
+                lines.append({"x1": x1 * unit, "y1": y1 * unit, "x2": x2 * unit, "y2": y2 * unit, "stroke": sw * unit})
         for child in el: walk(child, p, ox, oy)
 
     walk(root, {}, 0.0, 0.0)

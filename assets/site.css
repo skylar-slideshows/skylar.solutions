@@ -2139,3 +2139,28 @@ h1, h2, h3, h4,
   opacity: 0.85;
 }
 .sf-silk-line-text { fill: none; stroke: #eeeee8; }
+.sf-silk-engrave { fill: #ced0d4; }
+
+/* Measured results (analog section) */
+.results-table-wrap { overflow-x: auto; margin: 1.1rem 0 0.9rem; }
+.results-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.45; }
+.results-table th, .results-table td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); }
+.results-table thead th { font-family: var(--font-display, var(--font)); font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--accent-line); white-space: nowrap; }
+.results-table tbody th { font-weight: 600; color: var(--ink); min-width: 12rem; }
+.results-table td { color: var(--ink-soft); }
+.results-table td:nth-child(2) { color: var(--ink); font-weight: 600; min-width: 9rem; }
+.results-note { color: var(--ink-soft); max-width: 52rem; }
+.results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; margin-top: 1.2rem; }
+.results-grid figure { margin: 0; }
+.results-grid img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.results-grid figcaption { margin-top: 0.45rem; font-size: 0.85rem; line-height: 1.45; color: var(--ink-soft); }
+
+/* Live channel screens on the control surface */
+.sf-screen-canvas { display: block; width: 100%; height: 100%; image-rendering: auto; }
+.surface__stage { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; justify-content: center; }
+.surface__stage > .surface__window { flex: 1 1 22rem; }
+.surface__monitor { position: sticky; top: 1.25rem; flex: 0 1 480px; display: grid; justify-items: center; gap: 0.5rem; }
+.surface__monitor-screen { display: block; width: min(100%, 480px); height: auto; aspect-ratio: 1; image-rendering: pixelated;
+  background: #000; border: 8px solid #141418; border-radius: 10px; box-shadow: 0 10px 30px -12px var(--shadow); }
+.surface__monitor-label { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .surface__monitor { position: static; flex-basis: 100%; } .surface__monitor-screen { width: min(100%, 360px); } }

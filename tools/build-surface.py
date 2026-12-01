@@ -61,6 +61,32 @@ def chain(paths, tol=0.01):
     return loops
 
 
+def path_data(loops):
+    """Compact SVG path data for filled outlines: 0.01 mm grid, relative steps, short numbers."""
+    def num(v):
+        t = f"{v:.2f}".rstrip("0").rstrip(".")
+        if t.startswith("0."): t = t[1:]
+        elif t.startswith("-0."): t = "-" + t[2:]
+        return t if t not in ("", "-", "-0") else "0"
+    def join(tokens):
+        out = ""
+        for t in tokens:
+            if out and not t.startswith("-") and not (t.startswith(".") and "." in out.split(" ")[-1].split("-")[-1]):
+                out += " "
+            out += t
+        return out
+    res = []
+    for loop in loops:
+        q = [(round(x * 100), round(y * 100)) for x, y in loop]
+        steps, prev = [], q[0]
+        for x, y in q[1:]:
+            if (x, y) != prev:
+                steps += [num((x - prev[0]) / 100), num((y - prev[1]) / 100)]
+                prev = (x, y)
+        res.append("M" + join([num(q[0][0] / 100), num(q[0][1] / 100)]) + "l" + join(steps) + "z")
+    return "".join(res)
+
+
 def svg_path(loop):
     """Strip-local SVG coordinates: x as drawn, y measured down from the top of the strip."""
     return "M" + "L".join(f"{x:.2f} {PANEL_H - y:.2f}" for x, y in loop) + "Z"
@@ -113,19 +139,25 @@ def main(dxf, ctl_parts_path, fad_parts_path, out):
         "rings": rings,
         "buttons": buttons,
         "leds": [[round(x, 2), round(PANEL_H - y, 2), role(x, PANEL_H - y, LED_ROLES)] for x, y, r in L["LED"]["circles"]],
-        "display": {"d": svg_path(display), "x": round(min(dxs), 2), "y": round(min(dys), 2)},
+        "display": {"d": svg_path(display), "x": round(min(dxs), 2), "y": round(min(dys), 2),
+                    "w": round(max(dxs) - min(dxs), 2), "h": round(max(dys) - min(dys), 2)},
         "fader": svg_path(chain(L["FADER"]["paths"])[0]),
         "faderX": 18.15, "faderTravel": [0.62, 0.48, 0.74, 0.55],
         "screws": [[round(x, 2), round(PANEL_H - y, 2), round(r, 2)]
                    for name in ("CHASSIS_SCREW", "FADER_SCREW", "PCB_MOUNT") for x, y, r in L[name]["circles"]],
     }
     import silkscreen
-    texts, boxes, lines = silkscreen.parse(__file__.rsplit("/", 1)[0] + "/faceplate-silkscreen.svg")
+    texts, boxes, lines, shapes = silkscreen.parse_all(__file__.rsplit("/", 1)[0] + "/faceplate-silkscreen.svg")
     data["silk"] = {"texts": [[round(t["x"], 3), round(t["y"], 3), round(t["size"], 3), t["colour"], t["text"], round(t["stroke"], 3)] for t in texts],
                     "lines": [[round(l["x1"], 3), round(l["y1"], 3), round(l["x2"], 3), round(l["y2"], 3), round(l["stroke"], 3)] for l in lines],
+                    "shapes": [path_data(sh["loops"]) for sh in shapes],
                     "boxes": [[round(b["x"], 3), round(b["y"], 3), round(b["w"], 3), round(b["h"], 3), round(b["r"], 3), b["kind"],
                                round(b["stroke"], 3)] for b in boxes]}
-    js = open(__file__.rsplit("/", 1)[0] + "/surface.template.js").read().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
+    here = __file__.rsplit("/", 1)[0]
+    # the channel screens: a port of the firmware's display code (screen.template.js) and its fonts
+    screen = open(here + "/screen.template.js").read().replace("/*FONTS*/null", open(here + "/screen-fonts.json").read().strip())
+    screen = screen.replace('if (typeof module !== "undefined") module.exports = DigilogScreen;', "")
+    js = screen + "\n" + open(here + "/surface.template.js").read().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
     open(out, "w").write(js)
     print(f"{out}: {len(enc)} knobs, {len(buttons)} buttons, {len(data['leds'])} LEDs per strip; {len(js) // 1024} KB")
 

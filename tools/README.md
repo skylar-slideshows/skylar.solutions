@@ -57,6 +57,33 @@ motor faders, screwed to the panel's underside, with narrow silver caps. The TL2
 amount as the Nidec caps, and the 3 mm LEDs go up on longer leads until they
 sit flush with the panel.
 
+## Channel screens on the interactive surface
+
+The strips' 240 x 240 screens are drawn by `screen.template.js`, a port of the bucket
+firmware's display code (ui/ui_render.c, ui/channel_screen.c and channel_screen.h: the
+row renderer, layout, EQ graph, sends bars and compressor meter, in the firmware's 32-bit
+float arithmetic) with its bitmap fonts, and the laws, text formats and gestures of
+digilog_screen_behaviour.md (knob_control.c, button_control.c, channel_display.c).
+`build-surface.py` puts it, with the fonts, at the top of `assets/surface.js`.
+
+    python3 tools/extract-screen-fonts.py BucketController_FINAL tools/screen-fonts.json
+    node tools/check-screens.js OUT_DIR      # renders the 23 reference states as raw RGBA
+
+Against the firmware's 23 reference renders (4 bits per channel), the port matches every
+pixel except 7 on each shaped EQ curve, where C's tanhf/expf round differently by one unit.
+
+## Panel engraving (channel strips and master panel)
+
+The panel markings are laser-engraved, so they are drawn in bare-aluminium silver
+(`SILK_WHITE` in build-controls.py) on the black anodizing. The art comes from the
+engraving exports: `tools/faceplate-silkscreen.svg` is `channel_strip_engrave.svg`
+and `tools/master-silkscreen.svg` is `master_front_panel_engrave_silom.svg`. These are
+all outlined paths in mm (the canvas width carries the unit), with the panel outline
+and cutouts in a `PART_OUTLINE_align_only_do_not_engrave` layer that is skipped, like
+any layer whose id contains REFERENCE, DO_NOT or ALIGN_ONLY. On the interactive surface
+the strip's engraving is drawn from compact path data (0.01 mm grid, relative steps).
+`meter_bridge_engrave_silom.svg` (the meter bridge) is not modelled yet.
+
 ## Faceplate silkscreen and the interactive surface
 
 `faceplate-silkscreen.svg` is the panel art for one strip (in points, from Illustrator).

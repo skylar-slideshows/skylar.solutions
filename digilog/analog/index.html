@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109q">
-  <script src="../../assets/site.js?v=20261109q" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109q" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
+  <script src="../../assets/site.js?v=20261109t" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/build-analog.py.
          Instance groups: 1 input, 2 EQ, 3 comp, 4 sends, 5 output cards. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/analog-assembly.bin?v=20261109q">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/analog-assembly.bin?v=20261109t">
         <img class="board-viewer__poster" src="../../assets/img/analog-assembly.jpg" width="1600" height="900" alt="3D render of Digilog’s analog section: the green routing motherboard with four channels of plug-in cards stacked on it">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the analog section. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -113,6 +113,72 @@
         <li>The VCAs are dB-linear (AS2180, THAT2180A and SSI2164). On the input, EQ, output and sends cards, each one has an NTC thermistor bonded to it to cancel its temperature drift.</li>
       </ul>
     </div>
+
+    <section class="card-section" aria-labelledby="results-title">
+      <h2 class="card-section__title" id="results-title">Measured results</h2>
+      <p class="card-section__lead">Measured on the prototype through one full channel: line input, the EQ card set flat, the fader VCAs and the mix bus, over balanced lines with a Focusrite Scarlett Solo and PluginDoctor. All 16 channels were in place and open at unity, so their noise counts too. The converter was measured on its own first in loopback (flat, 0.0006% THD, a noise floor near &minus;130&nbsp;dB) and set to unity gain.</p>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col">Measurement</th><th scope="col">This console</th><th scope="col">Published figures for comparison</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Frequency response, unity gain, flat EQ</th><td>&plusmn;0.1&nbsp;dB from 60&nbsp;Hz to 4&nbsp;kHz; about &minus;0.5&nbsp;dB at 20&nbsp;Hz and at 20&nbsp;kHz</td><td>Neve &plusmn;0.1&nbsp;dB, 20&nbsp;Hz&ndash;20&nbsp;kHz; SSL Origin mix bus +0/&minus;0.3&nbsp;dB; API 212L 0/&minus;0.3&nbsp;dB, 30&nbsp;Hz&ndash;20&nbsp;kHz</td></tr>
+            <tr><th scope="row">THD, 1&nbsp;kHz at &minus;6&nbsp;dBFS</th><td>0.0025%</td><td>Neve Genesys and 8424: 0.001&ndash;0.004% THD+N; SSL Origin: below 0.003%; API 212L: 0.02%</td></tr>
+            <tr><th scope="row">THD, 100&nbsp;Hz and 10&nbsp;kHz at &minus;6&nbsp;dBFS</th><td>0.0078% and 0.0027%</td><td></td></tr>
+            <tr><th scope="row">THD, 1&nbsp;kHz at &minus;3&nbsp;dBFS</th><td>0.0055%</td><td></td></tr>
+            <tr><th scope="row">THD at the most clean gain (input +10&nbsp;dB, fader +12&nbsp;dB)</th><td>0.02%, mostly 2nd harmonic</td><td></td></tr>
+            <tr><th scope="row">THD through the EQ: two opposing &plusmn;7.5&nbsp;dB bells at 1&nbsp;kHz</th><td>0.012%</td><td>Pultec EQP-1A 0.15%; Neve 1073 0.07%; API 550A 0.05%; Neve 88RS below 0.004%</td></tr>
+            <tr><th scope="row">Noise, 20&nbsp;Hz&ndash;20&nbsp;kHz, all channels open</th><td>about &minus;78&nbsp;dBu</td><td>SSL XL-Desk below &minus;83&nbsp;dBu; Neve 8424 below &minus;88&nbsp;dBu; Neve Genesys below &minus;90&nbsp;dBu; API The Box II about &minus;90&nbsp;dBu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">The published figures are at each maker&rsquo;s own levels, and some are THD+N, so they place these results rather than match them one for one. Clipping is symmetric and comes on hard: the odd harmonics all arrive within the last 0.35&nbsp;dB. Pushed to their full clean gain, the VCAs add mostly second harmonic, their usual signature. The noise is higher than on high-end consoles, mainly because the prototype&rsquo;s clear acrylic case shields nothing and the digital boards sit close to the analog ones; separate metal enclosures would fix most of it in a product.</p>
+      <div class="results-grid">
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/setup.webp">
+            <img src="../../assets/img/results/setup.jpg" width="1200" height="900" loading="lazy" alt="The test bench: a red USB audio interface on top of a laptop running PluginDoctor, wired to the lit-up console">
+          </picture>
+          <figcaption>The test setup: the converter&rsquo;s output into a channel&rsquo;s line input (red cable), the balanced mix bus back to its input (white).</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/freq-response.webp">
+            <img src="../../assets/img/results/freq-response.jpg" width="1200" height="890" loading="lazy" alt="PluginDoctor frequency response plot: flat across the band, rolling off gently below 50 Hz and near 20 kHz">
+          </picture>
+          <figcaption>Frequency response of the full channel at unity gain with the EQ flat.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/thd-1k.webp">
+            <img src="../../assets/img/results/thd-1k.jpg" width="1200" height="890" loading="lazy" alt="PluginDoctor spectrum of a 1 kHz tone with no visible harmonics above the noise">
+          </picture>
+          <figcaption>A 1&nbsp;kHz tone at &minus;6&nbsp;dBFS through the full channel: 0.0025% THD.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/thd-eq.webp">
+            <img src="../../assets/img/results/thd-eq.jpg" width="1200" height="890" loading="lazy" alt="PluginDoctor spectrum of a 1 kHz tone through the EQ, with a small second harmonic">
+          </picture>
+          <figcaption>The same tone through two opposing &plusmn;7.5&nbsp;dB EQ bells: 0.012% THD.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/clipping.webp">
+            <img src="../../assets/img/results/clipping.jpg" width="1200" height="890" loading="lazy" alt="PluginDoctor spectrum of a clipped 1 kHz tone, with a row of odd harmonics">
+          </picture>
+          <figcaption>Driven into clipping: a row of odd harmonics from symmetric clipping.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/noise.webp">
+            <img src="../../assets/img/results/noise.jpg" width="1200" height="890" loading="lazy" alt="PluginDoctor spectrum of the console's output with no signal, a flat noise floor near -115 dB">
+          </picture>
+          <figcaption>Noise floor with all 16 channels open: about &minus;115&nbsp;dB per FFT bin, about &minus;78&nbsp;dBu across the audio band.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="board-cards" aria-labelledby="cards-title">
       <h2 class="board-cards__title" id="cards-title">The analog cards</h2>
@@ -170,7 +236,7 @@
       <h2 class="card-section__title" id="master-title">Master section board</h2>
       <p class="card-section__lead">The master section on one 230 × 150 mm board: mix and aux summing, four stereo aux returns, the master insert, line drivers, the monitor section and the headphone amp.</p>
       <figure class="board-figure board-figure--solo">
-        <div class="board-viewer" data-board-viewer data-src="../../assets/models/master-analog.bin?v=20261109q">
+        <div class="board-viewer" data-board-viewer data-src="../../assets/models/master-analog.bin?v=20261109t">
           <img class="board-viewer__poster" src="../../assets/img/master-analog.jpg" width="1600" height="900" loading="lazy" alt="3D render of the green master section board, with eight THAT2180 VCAs standing in sockets">
           <canvas class="board-viewer__canvas" tabindex="0" role="img"
                   aria-label="Interactive 3D model of the master section board. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>

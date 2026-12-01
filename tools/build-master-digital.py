@@ -155,13 +155,11 @@ def main(ctl_path, ring_path, dxf_path, svg_path, out_path):
     knob_base = panel_z1 + 0.6
     bc.place(asm, bc.encoder(asm, knob_base + bc.KNOB_H - 0.6), [translate(x, y, 0) for x, y in shafts], 0)
 
-    # the transport symbols, each on the cap whose label sits under it
-    labels = {t["text"]: (t["x"] + t["width"] / 2, 500.0 - t["y"]) for t in silkscreen.parse_all(svg_path)[0] if t["text"] in TRANSPORT}
-    for name, (lx, ly) in labels.items():
-        bx, by = min(large, key=lambda b: abs(b[0] - PX - lx) + abs(b[1] - PY - ly - 10.0))
-        assert abs(bx - PX - lx) < 1.0, (name, bx - PX, lx)
+    # the transport symbols on the five large caps, left to right: STOP, PLAY, REC, REW, FF
+    assert len(large) == len(TRANSPORT), large
+    for name, (bx, by) in zip(TRANSPORT, sorted(large)):
         bc.place(asm, symbol(asm, name, nidec_top), [translate(bx, by, 0)], 0)
-    print("transport symbols:", ", ".join(f"{n} at x {labels[n][0]:.1f}" for n in TRANSPORT if n in labels))
+    print("transport symbols:", ", ".join(f"{n} at x {bx - PX:.1f}" for n, (bx, by) in zip(TRANSPORT, sorted(large))))
     bc.add_instanced(asm, ring, [translate(x - bc.RING_CENTRE[0], y - bc.RING_CENTRE[1], ring_z) for x, y in ring_at], 0,
                      lambda i: i not in hidden)
 

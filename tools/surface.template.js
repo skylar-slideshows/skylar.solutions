@@ -92,9 +92,104 @@
     });
   }
 
-  function addKnob(g, strip, k, cx, cy, all) {
-    var spec = KNOBS[k];
-    var state = { scale: spec[1], def: spec[2], value: spec[2], turns: 0 };
+  /* ------------------------------------------------------------------ the channel behind each strip
+     What the firmware keeps per channel, in its own units: unsigned knob values 0..65535, signed
+     -32768..32767 (digilog_screen_behaviour.md; knob_control.c, button_control.c, channel_display.c). */
+  var U_HALF = 32768, POPUP_MS = 2000, HOLD_MS = 2000, TAP_MS = 350;
+  var EQ_BANDS = ["HF", "HMF", "LMF", "LF"];                     // FX knob rows 1-4
+  function uP(u) { return u / U_MAX; }
+  function sC(v) { return v >= 0 ? v / S_MAX : v / (S_MAX + 1); }
+  function defaults() {
+    return {
+      input: U_HALF, pan: 0,
+      eq: { HF: { g: 0, f: U_HALF, bell: false }, HMF: { g: 0, f: U_HALF, q: U_HALF },
+            LMF: { g: 0, f: U_HALF, q: U_HALF }, LF: { g: 0, f: U_HALF, bell: false } },
+      comp: { inp: 21845, atk: U_HALF, thr: U_HALF, rel: U_HALF, out: 21845, ratio: U_HALF, rms: false },
+      sends: [{ l: 39321, pan: -9830 }, { l: 44649, pan: 0 }, { l: 0, pan: 0 }, { l: 0, pan: 0 }]
+    };
+  }
+  function makeChannel(strip) {
+    return { strip: strip, number: strip + 1, p: defaults(), source: 0, on: {}, page: "eq",
+             off: { eq: false, comp: false, sends: false }, selected: false, fader: DATA.faderTravel[strip],
+             popup: null, popupAt: 0, gr: 0, flash: {}, qShown: {}, refresh: [] };
+  }
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function showPopup(ch, text, raw, where, sub) {
+    ch.popup = { text: text, rgb: DigilogScreen.bright(raw), where: where || "top", sub: sub || null };
+    ch.popupAt = now();
+  }
+  // What FX knob k (1-8: 1A 1B 2A 2B 3A 3B 4A 4B) does on the channel's page; input gain is 0, pan 9
+  function binding(ch, k) {
+    var R = DigilogScreen.raw, L = DigilogScreen.Laws, F = DigilogScreen.Fmt;
+    if (k === 0) return { kind: "u", name: "input gain", rgb: R.POPUP_INPUT,
+      get: function () { return ch.p.input; }, set: function (v) { ch.p.input = v; },
+      text: function () { return F.db(L.inputGainDb(ch.source, uP(ch.p.input))); } };
+    if (k === 9) return { kind: "s", name: "pan", rgb: R.POPUP_PAN, where: "low",
+      get: function () { return ch.p.pan; }, set: function (v) { ch.p.pan = v; },
+      text: function () { return F.pan(sC(ch.p.pan)); } };
+    var row = (k - 1) >> 1, isA = ((k - 1) & 1) === 0;
+    if (ch.page === "eq") {
+      var band = EQ_BANDS[row], b = ch.p.eq[band], hasQ = band === "HMF" || band === "LMF";
+      if (!isA) return { kind: "u", section: "eq", name: band + " frequency", rgb: R.POPUP_EQ,
+        get: function () { return b.f; }, set: function (v) { b.f = v; },
+        text: function () { return F.hz(L.eqFreqHz(band, uP(b.f))); } };
+      return { kind: "s", section: "eq", name: band + " gain", rgb: R.POPUP_EQ, resettable: true,
+        get: function () { return b.g; }, set: function (v) { b.g = v; },
+        text: function () { return F.db(L.eqGainDb(sC(b.g), !hasQ && !b.bell)); },
+        // press and turn: Q on the mid bands (full steps), fine steps on the shelves
+        pressed: hasQ ? { kind: "u", get: function () { return b.q; }, set: function (v) { b.q = v; },
+                          text: function () { return F.q(L.eqQ(uP(b.q))); } } : null,
+        hold: hasQ ? null : function () { b.bell = !b.bell; return { text: b.bell ? "BELL" : "SHELF", rgb: R.POPUP_EQ, flash: true }; } };
+    }
+    if (ch.page === "comp") {
+      var c = ch.p.comp, specs = [["inp", "input", function (p) { return F.db(L.compInputDb(p)); }],
+        ["atk", "attack", function (p) { return F.time(L.compAttackMs(p)); }], ["thr", "threshold", function (p) { return F.dbu(L.compThreshDbu(p)); }],
+        ["rel", "release", function (p) { return F.time(L.compReleaseMs(p)); }], ["out", "output", function (p) { return F.db(L.compOutputDb(p)); }],
+        ["ratio", "ratio", function (p) { return F.ratio(L.compRatio(p)); }]], spec = specs[k - 1];
+      if (!spec) return null;
+      return { kind: "u", section: "comp", name: "compressor " + spec[1], rgb: R.POPUP_COMP,
+        get: function () { return c[spec[0]]; }, set: function (v) { c[spec[0]] = v; },
+        text: function () { return spec[2](uP(c[spec[0]])); },
+        hold: spec[0] === "thr" ? function () { c.rms = !c.rms; return { text: c.rms ? "RMS" : "PEAK", rgb: c.rms ? R.COMP_RMS : R.COMP_PEAK }; } : null };
+    }
+    var slot = { 1: [0, "l"], 2: [0, "pan"], 3: [1, "l"], 4: [1, "pan"], 5: [2, "l"], 7: [3, "l"] }[k];
+    if (!slot) return null;
+    var snd = ch.p.sends[slot[0]], aux = "aux " + (slot[0] + 1);
+    if (slot[1] === "l") return { kind: "u", section: "sends", name: aux + " level", rgb: R.POPUP_SEND,
+      get: function () { return snd.l; }, set: function (v) { snd.l = v; },
+      text: function () { return F.send(uP(snd.l)); } };
+    return { kind: "s", section: "sends", name: aux + " pan", rgb: R.POPUP_SEND,
+      get: function () { return snd.pan; }, set: function (v) { snd.pan = v; },
+      text: function () { return F.pan(sC(snd.pan)); } };
+  }
+  // The compressor meter: the hardware shows its real gain reduction; here a moving test level goes
+  // through the static curve (threshold, ratio, input gain), smoothed with the attack and release times
+  function stepCompressor(ch, t, dt) {
+    var L = DigilogScreen.Laws, c = ch.p.comp;
+    var level = -10 + 7 * Math.sin(2 * Math.PI * 0.31 * t + ch.strip) + 4 * Math.sin(2 * Math.PI * 1.13 * t + 1 + ch.strip);
+    var over = level + L.compInputDb(uP(c.inp)) - (c.rms ? 3 : 0) - L.compThreshDbu(uP(c.thr));
+    var target = ch.off.comp || over <= 0 ? 0 : over * L.compSlope(uP(c.ratio));
+    var tau = (target > ch.gr ? L.compAttackMs(uP(c.atk)) : L.compReleaseMs(uP(c.rel))) / 1000;
+    ch.gr += (target - ch.gr) * (1 - Math.exp(-dt / Math.max(tau, 1e-4)));
+  }
+  // The screen's view of the channel (the state DigilogScreen.render takes)
+  function screenModel(ch, t) {
+    var L = DigilogScreen.Laws, e = ch.p.eq, s = ch.p.sends;
+    function band(name, q) {
+      var b = e[name], bell = q !== null || b.bell;
+      return { gain: L.eqGainDb(sC(b.g), !bell), freq: L.eqFreqHz(name, uP(b.f)), q: q !== null ? L.eqQ(uP(q)) : 1, bell: bell };
+    }
+    return { number: ch.number, input: ch.source, phantom: !!ch.on.p48, phase: !!ch.on.phase, hpf: !!ch.on.hpf,
+             muted: !!ch.on.mute, soloed: !!ch.on.solo, titleLit: ch.selected && Math.floor(t / 500) % 2 === 0,
+             noMaster: false, page: ch.page, eqOff: ch.off.eq, compOff: ch.off.comp, sendsOff: ch.off.sends,
+             pan: sC(ch.p.pan), popup: ch.popup,
+             bands: { LF: band("LF", null), LMF: band("LMF", e.LMF.q), HMF: band("HMF", e.HMF.q), HF: band("HF", null) },
+             levels: [Math.round(ch.fader * U_MAX), s[0].l, s[1].l, s[2].l, s[3].l], sendPans: [sC(s[0].pan), sC(s[1].pan)],
+             gr: ch.gr, rms: ch.p.comp.rms };
+  }
+
+  function addKnob(g, strip, k, cx, cy, all, ch, shared) {
+    var spec = KNOBS[k], turns = 0, shown = "";
     var ring = el("g", {}, g);
     el("path", { d: DATA.rings[k], "class": "sf-window" }, ring);
     var spill = el("g", { filter: "url(#sf-bloom)", "class": "sf-spill" }, ring);           // light on the panel
@@ -108,13 +203,7 @@
                  el("circle", { cx: x, cy: y, r: "0.45", "class": "sf-led" }, blur)]);
     }
     el("path", { d: DATA.rings[k], "class": "sf-resin" }, ring);                            // the frosted surface
-    var min = state.scale === "left" ? 0 : -S_MAX - 1, max = state.scale === "left" ? U_MAX : S_MAX;
-    var knob = el("g", {
-      "class": "sf-knob", tabindex: "0", role: "slider",
-      "aria-label": "Channel " + (strip + 1) + ", " + spec[3],
-      "aria-valuemin": String(min), "aria-valuemax": String(max),
-      transform: "translate(" + cx + " " + cy + ")"
-    }, g);
+    var knob = el("g", { "class": "sf-knob", tabindex: "0", role: "slider", transform: "translate(" + cx + " " + cy + ")" }, g);
     el("circle", { r: "5.6", "class": "sf-focus" }, knob);
     el("circle", { cx: "0.35", cy: "0.7", r: "5.05", "class": "sf-shadow" }, knob);
     el("circle", { r: "4.93", "class": "sf-body" }, knob);
@@ -127,37 +216,76 @@
     el("circle", { r: "4.46", "class": "sf-rim" }, knob);
     el("circle", { r: "3.91", fill: spec[0] }, knob);
     el("circle", { r: "3.91", fill: "url(#sf-cap-shine)" }, knob);
-
-    function render() {
-      var on = litLeds(state.scale, state.value);
-      for (var i = 0; i < LEDS; i++) {
-        leds[i][0].setAttribute("class", on[i] ? "sf-glow is-on" : "sf-glow");
-        leds[i][1].setAttribute("class", on[i] ? "sf-led is-on" : "sf-led");
-      }
-      flutes.setAttribute("transform", "rotate(" + (state.turns * 15) + ")");   // 24 detents a turn
-      knob.setAttribute("aria-valuenow", String(state.value));
-      var text;
-      if (state.scale === "left") text = Math.round(state.value / U_MAX * 100) + "%";
-      else if (state.value === 0) text = "centre";
-      else text = (state.value > 0 ? "+" : "\u2212") + Math.round(Math.abs(state.value) / (state.value > 0 ? S_MAX : S_MAX + 1) * 100) + "%";
-      knob.setAttribute("aria-valuetext", text);
+    // What the ring shows (knob_control.c): flashes after a mode switch, flashing while the section
+    // is bypassed, dark when the knob does nothing on this page, Q while that's being turned
+    function ringState(t) {
+      var b = binding(ch, k), until = ch.flash[k] || 0;
+      if (t < until) return ["left", Math.floor((until - t) / 150) % 2 === 0 ? 0 : U_MAX];
+      if (b && b.section && ch.off[b.section]) return ["left", Math.floor(t / 400) % 2 === 0 ? U_MAX : 0];
+      if (!b) return ["left", 0];
+      if (b.pressed && t < (ch.qShown[k] || 0)) return ["left", b.pressed.get()];
+      return [b.kind === "u" ? "left" : "center", b.get()];
     }
-    function turn(dir, fine) {
-      state.turns += dir;
-      state.value = Math.max(min, Math.min(max, state.value + dir * (fine ? Math.floor(STEP / 2) : STEP)));
+    function render() {
+      var st = ringState(now()), key = st[0] + st[1], b = binding(ch, k);
+      if (key !== shown) {
+        shown = key;
+        var on = litLeds(st[0], st[1]);
+        for (var i = 0; i < LEDS; i++) {
+          leds[i][0].setAttribute("class", on[i] ? "sf-glow is-on" : "sf-glow");
+          leds[i][1].setAttribute("class", on[i] ? "sf-led is-on" : "sf-led");
+        }
+      }
+      flutes.setAttribute("transform", "rotate(" + (turns * 15) + ")");               // 24 detents a turn
+      var label = "Channel " + (strip + 1) + ", " + spec[3] + (k >= 1 && k <= 8 ? ": " + (b ? b.name : "unused on this page") : "");
+      if (knob.getAttribute("aria-label") !== label) knob.setAttribute("aria-label", label);
+      knob.setAttribute("aria-valuetext", b ? b.text() : "unused");
+      knob.setAttribute("aria-valuenow", String(b ? b.get() : 0));
+      knob.setAttribute("aria-valuemin", String(b && b.kind === "s" ? -S_MAX - 1 : 0));
+      knob.setAttribute("aria-valuemax", String(b && b.kind === "s" ? S_MAX : U_MAX));
+    }
+    // one detent; "pressed" is the knob's push switch (Shift here): Q on the mid bands, half steps elsewhere
+    function turn(dir, pressed) {
+      shared.focus(strip);
+      turns += dir;
+      var b = binding(ch, k);
+      if (b) {
+        var target = (pressed && b.pressed) ? b.pressed : b, step = (pressed && !b.pressed) ? Math.floor(STEP / 2) : STEP;
+        var lo = target.kind === "s" ? -S_MAX - 1 : 0, hi = target.kind === "s" ? S_MAX : U_MAX;
+        target.set(Math.max(lo, Math.min(hi, target.get() + dir * step)));
+        if (target !== b) ch.qShown[k] = now() + 800;
+        showPopup(ch, target.text(), b.rgb, b.where);
+      }
       render();
     }
-    function reset() { state.value = state.def; render(); }
-    all.push(reset);
-
-    // drag up or down to turn; double-click or double-tap to reset
+    function setTo(v) {
+      var b = binding(ch, k);
+      if (!b) return;
+      b.set(v); showPopup(ch, b.text(), b.rgb, b.where); render();
+    }
+    function hold() {                                    // held about 2 s without turning
+      var b = binding(ch, k);
+      if (!b || !b.hold) return;
+      var r = b.hold();
+      showPopup(ch, r.text, r.rgb, "top");
+      if (r.flash) ch.flash[k] = now() + 900;            // the ring flashes 3 times
+      render();
+    }
+    function reset() {                                   // double-click: EQ gains go back to 0 dB
+      var b = binding(ch, k);
+      if (b && b.resettable) setTo(0);
+    }
+    all.push(render);
+    ch.refresh.push(render);
     var drag = null, lastTap = 0;
     knob.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       e.preventDefault();
       knob.setPointerCapture(e.pointerId);
       if (knob.focus) { try { knob.focus({ preventScroll: true }); } catch (err) { knob.focus(); } }
+      shared.focus(strip);
       drag = { y: e.clientY, acc: 0, moved: 0 };
+      drag.timer = setTimeout(function () { if (drag && drag.moved < 4) hold(); }, HOLD_MS);
     });
     knob.addEventListener("pointermove", function (e) {
       if (!drag) return;
@@ -168,9 +296,10 @@
     });
     function end(e) {
       if (!drag) return;
+      clearTimeout(drag.timer);
       if (drag.moved < 4 && e.pointerType !== "mouse") {
-        var now = Date.now();
-        if (now - lastTap < 320) { reset(); lastTap = 0; } else lastTap = now;
+        var t = Date.now();
+        if (t - lastTap < 320) { reset(); lastTap = 0; } else lastTap = t;
       }
       drag = null;
     }
@@ -185,20 +314,20 @@
       while (wheel >= WHEEL_PER_DETENT) { turn(-1, e.shiftKey); wheel -= WHEEL_PER_DETENT; }
     }, { passive: false });
     knob.addEventListener("keydown", function (e) {
-      var k = e.key, fine = e.shiftKey;
-      if (k === "ArrowUp" || k === "ArrowRight") turn(1, fine);
-      else if (k === "ArrowDown" || k === "ArrowLeft") turn(-1, fine);
-      else if (k === "PageUp") { for (var i = 0; i < 8; i++) turn(1, fine); }
-      else if (k === "PageDown") { for (var j = 0; j < 8; j++) turn(-1, fine); }
-      else if (k === "Home") { state.value = min; render(); }
-      else if (k === "End") { state.value = max; render(); }
-      else if (k === "Delete" || k === "Backspace" || k === "0") reset();
+      var key = e.key, b = binding(ch, k);
+      if (key === "ArrowUp" || key === "ArrowRight") turn(1, e.shiftKey);
+      else if (key === "ArrowDown" || key === "ArrowLeft") turn(-1, e.shiftKey);
+      else if (key === "PageUp") { for (var i = 0; i < 8; i++) turn(1, e.shiftKey); }
+      else if (key === "PageDown") { for (var j = 0; j < 8; j++) turn(-1, e.shiftKey); }
+      else if (key === "Home") setTo(b && b.kind === "s" ? -S_MAX - 1 : 0);
+      else if (key === "End") setTo(b && b.kind === "s" ? S_MAX : U_MAX);
+      else if (key === "Delete" || key === "Backspace" || key === "0") reset();
+      else if (key === "Enter") hold();
       else return;
       e.preventDefault();
     });
     render();
   }
-
   // pointer and keyboard handling shared by buttons: down/up hooks, and click on release
   function pressable(node, hooks) {
     var down = false;
@@ -250,20 +379,25 @@
     };
   }
 
-  function addButtons(g, strip, shared) {
-    var state = { source: 0, mode: "eq", on: {} };
+  function addButtons(g, strip, shared, ch) {
+    var state = { source: 0, mode: "eq", on: ch.on };
     var leds = {}, buttons = {};
     DATA.leds.forEach(function (c) { leds[c[2]] = makeLed(g, c[0], c[1]); });
     DATA.buttons.forEach(function (b) { buttons[b.role] = makeButton(g, strip, b); });
     function paint() {
       SOURCES.forEach(function (src, i) { leds[src].set(state.source === i, false); });
       ["phase", "p48", "hpf", "ins", "pre"].forEach(function (r) { leds[r].set(!!state.on[r], r === "p48"); });
-      MODES.forEach(function (m) { buttons[m].lit(state.mode === m); });
+      var blink = Math.floor(now() / 400) % 2 === 0;
+      MODES.forEach(function (m) { buttons[m].lit(ch.off[m] ? blink : ch.page === m); });   // a bypassed section's button flashes
+      ch.selected = shared.sel === strip;
       buttons.solo.lit(!!state.on.solo);
       buttons.mute.lit(!!state.on.mute, true);
       buttons.sel.lit(shared.sel === strip);
       TOGGLES.forEach(function (r) { buttons[r].node.setAttribute("aria-pressed", state.on[r] ? "true" : "false"); });
-      MODES.forEach(function (m) { buttons[m].node.setAttribute("aria-pressed", state.mode === m ? "true" : "false"); });
+      MODES.forEach(function (m) {
+        buttons[m].node.setAttribute("aria-pressed", ch.page === m ? "true" : "false");
+        buttons[m].node.setAttribute("aria-label", "Channel " + (strip + 1) + " " + NAMES[m] + (ch.off[m] ? " (bypassed)" : ""));
+      });
       buttons.sel.node.setAttribute("aria-pressed", shared.sel === strip ? "true" : "false");
       buttons.source.node.setAttribute("aria-label", "Channel " + (strip + 1) + " input source: " + SOURCE_NAMES[state.source]);
     }
@@ -272,19 +406,37 @@
       var hooks = { down: function () { btn.down(true); }, up: function () { btn.down(false); } };
       if (role === "source") {
         // lit only while held; each press steps mic -> line -> Hi-Z
-        hooks.down = function () { btn.down(true); state.source = (state.source + 1) % SOURCES.length; paint(); btn.lit(true); };
+        hooks.down = function () {
+          shared.focus(strip); btn.down(true); state.source = (state.source + 1) % SOURCES.length; ch.source = state.source; paint(); btn.lit(true);
+        };
         hooks.up = function () { btn.down(false); btn.lit(false); };
       } else if (MODES.indexOf(role) >= 0) {
-        hooks.click = function () { state.mode = role; paint(); };
+        // button_control.c: a tap picks the page, a double tap bypasses that section, holding it 2 s resets it
+        var timer = null, held = false, lastTap = 0;
+        hooks.down = function () {
+          shared.focus(strip); btn.down(true); held = false;
+          timer = setTimeout(function () { held = true; ch.p[role] = defaults()[role]; paint(); }, HOLD_MS);
+        };
+        hooks.up = function () { btn.down(false); clearTimeout(timer); };
+        hooks.click = function () {
+          if (held) return;
+          var t = now();
+          if (t - lastTap < TAP_MS) { ch.off[role] = !ch.off[role]; lastTap = 0; } else lastTap = t;
+          state.mode = role; ch.page = role; paint();
+        };
       } else if (role === "sel") {
-        hooks.click = function () { shared.sel = strip; shared.repaint(); };
+        hooks.click = function () { shared.focus(strip); shared.sel = strip; shared.repaint(); };
       } else {
-        hooks.click = function () { state.on[role] = !state.on[role]; paint(); };
+        hooks.click = function () { shared.focus(strip); state.on[role] = !state.on[role]; paint(); };
       }
       pressable(btn.node, hooks);
     });
     shared.painters.push(paint);
-    shared.resets.push(function () { state.source = 0; state.mode = "eq"; state.on = {}; });
+    ch.paintButtons = paint;
+    shared.resets.push(function () {
+      state.source = 0; state.mode = "eq"; ch.source = 0; ch.page = "eq";
+      for (var key in ch.on) delete ch.on[key];
+    });
     paint();
   }
 
@@ -298,7 +450,7 @@
     return (db > 0.05 ? "+" : db < -0.05 ? "\u2212" : "") + Math.abs(db).toFixed(1) + " dB";
   }
 
-  function addFader(svg, g, strip, shared) {
+  function addFader(svg, g, strip, shared, ch) {
     var travel = DATA.faderTravel[strip], start = travel;
     var node = el("g", { "class": "sf-fader", tabindex: "0", role: "slider", "aria-label": "Channel " + (strip + 1) + " fader",
                          "aria-valuemin": "0", "aria-valuemax": "100" }, g);
@@ -308,7 +460,7 @@
       node.setAttribute("aria-valuenow", String(Math.round(travel * 100)));
       node.setAttribute("aria-valuetext", faderDb(travel));
     }
-    function set(t) { travel = Math.max(0, Math.min(1, t)); paint(); }
+    function set(t) { travel = Math.max(0, Math.min(1, t)); ch.fader = travel; shared.focus(strip); paint(); }
     var drag = null, lastTap = 0;
     node.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -353,16 +505,20 @@
     var svg = el("svg", { viewBox: "-1.5 -1.5 " + (W + 3) + " " + (sh + 3), "class": "surface__svg",
                           role: "group", "aria-label": "Control surface, four channel strips, seen from above" });
     defs(svg);
-    var resets = [];
-    var shared = { sel: null, painters: [], resets: [],
+    var resets = [], channels = [];
+    var shared = { sel: null, painters: [], resets: [], focused: 0, focus: function (s) { shared.focused = s; },
                    repaint: function () { shared.painters.forEach(function (p) { p(); }); } };
     for (var s = 0; s < DATA.strips; s++) {
+      var ch = makeChannel(s); channels.push(ch);
       var g = el("g", { transform: "translate(" + (s * DATA.pitch) + " 0)" }, svg);
       el("path", { d: DATA.outline, "class": "sf-panel" }, g);
       // silkscreen (tools/faceplate-silkscreen.svg): white labels, white boxes with dark labels, outlined boxes
       DATA.silk.boxes.forEach(function (b) {
         el("rect", { x: b[0], y: b[1], width: b[2], height: b[3], rx: b[4],
                      "class": b[5] === "fill" ? "sf-silk-box" : "sf-silk-outline", "stroke-width": b[5] === "fill" ? null : b[6] }, g);
+      });
+      (DATA.silk.shapes || []).forEach(function (d) {
+        el("path", { d: d, "class": "sf-silk-engrave", "fill-rule": "evenodd" }, g);
       });
       DATA.silk.lines.forEach(function (l) {
         el("line", { x1: l[0], y1: l[1], x2: l[2], y2: l[3], "stroke-width": l[4], "class": "sf-silk-outline" }, g);
@@ -377,26 +533,73 @@
         el("circle", { cx: c[0], cy: c[1], r: c[2], "class": "sf-hole" }, g);
         el("circle", { cx: c[0], cy: c[1], r: (c[2] * 0.62).toFixed(2), "class": "sf-screw" }, g);
       });
-      // screen
+      // screen: the firmware's 240 x 240 picture, live, in the window
       el("path", { d: DATA.display.d, "class": "sf-screen" }, g);
-      var label = el("text", { x: (DATA.display.x + 1.6).toFixed(2), y: (DATA.display.y + 4.2).toFixed(2), "class": "sf-screen-text" }, g);
-      label.textContent = "0" + (s + 1);
+      var inset = 0.5, fo = el("foreignObject", { x: DATA.display.x + inset, y: DATA.display.y + inset,
+                                                  width: DATA.display.w - 2 * inset, height: DATA.display.h - 2 * inset }, g);
+      var canvas = document.createElementNS("http://www.w3.org/1999/xhtml", "canvas");
+      canvas.width = DigilogScreen.W; canvas.height = DigilogScreen.H;
+      canvas.setAttribute("class", "sf-screen-canvas"); canvas.setAttribute("aria-hidden", "true");
+      fo.appendChild(canvas);
+      ch.ctx = canvas.getContext("2d"); ch.image = ch.ctx.createImageData(DigilogScreen.W, DigilogScreen.H);
+      ch.px = new Uint32Array(ch.image.data.buffer);
       // fader slot; the cap is added last so it sits on top
       el("path", { d: DATA.fader, "class": "sf-hole" }, g);
-      addButtons(g, s, shared);
-      for (var k = 0; k < DATA.encoders.length; k++) addKnob(g, s, k, DATA.encoders[k][0], DATA.encoders[k][1], resets);
-      addFader(svg, g, s, shared);
+      addButtons(g, s, shared, ch);
+      for (var k = 0; k < DATA.encoders.length; k++) addKnob(g, s, k, DATA.encoders[k][0], DATA.encoders[k][1], resets, ch, shared);
+      addFader(svg, g, s, shared, ch);
     }
     root.appendChild(svg);
     var btn = root.parentNode && root.parentNode.querySelector("[data-surface-reset]");
+    // a large copy of the screen of the channel last touched
+    var stage = document.createElement("div"); stage.className = "surface__stage";
+    root.parentNode.insertBefore(stage, root); stage.appendChild(root);
+    var monitor = document.createElement("aside"); monitor.className = "surface__monitor";
+    var big = document.createElement("canvas"); big.width = DigilogScreen.W; big.height = DigilogScreen.H;
+    big.className = "surface__monitor-screen"; big.setAttribute("role", "img");
+    var caption = document.createElement("p"); caption.className = "surface__monitor-label";
+    monitor.appendChild(big); monitor.appendChild(caption); stage.appendChild(monitor);
+    var bigCtx = big.getContext("2d");
+    shared.focus = function (n) {
+      shared.focused = n;
+      caption.textContent = "Channel " + (n + 1) + " screen";
+      big.setAttribute("aria-label", "Channel " + (n + 1) + " screen, enlarged");
+    };
+    shared.focus(0);
     if (btn) {
       btn.hidden = false;
       btn.addEventListener("click", function () {
-        resets.forEach(function (r) { r(); });
         shared.resets.forEach(function (r) { r(); });
+        channels.forEach(function (ch) {
+          ch.p = defaults(); ch.off = { eq: false, comp: false, sends: false }; ch.popup = null; ch.gr = 0; ch.flash = {}; ch.qShown = {};
+        });
         shared.sel = null; shared.repaint();
+        resets.forEach(function (r) { r(); });
       });
     }
+    // about 30 frames a second while the surface is on screen, like the firmware's redraws
+    var last = 0, visible = false, running = false;
+    function frame(t) {
+      if (!visible) { running = false; return; }
+      window.requestAnimationFrame(frame);
+      if (t - last < 30) return;
+      var dt = last ? Math.min(0.1, (t - last) / 1000) : 0.03;
+      last = t;
+      for (var i = 0; i < channels.length; i++) {
+        var ch = channels[i];
+        stepCompressor(ch, t / 1000, dt);
+        if (ch.popup && now() - ch.popupAt > POPUP_MS) ch.popup = null;
+        DigilogScreen.render(screenModel(ch, now()), ch.px);
+        ch.ctx.putImageData(ch.image, 0, 0);
+        for (var r = 0; r < ch.refresh.length; r++) ch.refresh[r]();
+        if (ch.off.eq || ch.off.comp || ch.off.sends || ch.selected) ch.paintButtons();
+      }
+      bigCtx.putImageData(channels[shared.focused].image, 0, 0);
+    }
+    function start() { if (visible && !running) { running = true; last = 0; window.requestAnimationFrame(frame); } }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; start(); }, { rootMargin: "200px" }).observe(stage);
+    } else { visible = true; start(); }
   }
 
   function init() {
