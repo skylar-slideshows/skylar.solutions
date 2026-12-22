@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,12 +67,12 @@
     <header class="article__intro">
       <p class="crumbs"><a href="../">Digilog</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="../digital/">Digital section</a></p>
       <h1 class="article__title">Digital system dev board</h1>
-      <p class="article__meta">The STM32 board that runs Digilog’s digital side</p>
+      <p class="article__meta">The STM32 board that runs each four-channel bucket in Digilog</p>
     </header>
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/step-to-mesh.mjs. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/digital-dev-board.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/digital-dev-board.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/digital-dev-board.jpg" width="1600" height="900" alt="3D render of the digital system dev board: a matte black PCB with an STM32 in the middle, four display connectors along one edge, big labeled pin headers, and a barrel jack with power headers">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the digital system dev board. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -87,13 +87,15 @@
       <h2>Design notes</h2>
 
       <ul class="notes-list">
-        <li>STM32G474VET (LQFP-100): 170 MHz, 512 KB flash and 128 KB RAM, running FreeRTOS with statically allocated tasks.</li>
-        <li>Laid out like a dev board for prototyping: almost every pin is broken out to a labeled header, with a block of spare pins for rewiring.</li>
+        <li>The STM32G474 has four I2C peripherals, exactly one for each channel strip in a bucket. It runs at 170 MHz with 512 KB of flash and 128 KB of RAM, under the FreeRTOS real-time kernel.</li>
+        <li>This six-layer board was first laid out as a development board, with nearly every pin broken out to a labeled header. That made bring-up and rewiring easy, so the same board runs each bucket in the finished console.</li>
         <li>Ground pins sit beside the signals everywhere, to keep the loops of high-speed signals small.</li>
-        <li>Four ST7789 240 × 240 screens share one 8-bit parallel bus driven by the FMC, each with its own chip select. One PWM line dims all four backlights, and a header lets you probe the display data lines.</li>
-        <li>Four I2C buses, one per channel, for the expanders and DACs; SPI with DMA for the LED chain; and a 921,600-baud UART to the PC remote app.</li>
-        <li>The compressor loop runs on the MCU itself: an ADC reads the four level detectors, and the internal DACs and op-amps set the gain.</li>
-        <li>An ADC reads the fader wipers, and two timers drive the fader motors with PWM.</li>
+        <li>Four ST7789 screens share one 8-bit parallel bus. All four see the same data, and four separate chip select pins choose which one is listening.</li>
+        <li>The master is the SPI controller and each bucket is a peripheral. Every 5 ms the two trade a 64-byte window of short text messages. Text is less compact than binary, but it made the link easy to watch and debug.</li>
+        <li>A bucket repeats its packet until the master acknowledges it, so a corrupted window delays a change by 5 ms but never loses it. A bucket that hears nothing from a master for five seconds runs on its own as a four-channel mixer.</li>
+        <li>New bucket firmware arrives over the same link. It is checked with a CRC and run on trial, and if it fails to start three times, the bucket rolls back to the old version by itself.</li>
+        <li>An ADC reads the fader wipers, and PWM drives the fader motors.</li>
+        <li>Two firmware bugs made the controls freeze. A bus with no chips attached looks busy forever, and the firmware waited on it. A timeout check could also mistake a byte that had already arrived for a late one, then back off for about a second. Both were fixed.</li>
         <li>Two DFRobot DFR0570 power modules ride on the back.</li>
       </ul>
     </div>
@@ -166,8 +168,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/stm32/<br><span>File:</span> digilog/stm32/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Digital system dev board</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

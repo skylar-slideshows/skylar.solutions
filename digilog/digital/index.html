@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/build-digital.py.
          Instance group 2 = front panel with its knob caps and display glass. Starts below the boards. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-zoom="1.1" data-elevation="-0.4" data-azimuth="-0.25" data-src="../../assets/models/digital-assembly.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-zoom="1.1" data-elevation="-0.4" data-azimuth="-0.25" data-src="../../assets/models/digital-assembly.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/digital-assembly.jpg" width="1600" height="900" alt="3D render of Digilog’s digital section from below: the STM32 logic board and the DAC board hanging on white nylon standoffs under the green controls board">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the digital section. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -89,16 +89,46 @@
     </figure>
 
     <div class="prose">
+      <h2>Who does what</h2>
+
+      <p>There are two kinds of controller. A bucket controller does the work for four channels: it reads their knobs, buttons and faders, lights their LEDs, and sets their control voltages. The master controller does no audio work at all. It remembers the settings of the whole console, stores them on an SD card, and passes messages between the buckets and the computer.</p>
+    </div>
+
+    <figure class="article__figure shot">
+      <a href="../../assets/img/how/digital-system.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/how/digital-system.webp"><img class="shot__img" src="../../assets/img/how/digital-system.jpg" width="1700" height="941" loading="lazy" alt="Block diagram: a master controller with an SD card, a 7-inch screen and a USB link to a computer, connected over SPI to four bucket controllers. One bucket is expanded to show its expanders, DACs, LED chain, screens and faders."></picture></a>
+      <figcaption class="board-figure__caption">Top: the master controller and the four bucket controllers. Bottom: what is inside each bucket. The “20 CVs” are the control voltages for one channel. 19 of them are in use, and one is a spare. Opens full size in a new tab.</figcaption>
+    </figure>
+
+    <div class="prose">
       <h2>Design notes</h2>
 
       <ul class="notes-list">
-        <li>One controller board (a “bucket”) runs four channel strips. Each strip has ten endless encoders with push switches and 32-LED rings, buttons with LEDs, a motorized touch-sensing fader and a 240 × 240 screen.</li>
-        <li>An STM32G474 at 170 MHz runs FreeRTOS: one task per channel’s I2C bus, scanning at about 1.5 kHz, an LED task at 120 Hz, a fader poller, and a UART link to a PC remote app.</li>
-        <li>Each channel has its own I2C bus, with three MCP23017 expanders for the encoders and buttons and five MCP4728 DACs for its control voltages.</li>
-        <li>The DAC board makes 80 control voltages, 0 to 2.048 V each, from twenty MCP4728s. Every output has a 470 Ω / 10 nF filter and there are no op-amps. Ribbon cables carry them to the analog routing board.</li>
-        <li>The STM32 and DAC boards hang under the controls board on 20 mm nylon standoffs, screwed into PEM SMT standoffs, with their parts facing up.</li>
+        <li>The digital side has one job: turn what the user does on the control surface into the control voltages and logic lines that the analog cards need, and remember all of it.</li>
+        <li>It is built from five STM32G474s running FreeRTOS: one bucket controller for each group of four channels, and one master controller. Between them they run about 130 I2C chips, more than 5,000 LEDs, 16 channel screens and 16 motorized faders.</li>
+        <li>The model above is one bucket. It is a stack: the front panel is on top, the controls board with its LED rings is under it, and the STM32 and DAC boards hang below that on nylon standoffs.</li>
+        <li>Each channel strip has its own I2C bus, with three MCP23017 expanders for the encoders and buttons and five MCP4728 DACs for the control voltages. A fault on one strip can’t stall the other three.</li>
+        <li>Each bus has its own task that wakes about 1,500 times a second, reads the controls, and writes out any control voltage that changed. A knob typically reaches its DAC in about a millisecond, and within about 2.7 ms at worst.</li>
+        <li>The DAC board turns twenty MCP4728s into 80 control voltages, 0 to 2.048 V each, with an RC filter on every output. Ribbon cables carry them to the analog routing board.</li>
+        <li>Every MCP4728 leaves the factory at the same I2C address, so the firmware gives each one its own address at start-up. A replacement DAC needs no preparation before it is fitted.</li>
+        <li>Only slow, filtered DC voltages and a few logic lines cross over to the analog side. Keeping all of the digital activity on these boards was the most important layout decision in the project.</li>
+      </ul>
+
+      <h2>Saving, recall and automation</h2>
+
+      <p>Because every setting is just a number in memory, saving a mix is simple. The master controller keeps a table of every control value on the console, and a mix is that table written to a file on the SD card. Loading one sets everything at once: the control voltages change, the LED rings and screens redraw, and the motorized faders drive themselves to their saved positions. Recalling a mix went from a long manual job to a button press, and the result is the same settings every time and not an approximation of them.</p>
+
+      <ul class="notes-list">
+        <li>Over USB, the console speaks the Mackie Control protocol, so a digital audio workstation (DAW) recognizes it as a control surface with no driver. The transport buttons control the DAW, and the console follows its timecode.</li>
+        <li>On a traditional analog console, automation usually covers only the faders and mutes. Here every control is already a number, so every control can be automated. Moves are stamped with the DAW’s timecode, stored on the SD card, and played back in time with the song.</li>
+        <li>Digilog Remote is a desktop app that mirrors the console. Turning a knob on the console moves it on the screen, and dragging a control on the screen changes the analog circuit. Both use the same mix files.</li>
+        <li>Recall, automation, the remote app and firmware updates were all tested on the complete console and worked. The front panel also has controls for a compressor, which was not built.</li>
       </ul>
     </div>
+
+    <figure class="article__figure shot shot--narrow">
+      <a href="../../assets/img/how/automation.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/how/automation.webp"><img class="shot__img" src="../../assets/img/how/automation.jpg" width="1500" height="397" loading="lazy" alt="Diagram: the DAW sends timecode to the master controller, which timestamps moves from the bucket controllers, stores them on the SD card, and sends them back on playback"></picture></a>
+      <figcaption class="board-figure__caption">How automation works. Solid lines are recording: a control moves, and the master stores the move with the time in the song. Dashed lines are playback: when the song reaches that time again, the master sends the move back. To the bucket, it looks exactly like someone turning the knob. Opens full size in a new tab.</figcaption>
+    </figure>
 
     <section class="board-cards" aria-labelledby="digital-boards-title">
       <h2 class="board-cards__title" id="digital-boards-title">The digital boards</h2>
@@ -127,9 +157,9 @@
 
     <section class="card-section" aria-labelledby="master-title">
       <h2 class="card-section__title" id="master-title">Master digital section</h2>
-      <p class="card-section__lead">The master control board under its own front panel. The panel is 250 mm wide over the 230 mm board, leaving 10 mm on each side for bracing.</p>
+      <p class="card-section__lead">The master controller ties the buckets together. It talks to each one over SPI, keeps a copy of every setting on the console, saves and loads mixes, connects to a computer over USB, and runs a 7-inch screen. It is shown here under its own front panel. The panel is 250 mm wide over the 230 mm board, leaving 10 mm on each side for bracing.</p>
       <figure class="board-figure board-figure--solo">
-        <div class="board-viewer" data-board-viewer data-src="../../assets/models/master-digital.bin?v=20261109t">
+        <div class="board-viewer" data-board-viewer data-src="../../assets/models/master-digital.bin?v=20261222a">
           <img class="board-viewer__poster" src="../../assets/img/master-digital.jpg" width="1600" height="900" loading="lazy" alt="3D render of the master digital section: a black anodized front panel with meters, buttons, encoders and a display window over the green master control board">
           <canvas class="board-viewer__canvas" tabindex="0" role="img"
                   aria-label="Interactive 3D model of the master digital section. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -150,8 +180,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/digital/<br><span>File:</span> digilog/digital/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Digital section</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

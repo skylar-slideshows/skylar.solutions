@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analog section | Digilog | Skylar Denno</title>
-  <meta name="description" content="Interactive 3D model of Digilog’s analog section: the routing motherboard with four channels of input, EQ, comp, sends and output cards plugged in.">
+  <meta name="description" content="Interactive 3D model of Digilog’s analog section: the routing motherboard with four channels of input, EQ, sends and output cards plugged in.">
   <link rel="canonical" href="https://skylar.solutions/digilog/analog/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ece8fa">
@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,13 +67,14 @@
     <header class="article__intro">
       <p class="crumbs"><a href="../">Digilog</a></p>
       <h1 class="article__title">Analog section</h1>
-      <p class="article__meta">The routing motherboard and the twenty cards that plug into it</p>
+      <p class="article__meta">The routing motherboard and the plug-in cards that process the audio</p>
     </header>
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/build-analog.py.
-         Instance groups: 1 input, 2 EQ, 3 comp, 4 sends, 5 output cards. -->
+         Instance groups: 1 input, 2 EQ, 4 sends, 5 output cards. Group 3 is a card that was not
+         built; the unchecked hidden box below keeps it out of view. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/analog-assembly.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/analog-assembly.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/analog-assembly.jpg" width="1600" height="900" alt="3D render of Digilog’s analog section: the green routing motherboard with four channels of plug-in cards stacked on it">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the analog section. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -83,7 +84,7 @@
           <legend class="visually-hidden">Cards to show</legend>
           <label><input type="checkbox" data-viewer-group="1" checked> Input</label>
           <label><input type="checkbox" data-viewer-group="2" checked> EQ</label>
-          <label><input type="checkbox" data-viewer-group="3" checked> Comp</label>
+          <input type="checkbox" data-viewer-group="3" autocomplete="off" hidden>
           <label><input type="checkbox" data-viewer-group="4" checked> Sends</label>
           <label><input type="checkbox" data-viewer-group="5" checked> Output</label>
         </fieldset>
@@ -94,29 +95,44 @@
 
     <section class="card-section" aria-labelledby="flow-title">
       <h2 class="card-section__title" id="flow-title">Signal flow</h2>
-      <p class="card-section__lead">One channel strip at block level; the routing board holds four. Dashed lines are control voltages from the digital section.</p>
+      <p class="card-section__lead">One channel strip at block level. The routing board holds four of these. Dashed lines are control voltages from the digital section.</p>
       <figure class="schematic">
-        <svg class="sch" viewBox="0 0 1100 500" role="img" aria-labelledby="sch-t sch-d"><title id="sch-t">Analog section, signal flow of one channel strip</title><desc id="sch-d">Block diagram of one channel strip. The input card (mic, line or Hi-Z preamps and a gain VCA) feeds the EQ card. After the EQ the signal goes three ways: to the output card, whose insert and fader-and-pan VCAs drive the balanced mix bus to the master; to the comp card&#x27;s level detector, whose gain decision comes back through the STM32 to the output card&#x27;s VCAs; and to the sends card&#x27;s seven VCAs, which feed the four aux buses. Control voltages and logic lines from the digital section set every card.</desc><defs><marker id="sch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><text class="sch-s" x="470" y="36" text-anchor="middle">control voltages and logic lines from the digital section</text><path class="sch-cv" d="M250 52 L710 52"/><path class="sch-cv" d="M250 52 L250 102" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M460 52 L460 102" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M710 52 L710 102" marker-end="url(#sch-arrow)"/><path class="sch-port" d="M20.9 137 L150 137 L160 150 L150 163 L20.9 163Z"/><text class="sch-pt" x="30.9" y="154.5" text-anchor="start">Mic, line, Hi-Z</text><path class="sch-w" d="M160 150 L170 150"/><rect class="sch-p" x="170" y="104" width="160" height="92" rx="10"/><text class="sch-t" x="250" y="150" text-anchor="middle">Input card</text><text class="sch-s" x="250" y="166" text-anchor="middle">preamps, gain VCA</text><path class="sch-w" d="M330 150 L380 150" marker-end="url(#sch-arrow)"/><rect class="sch-p" x="380" y="104" width="160" height="92" rx="10"/><path class="sch-icon" d="M428 142.496 L442.08 142.496 C453.6 142.496 453.6 123.68 460 123.68 C466.4 123.68 466.4 142.496 477.92 142.496 L492 142.496"/><path class="sch-axis" d="M428 153.56 L492 153.56"/><text class="sch-t" x="460" y="170.24" text-anchor="middle">EQ card</text><text class="sch-s" x="460" y="186.24" text-anchor="middle">four bands</text><path class="sch-w" d="M540 150 L620 150" marker-end="url(#sch-arrow)"/><circle class="sch-dot" cx="580" cy="150" r="4.5"/><rect class="sch-p" x="620" y="104" width="180" height="92" rx="10"/><text class="sch-t" x="710" y="150" text-anchor="middle">Output card</text><text class="sch-s" x="710" y="166" text-anchor="middle">insert, fader + pan VCAs</text><path class="sch-w" d="M800 134 L850 134"/><path class="sch-port" d="M850 121 L903.7 121 L913.7 134 L903.7 147 L850 147Z"/><text class="sch-pt" x="860" y="138.5" text-anchor="start">Mix L</text><path class="sch-w" d="M800 166 L850 166"/><path class="sch-port" d="M850 153 L903.7 153 L913.7 166 L903.7 179 L850 179Z"/><text class="sch-pt" x="860" y="170.5" text-anchor="start">Mix R</text><text class="sch-s" x="960" y="202" text-anchor="middle">balanced mix bus,</text><text class="sch-s" x="960" y="218" text-anchor="middle">to the master</text><path class="sch-w" d="M580 150 L580 410"/><circle class="sch-dot" cx="580" cy="306" r="4.5"/><path class="sch-w" d="M580 306 L620 306" marker-end="url(#sch-arrow)"/><rect class="sch-p" x="620" y="262" width="180" height="88" rx="10"/><path class="sch-icon" d="M678 307.12 Q686 270.832 694 307.12 Q702 270.832 710 307.12 Q718 270.832 726 307.12 Q734 270.832 742 307.12"/><text class="sch-t" x="710" y="325.36" text-anchor="middle">Comp card</text><text class="sch-s" x="710" y="341.36" text-anchor="middle">level detector</text><path class="sch-cv" d="M710 262 L710 198" marker-end="url(#sch-arrow)"/><text class="sch-s" x="722" y="234" text-anchor="start">gain, set by the STM32</text><path class="sch-w" d="M580 410 L620 410" marker-end="url(#sch-arrow)"/><rect class="sch-p" x="620" y="376" width="180" height="68" rx="10"/><text class="sch-t" x="710" y="410" text-anchor="middle">Sends card</text><text class="sch-s" x="710" y="426" text-anchor="middle">seven VCAs</text><path class="sch-w" d="M800 410 L850 410"/><path class="sch-port" d="M850 397 L941.4 397 L951.4 410 L941.4 423 L850 423Z"/><text class="sch-pt" x="860" y="414.5" text-anchor="start">Aux 1 to 4</text><path class="sch-cv" d="M710 492 L710 444" marker-end="url(#sch-arrow)"/><text class="sch-s" x="722" y="480" text-anchor="start">send CVs</text></svg>
+        <svg class="sch" viewBox="0 0 1100 390" role="img" aria-labelledby="sch-t sch-d"><title id="sch-t">Analog section, signal flow of one channel strip</title><desc id="sch-d">Block diagram of one channel strip. The input card (mic, line or Hi-Z preamps and a gain VCA) feeds the EQ card. After the EQ the signal goes two ways: to the output card, whose insert and fader-and-pan VCAs drive the balanced mix bus to the master; and to the sends card&#x27;s VCAs, which feed the four aux buses. Control voltages and logic lines from the digital section set every card.</desc><defs><marker id="sch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><text class="sch-s" x="470" y="36" text-anchor="middle">control voltages and logic lines from the digital section</text><path class="sch-cv" d="M250 52 L710 52"/><path class="sch-cv" d="M250 52 L250 102" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M460 52 L460 102" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M710 52 L710 102" marker-end="url(#sch-arrow)"/><path class="sch-port" d="M20.9 137 L150 137 L160 150 L150 163 L20.9 163Z"/><text class="sch-pt" x="30.9" y="154.5" text-anchor="start">Mic, line, Hi-Z</text><path class="sch-w" d="M160 150 L170 150"/><rect class="sch-p" x="170" y="104" width="160" height="92" rx="10"/><text class="sch-t" x="250" y="150" text-anchor="middle">Input card</text><text class="sch-s" x="250" y="166" text-anchor="middle">preamps, gain VCA</text><path class="sch-w" d="M330 150 L380 150" marker-end="url(#sch-arrow)"/><rect class="sch-p" x="380" y="104" width="160" height="92" rx="10"/><path class="sch-icon" d="M428 142.496 L442.08 142.496 C453.6 142.496 453.6 123.68 460 123.68 C466.4 123.68 466.4 142.496 477.92 142.496 L492 142.496"/><path class="sch-axis" d="M428 153.56 L492 153.56"/><text class="sch-t" x="460" y="170.24" text-anchor="middle">EQ card</text><text class="sch-s" x="460" y="186.24" text-anchor="middle">four bands</text><path class="sch-w" d="M540 150 L620 150" marker-end="url(#sch-arrow)"/><circle class="sch-dot" cx="580" cy="150" r="4.5"/><rect class="sch-p" x="620" y="104" width="180" height="92" rx="10"/><text class="sch-t" x="710" y="150" text-anchor="middle">Output card</text><text class="sch-s" x="710" y="166" text-anchor="middle">insert, fader + pan VCAs</text><path class="sch-w" d="M800 134 L850 134"/><path class="sch-port" d="M850 121 L903.7 121 L913.7 134 L903.7 147 L850 147Z"/><text class="sch-pt" x="860" y="138.5" text-anchor="start">Mix L</text><path class="sch-w" d="M800 166 L850 166"/><path class="sch-port" d="M850 153 L903.7 153 L913.7 166 L903.7 179 L850 179Z"/><text class="sch-pt" x="860" y="170.5" text-anchor="start">Mix R</text><text class="sch-s" x="960" y="202" text-anchor="middle">balanced mix bus,</text><text class="sch-s" x="960" y="218" text-anchor="middle">to the master</text><path class="sch-w" d="M580 150 L580 296"/><path class="sch-w" d="M580 296 L620 296" marker-end="url(#sch-arrow)"/><rect class="sch-p" x="620" y="262" width="180" height="68" rx="10"/><text class="sch-t" x="710" y="296" text-anchor="middle">Sends card</text><text class="sch-s" x="710" y="312" text-anchor="middle">send VCAs</text><path class="sch-w" d="M800 296 L850 296"/><path class="sch-port" d="M850 283 L941.4 283 L951.4 296 L941.4 309 L850 309Z"/><text class="sch-pt" x="860" y="300.5" text-anchor="start">Aux 1 to 4</text><path class="sch-cv" d="M710 378 L710 332" marker-end="url(#sch-arrow)"/><text class="sch-s" x="722" y="366" text-anchor="start">send CVs</text></svg>
       </figure>
     </section>
+
+    <div class="prose">
+      <h2>Why VCAs</h2>
+
+      <p>A potentiometer does two jobs at once. Its wiper position stores the setting, and its resistance applies that setting to the audio. Recall is hard because these two jobs are stuck inside the same mechanical part. Digilog splits them up. A microcontroller stores the setting as a number, and a voltage-controlled amplifier (VCA) applies it, with a DAC in between to turn the number into a control voltage. The audio stays analog from input to output.</p>
+
+      <p>The recallable consoles on the market do this with multiplying DACs (MDACs), which are very clean but expensive when a console needs hundreds of them, and which need a digital bus routed to every gain element, right next to the audio. A VCA costs much less and only needs one filtered DC voltage. What it gives up is that the audio passes through a transistor gain cell, which adds some noise and distortion, and its gain drifts with temperature. Most of the analog design effort went into those two problems.</p>
+
+    </div>
+
+    <figure class="article__figure shot shot--narrow">
+      <picture><source type="image/webp" srcset="../../assets/img/how/cards.webp"><img class="shot__img" src="../../assets/img/how/cards.jpg" width="1000" height="1333" loading="lazy" alt="Two rows of four green circuit boards plugged side by side into a larger green routing board"></picture>
+      <figcaption class="board-figure__caption">The analog cards for one bucket, plugged into their routing board during assembly. Each column is one channel. The longer cards are the EQs.</figcaption>
+    </figure>
 
     <div class="prose">
       <h2>Design notes</h2>
 
       <ul class="notes-list">
-        <li>The routing board hosts four channel strips, each made of five plug-in cards: input, EQ, compressor, output (pan/fader) and sends. A full 16-channel console uses four of these buckets.</li>
-        <li>No knob touches the audio: every setting is a DAC control voltage into a VCA, or a logic line driving an analog switch or relay.</li>
-        <li>The routing board brings in the control voltages from the DAC board on 1.27 mm headers, makes the logic lines with 74HC595 shift registers, and switches the mix bus with ADG1412 analog switches.</li>
-        <li>The balanced stereo mix bus and four aux buses leave on 2×12 ribbon headers for the next bucket and the master. Inserts use DRV135 line drivers and INA1651 balanced receivers.</li>
-        <li>Power comes in on Samtec HPM connectors (±15 V).</li>
-        <li>Safe power-up: every logic line has a pull-down and the DACs start from stored mute and flat settings, so a channel stays silent until the firmware takes over.</li>
-        <li>The VCAs are dB-linear (AS2180, THAT2180A and SSI2164). On the input, EQ, output and sends cards, each one has an NTC thermistor bonded to it to cancel its temperature drift.</li>
+        <li>The console is built in “buckets” of four channels. Each bucket has one routing board, which works like a motherboard, and each channel on it takes four small plug-in cards: input, EQ, sends and output (pan/fader). Four buckets make the full 16 channels.</li>
+        <li>Splitting the channel up this way meant each circuit could be designed, tested and fixed on its own, and a bad card can be swapped in seconds. The finished console holds more than fifty cards.</li>
+        <li>The model shows a bucket with all four cards on every channel. In the prototype, the EQ cards are on channels 1 to&nbsp;8. The empty slot on each channel was meant for a compressor, which was not built.</li>
+        <li>There is no wiring between the cards. Each one gets its ±15 V power, audio, control voltages and logic lines through pin headers on its underside, and the routing board does the rest.</li>
+        <li>No knob touches the audio. Every continuous setting is a control voltage from a DAC into a VCA, and every switch setting is a logic line into an analog switch or relay. A channel uses 19 control voltages, with one spare DAC output.</li>
+        <li>74HC595 shift registers on the routing board give every channel 16 logic lines. They power up with their outputs disabled, and pull-down resistors hold every switch in a safe state until the controller takes over.</li>
+        <li>The stereo mix bus is balanced and runs through all four buckets to the master section on ribbon cables. An ADG1412 switch connects each channel to the bus or takes it off, which is how mute and solo work.</li>
+        <li>The boards have solid ground planes, so return currents can form directly under their signal traces and don’t crosstalk with other signals. Control voltages are filtered right at the VCA they control and routed away from audio, since audio leaking into a control port is the main source of VCA distortion.</li>
       </ul>
     </div>
 
     <section class="card-section" aria-labelledby="results-title">
       <h2 class="card-section__title" id="results-title">Measured results</h2>
-      <p class="card-section__lead">Measured on the prototype through one full channel: line input, the EQ card set flat, the fader VCAs and the mix bus, over balanced lines with a Focusrite Scarlett Solo and PluginDoctor. All 16 channels were in place and open at unity, so their noise counts too. The converter was measured on its own first in loopback (flat, 0.0006% THD, a noise floor near &minus;130&nbsp;dB) and set to unity gain.</p>
+      <p class="card-section__lead">All of these were measured on the finished prototype through one full channel, from the line input to the mix bus, with the EQ card in the chain and set flat. The test gear was a Focusrite Scarlett Solo and PluginDoctor. The other 15 channels were left unmuted at unity gain with no input, so their noise is counted too. The converter was measured on its own first in loopback: it is very flat, with 0.0006% THD and a noise floor around &minus;130&nbsp;dB.</p>
       <div class="results-table-wrap">
         <table class="results-table">
           <thead>
@@ -133,7 +149,7 @@
           </tbody>
         </table>
       </div>
-      <p class="results-note">The published figures are at each maker&rsquo;s own levels, and some are THD+N, so they place these results rather than match them one for one. Clipping is symmetric and comes on hard: the odd harmonics all arrive within the last 0.35&nbsp;dB. Pushed to their full clean gain, the VCAs add mostly second harmonic, their usual signature. The noise is higher than on high-end consoles, mainly because the prototype&rsquo;s clear acrylic case shields nothing and the digital boards sit close to the analog ones; separate metal enclosures would fix most of it in a product.</p>
+      <p class="results-note">The published figures are measured at each manufacturer&rsquo;s own levels, and some are THD+N, so they are not a direct comparison. They do place 0.0025% comfortably within the range of professional consoles. The flatness is within those tolerances too, though their bandwidth often extends further beyond the audio range. Clipping is symmetric and very sudden: the odd harmonics all come in within the last 0.35&nbsp;dB. When the VCAs are pushed to their limits of clean gain, they add mostly second harmonic, which is their signature. The noise floor is the one figure that trails the commercial consoles. This is probably because the clear acrylic case, chosen to show off the inside of the console, does not shield anything, and the digital boards sit close to the analog ones. For a real product, the two sections can go in physically separate metal cases.</p>
       <div class="results-grid">
         <figure>
           <picture>
@@ -180,9 +196,44 @@
       </div>
     </section>
 
+    <section class="card-section" aria-labelledby="temp-title">
+      <h2 class="card-section__title" id="temp-title">Temperature drift</h2>
+      <p class="card-section__lead">A VCA&rsquo;s gain in dB drifts by about 0.33% per degree, which would make an exact recall impossible. A thermistor bonded to each VCA scales its control voltage to cancel this out. To test it, one VCA on a fader card kept its thermistor and the one beside it got a fixed resistor instead. Two EQ cards were compared in the same way. Everything was set cold, then measured again at the output once warm.</p>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col">Measured drift</th><th scope="col">With thermistor</th><th scope="col">Without thermistor</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Warm-up, 24 to 41&nbsp;&deg;C: fader gain set to &minus;20&nbsp;dB</th><td>too small to measure</td><td>+0.9&nbsp;dB</td></tr>
+            <tr><th scope="row">Warm-up, 24 to 41&nbsp;&deg;C: EQ band set to 1&nbsp;kHz</th><td>too small to measure</td><td>+70&nbsp;Hz</td></tr>
+            <tr><th scope="row">Extreme swing, &minus;20 to 65&nbsp;&deg;C: fader gain set to &minus;20&nbsp;dB</th><td>+1.7&nbsp;dB</td><td>+5.9&nbsp;dB</td></tr>
+            <tr><th scope="row">Extreme swing, &minus;20 to 65&nbsp;&deg;C: EQ band set to 1&nbsp;kHz</th><td>+100&nbsp;Hz</td><td>+350&nbsp;Hz</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">After an hour of being on, the analog section settles at about 41&nbsp;&deg;C, so the warm-up test is the swing the console really experiences. A simulation of the same test predicted about 1.1&nbsp;dB of drift without the thermistor and 0.03&nbsp;dB with it. The extreme test used a can of air duster and a hair dryer to see how far the compensation could be pushed. The thermistors still helped a lot, but they no longer cancel the drift, because the network was designed for the range the console actually works in. The full test setup, every plot and the circuit math are in the <a href="../digilog-final-report.pdf" target="_blank" rel="noopener">final report (PDF)</a>.</p>
+      <div class="results-grid">
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/temp-fader-card.webp">
+            <img src="../../assets/img/results/temp-fader-card.jpg" width="1000" height="750" loading="lazy" alt="Close-up of a green fader card with two empty VCA sockets, a thermistor beside one and a fixed resistor beside the other">
+          </picture>
+          <figcaption>The fader card used for the test, with a thermistor for one VCA and a fixed resistor for the other. For the test, the thermistor was held against its VCA with a thermal pad.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/results/temp-operating.webp">
+            <img src="../../assets/img/results/temp-operating.jpg" width="1200" height="900" loading="lazy" alt="An infrared thermometer reading 105.4 degrees Fahrenheit, held over the console">
+          </picture>
+          <figcaption>Reading the operating temperature of the analog section: about 105&nbsp;&deg;F, or 41&nbsp;&deg;C.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="board-cards" aria-labelledby="cards-title">
       <h2 class="board-cards__title" id="cards-title">The analog cards</h2>
-      <p class="board-cards__lead">My little subseries: five plug-in cards that do the actual analog audio processing, all sitting in the motherboard above. Each one opens in its own 3D viewer.</p>
+      <p class="board-cards__lead">My little subseries: four plug-in cards that do the actual analog audio processing, all sitting in the motherboard above. Each one opens in its own 3D viewer.</p>
       <ul class="board-cards__grid">
         <li>
           <a class="board-card" href="../input/">
@@ -200,15 +251,6 @@
               <img src="../../assets/img/eq-card-thumb.jpg" width="640" height="360" loading="lazy" alt="">
             </picture>
             <span>EQ</span>
-          </a>
-        </li>
-        <li>
-          <a class="board-card" href="../comp/">
-            <picture>
-              <source type="image/webp" srcset="../../assets/img/comp-card-thumb.webp">
-              <img src="../../assets/img/comp-card-thumb.jpg" width="640" height="360" loading="lazy" alt="">
-            </picture>
-            <span>Comp</span>
           </a>
         </li>
         <li>
@@ -234,16 +276,16 @@
 
     <section class="card-section" aria-labelledby="master-title">
       <h2 class="card-section__title" id="master-title">Master section board</h2>
-      <p class="card-section__lead">The master section on one 230 × 150 mm board: mix and aux summing, four stereo aux returns, the master insert, line drivers, the monitor section and the headphone amp.</p>
+      <p class="card-section__lead">This is where all four buckets end up. One 230 × 150 mm board sums the mix and the four aux buses, and adds four stereo aux returns, a switchable master insert, balanced line drivers for the main outputs, a monitor section and a headphone amplifier. The monitor volume knob is the only potentiometer in the audio path of the whole console. The listening level is not part of a mix, so it doesn’t need to be recalled.</p>
       <figure class="board-figure board-figure--solo">
-        <div class="board-viewer" data-board-viewer data-src="../../assets/models/master-analog.bin?v=20261109t">
+        <div class="board-viewer" data-board-viewer data-src="../../assets/models/master-analog.bin?v=20261222a">
           <img class="board-viewer__poster" src="../../assets/img/master-analog.jpg" width="1600" height="900" loading="lazy" alt="3D render of the green master section board, with eight THAT2180 VCAs standing in sockets">
           <canvas class="board-viewer__canvas" tabindex="0" role="img"
                   aria-label="Interactive 3D model of the master section board. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
           <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
           <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
         </div>
-        <figcaption class="board-figure__caption">Rendered from the STEP model. The eight THAT2180 VCAs (SIP-8) sit in sockets, and each pair shares a thermistor bent against one of them. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+        <figcaption class="board-figure__caption">Rendered from the STEP model. The eight aux return VCAs sit in sockets, and each pair shares a thermistor bent against one of them. They are modeled as THAT2180s. The finished console uses AS2180s, on small carriers that plug in exactly the same way. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
         <p class="board-credit">Every PCB pictured above was designed, routed, and tested by Skylar Denno.</p>
       </figure>
     </section>
@@ -253,8 +295,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/analog/<br><span>File:</span> digilog/analog/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Analog section</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

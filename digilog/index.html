@@ -37,10 +37,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../assets/site.css?v=20261109t">
-  <script src="../assets/site.js?v=20261109t" defer></script>
-  <script src="../assets/pcb-traces.js?v=20261109t" defer></script>
-  <script src="../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=20261222a">
+  <link rel="stylesheet" href="../assets/tracker.css?v=20261222a">
+  <script src="../assets/site.js?v=20261222a" defer></script>
+  <script src="../assets/pcb-traces.js?v=20261222a" defer></script>
+  <script src="../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,9 +68,40 @@
   <main class="sheet article" id="main">
     <div class="sheet-frame" aria-hidden="true"></div>
 
+    <!-- Project progress tracker (assets/tracker.css) -->
+    <div class="tracker">
+      <ol class="tracker__stages" role="list" aria-label="Project progress">
+        <li class="tracker__stage is-done" style="--i:0">
+          <span class="tracker__number" aria-hidden="true">1</span>
+          <span class="tracker__label">Planning</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:1">
+          <span class="tracker__number" aria-hidden="true">2</span>
+          <span class="tracker__label">Design</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:2">
+          <span class="tracker__number" aria-hidden="true">3</span>
+          <span class="tracker__label">Assembly</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:3">
+          <span class="tracker__number" aria-hidden="true">4</span>
+          <span class="tracker__label">Testing</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:4">
+          <span class="tracker__number" aria-hidden="true">5</span>
+          <span class="tracker__label">Finished</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+      </ol>
+    </div>
+
     <header class="article__intro">
       <h1 class="article__title">Instant-recall music mixing console with digital control of fully analog signal paths</h1>
-      <p class="article__meta">Digilog, my team’s capstone project, fall 2026</p>
+      <p class="article__meta">Digilog, my team’s finished capstone project, fall 2026</p>
     </header>
 
     <!-- Hovering the image draws the PCB traces (assets/pcb-traces.js). -->
@@ -87,43 +119,177 @@
       </div>
     </figure>
 
+    <!-- The project in a page: one button per subpage, grouped the way the console is built -->
+    <nav class="console-nav" aria-label="Digilog pages">
+      <section class="console-nav__section" aria-labelledby="nav-digital">
+        <h2 class="console-nav__title" id="nav-digital">Digital section</h2>
+        <ul class="console-nav__list">
+          <li>
+            <a class="console-nav__link" href="digital/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/digital-assembly.webp">
+                <img src="../assets/img/icons/digital-assembly.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Digital section overview</span><span class="console-nav__note">The control surface with its STM32 and DAC boards</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="controls/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/controls-assembly.webp">
+                <img src="../assets/img/icons/controls-assembly.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Controls board</span><span class="console-nav__note">Knobs, buttons, faders and the interactive control surface</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="stm32/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/digital-dev-board.webp">
+                <img src="../assets/img/icons/digital-dev-board.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Digital system dev board</span><span class="console-nav__note">The STM32 board that runs the digital side</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="console-nav__section" aria-labelledby="nav-analog">
+        <h2 class="console-nav__title" id="nav-analog">Analog section</h2>
+        <ul class="console-nav__list">
+          <li>
+            <a class="console-nav__link" href="analog/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/analog-assembly.webp">
+                <img src="../assets/img/icons/analog-assembly.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Analog section overview</span><span class="console-nav__note">The routing board, signal flow and measured results</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="input/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/input-card.webp">
+                <img src="../assets/img/icons/input-card.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Input card</span><span class="console-nav__note">Source select, preamp and input gain</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="eq/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/eq-card.webp">
+                <img src="../assets/img/icons/eq-card.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">EQ card</span><span class="console-nav__note">Four voltage-controlled bands</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="sends/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/sends-card.webp">
+                <img src="../assets/img/icons/sends-card.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Sends card</span><span class="console-nav__note">Taps to the four aux buses</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="output/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/fader-vca-card.webp">
+                <img src="../assets/img/icons/fader-vca-card.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Output card</span><span class="console-nav__note">Pan and fader onto the stereo mix bus</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="console-nav__section" aria-labelledby="nav-master">
+        <h2 class="console-nav__title" id="nav-master">Master section</h2>
+        <ul class="console-nav__list">
+          <li>
+            <a class="console-nav__link" href="digital/#master-title">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/master-digital.webp">
+                <img src="../assets/img/icons/master-digital.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Master digital section</span><span class="console-nav__note">The master control board and its front panel</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="analog/#master-title">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/icons/master-analog.webp">
+                <img src="../assets/img/icons/master-analog.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Master analog board</span><span class="console-nav__note">Bus summing, aux returns, monitoring and headphones</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </nav>
+
+    <div class="prose">
+      <h2>The problem</h2>
+
+      <p>Many mixing engineers still choose analog hardware for its sound and hands-on workflow, but an analog mix lives in the physical positions of hundreds of knobs. Returning to a mix means turning every one of them back by hand from notes and photos, and even then it is only ever close to the original. The consoles that solve this are priced for large commercial studios.</p>
+
+      <p>Digilog is a 16-channel console that keeps the audio path fully analog while putting every setting under digital control. A whole mix can be saved to a file and recalled in an instant, any control can be automated against a DAW’s timeline, and the whole console can be run from a computer.</p>
+
+      <h2>How it works</h2>
+
+      <p>A normal knob does two jobs at once. Its position stores the setting, and its resistance applies that setting to the audio. That is why an analog mix is so hard to save. Digilog splits the two jobs up: a microcontroller stores the setting, and an analog part applies it.</p>
+
+      <p>The easiest way to follow it is to move one fader to −20 dB:</p>
+
+      <ul class="notes-list">
+        <li><strong>1. The controller stores a number.</strong> It reads the fader’s position and keeps it in memory. This is the only place the setting lives, so saving a mix just means writing these numbers to a file.</li>
+        <li><strong>2. A DAC turns the number into a voltage.</strong> A digital to analog converter (DAC) puts out a steady DC voltage, here 1.28 V. This is called a control voltage.</li>
+        <li><strong>3. The voltage sets a VCA.</strong> A voltage-controlled amplifier (VCA) is an analog part whose gain in dB follows a DC voltage. Here it turns the audio down by 20 dB.</li>
+        <li><strong>4. The audio only ever passes through the VCA.</strong> It is never converted to digital. The control voltage tells the analog circuit what to do, like a hand on a knob.</li>
+      </ul>
+
+      <p>Recall is the same thing without the hand. The controller loads the saved numbers, the DACs put out the same voltages, and every setting returns at once. The motorized faders and the LED rings around the knobs move to match.</p>
+    </div>
+
+    <figure class="article__figure shot">
+      <a href="../assets/img/how/system.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/how/system.webp"><img class="shot__img" src="../assets/img/how/system.jpg" width="1920" height="1080" loading="lazy" alt="Block diagram of one channel. On the digital side, a microcontroller reads encoders, buttons and a fader and drives DACs and shift registers. On the analog side, audio passes through the input, EQ, sends and fader cards to the mix bus. Only control voltages and logic lines cross between the two sides."></picture></a>
+      <figcaption class="board-figure__caption">One channel of the console. Follow the audio along the bottom, from In to the fader card and up to the main outputs. The red lines (control voltages) and blue lines (on/off switches) are the only things that cross from the digital side to the analog side. Opens full size in a new tab.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>That is one channel. The console has 16 of them, so the work is shared between five microcontrollers. Each bucket controller runs a group of four channels, called a bucket. The master controller keeps a copy of every setting, saves the mixes, and talks to the computer.</p>
+    </div>
+
+    <figure class="article__figure shot">
+      <a href="../assets/img/how/digital-system.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/how/digital-system.webp"><img class="shot__img" src="../assets/img/how/digital-system.jpg" width="1700" height="941" loading="lazy" alt="Block diagram: a master controller with an SD card, a 7-inch screen and a USB link to a computer, connected over SPI to four bucket controllers. One bucket is expanded to show its expanders, DACs, LED chain, screens and faders."></picture></a>
+      <figcaption class="board-figure__caption">The whole digital system. Top: the master controller and the four bucket controllers. Bottom: what is inside each bucket. The <a href="digital/">digital section</a> page goes through it in detail. Opens full size in a new tab.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>Because every setting is a number, the console can also replay changes over time. This is called automation. While a song plays in the computer’s audio software (the DAW), the console records every move and then repeats it at the same moment on the next playback.</p>
+    </div>
+
+    <figure class="article__figure shot shot--narrow">
+      <a href="../assets/img/how/automation.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../assets/img/how/automation.webp"><img class="shot__img" src="../assets/img/how/automation.jpg" width="1500" height="397" loading="lazy" alt="Diagram: the DAW sends timecode to the master controller, which timestamps moves from the bucket controllers, stores them on the SD card, and sends them back on playback"></picture></a>
+      <figcaption class="board-figure__caption">Automation. Solid lines are recording: a control moves, and the master stores the move with the time in the song. Dashed lines are playback: the master sends the move back, as if someone were turning the knob. Opens full size in a new tab.</figcaption>
+    </figure>
+
+    <figure class="article__figure shot shot--narrow">
+      <picture><source type="image/webp" srcset="../assets/img/how/console-top.webp"><img class="shot__img" src="../assets/img/how/console-top.jpg" width="1600" height="1139" loading="lazy" alt="The Digilog console from above: channel strips with colored knobs and faders on both sides of a center section with a screen, meters and a large knob"></picture>
+      <figcaption class="board-figure__caption">The finished console from above. There are two buckets, or eight channels, on each side. The master section in the middle adds all 16 channels together, saves the mixes and talks to the computer.</figcaption>
+    </figure>
+
     <div class="prose">
       <h2>So here is what I did</h2>
 
-      <p>I did a large amount of the project, specifically nearly all the hardware. I just spent this entire Fall living and breathing digital system integration, MCUs, and mixed signal PCB design. I literally put entire weeks into KiCAD. I designed, from schematic to physical assembly and validation, a total of ten individual PCBs (not counting the ones with &lt; 4 layers) in the past four months, all for this project. These include:</p>
+      <p>I did a large amount of the project, specifically nearly all the hardware. I spent the entire Fall of 2026 living and breathing digital system integration, MCUs, and mixed signal PCB design. I literally put entire weeks into KiCAD. I designed, from schematic to physical assembly and validation, a total of ten individual PCBs (not counting the ones with &lt; 4 layers) in four months, all for this project. These include:</p>
 
       <ul>
         <li>Two different STM32 boards with displays (FMC/parallel), I2C, SPI, USB-C, and UART;</li>
-        <li>Five low noise, low crosstalk, highly linear, analog audio processing “mini-boards” and two larger analog routing motherboards; and</li>
+        <li>Four low noise, low crosstalk, highly linear, analog audio processing “mini-boards” and two larger analog routing motherboards; and</li>
         <li>A user controls board utilizing MCP23017 GPIO expanders, rotary encoders, and shift-register driven LED displays.</li>
       </ul>
     </div>
-
-    <!-- The two halves of the console, each with its own page -->
-    <section class="board-cards" aria-labelledby="sections-title">
-      <h2 class="board-cards__title" id="sections-title">The hardware</h2>
-      <p class="board-cards__lead">Digilog’s hardware splits into two halves, each with its own page and a 3D model you can take apart.</p>
-      <ul class="board-cards__grid board-cards__grid--sections">
-        <li>
-          <a class="board-card" href="digital/">
-            <picture>
-              <source type="image/webp" srcset="../assets/img/digital-assembly-thumb.webp">
-              <img src="../assets/img/digital-assembly-thumb.jpg" width="1280" height="720" loading="lazy" alt="">
-            </picture>
-            <span>Digital section</span>
-          </a>
-        </li>
-        <li>
-          <a class="board-card" href="analog/">
-            <picture>
-              <source type="image/webp" srcset="../assets/img/analog-assembly-thumb.webp">
-              <img src="../assets/img/analog-assembly-thumb.jpg" width="1280" height="720" loading="lazy" alt="">
-            </picture>
-            <span>Analog section</span>
-          </a>
-        </li>
-      </ul>
-    </section>
 
     <div class="prose">
       <p>In addition to this, I wrote a large amount of the firmware, including designing the I2C polling scheme, a few FreeRTOS tasks, and writing low level hardware code. I also wrote code that allows the console to receive timecode and transport commands from industry standard Digital Audio Workstation (DAW) programs, and I wrote a standalone console remote control and configuration computer program.</p>
@@ -133,6 +299,12 @@
       <p>To be able to do all of this in a single semester, I used Claude initially as an idea “bouncing” board to help me build the first ideas. (Note however that this concept is my own original idea). Later in the semester, I came up with creative ways to use AI to increase productivity through the automation of annoying tasks. For example, a recording console has a lot of parallelism in its channels, so there were a lot of places I routed one channel or drew one schematic and told Claude to copy the routing over to the other identical channels under their corresponding nets.</p>
 
       <p>I am confident and have decent experience with using AI tools (GitHub Copilot and Claude Code) to help me write code. I know how to get these tools to do the right things and go the right direction. I can make .md skill files to explain more complex criteria to AI or give necessary technical context to my teammates’ AIs to also work on the project. At this point, I can “PCBify” nearly anything, and I feel confident in being able to at least help undertake designing complex systems like this, but of course, I have a lot I can also learn from more senior engineers.</p>
+
+      <h2>How it turned out</h2>
+
+      <p>The finished prototype is a complete, working 16-channel console. It measured 0.0025% THD at 1 kHz and a frequency response within ±0.1 dB from 60 Hz to 4 kHz, which holds up against professional consoles. The noise floor of about −78 dBu is the one figure that trails them, probably because the clear acrylic case doesn’t shield anything. The front panel also has controls for a compressor, which we didn’t build.</p>
+
+      <p>The team was me, Darya Petrova, Evan Forcucci, Xinhao Chen and Luke Garrity, with Milad Siami as our advisor.</p>
     </div>
 
     <!-- An op-amp buffer, for the analog signal path -->
@@ -150,6 +322,8 @@
       <p class="talk__text">I know I do!!!</p>
       <div class="talk__actions">
         <a class="button" href="mailto:skylar.denno@gmail.com?subject=Your%20mixing%20console%20project">Email me</a>
+        <a class="button button--quiet" href="digilog-final-report.pdf" target="_blank" rel="noopener">Read the final report</a>
+        <a class="button button--quiet" href="https://github.com/skylar-slideshows/Digilog_Capstone" target="_blank" rel="noopener">See the project on GitHub</a>
         <a class="button button--quiet" href="https://www.linkedin.com/in/skylardenno/" target="_blank" rel="noopener me">Connect on LinkedIn</a>
       </div>
     </section>
@@ -159,8 +333,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/<br><span>File:</span> digilog/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Instant-recall mixing console</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

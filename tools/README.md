@@ -10,7 +10,7 @@ across (0402s, 0201s) become a few coloured boxes, and pin holes under 1.3 mm
 (with `--fill-holes 1.3`) are left out of the board itself, since a pin or a
 tented via fills them anyway. Cards use `--tol 0.02`; the big boards `--tol 0.03`.
 
-## Cards (input, EQ, comp, sends, output)
+## Cards (input, EQ, sends, output)
 
 Convert with `--parts`, then run `fix-cards.py` (grey film caps where the
 export lost them or made them red, bipolar electrolytics without their band
@@ -25,7 +25,6 @@ edits meshes, so the parts list is still valid for `add-thermistors.py`.
     EQ:     fix-cards.py ... --film --bipolar -                     (then add-thermistors.py)
     output: fix-cards.py PAN_FADER/... --film --bipolar - --soic U2 (then add-thermistors.py)
     sends:  fix-cards.py ... --bipolar -                            (then add-thermistors.py)
-    comp:   fix-cards.py ... --film                                 (no thermistors)
 
 `--bipolar` takes the references to leave polarized (C5 is the input card's
 big 100 µF), or `-` for none.
@@ -125,9 +124,11 @@ piece (`--box-parts`). The fixes and thermistors are applied as usual, with
     node tools/step-to-mesh.mjs EQ_card.step lite/eq.bin --tol 0.06 --fill-holes 1.3 --box-small 4 --box-parts "$BOX" --parts lite/eq.json
     python3 tools/fix-cards.py EQ/EQ.kicad_pcb lite/eq.bin lite/eq.json --film --bipolar -
     python3 tools/add-thermistors.py EQ/EQ.kicad_pcb lite/eq.bin lite/eq.json --lite
-    (the same for input, comp, sends and output, with the options from the cards section)
+    (the same for input, sends and output, with the options from the cards section)
     python3 tools/build-analog.py asm.parts.json lite/routing.bin lite/input.bin lite/eq.bin lite/comp.bin lite/sends.bin lite/output.bin assets/models/analog-assembly.bin
 
+The compressor card was not built, so its page is gone and the analog page keeps
+group 3 hidden with an unchecked box. The mesh still holds it.
 The card types are instance groups 1 to 5 (input, EQ, comp, sends, output) for
 the analog page's checkboxes.
 
@@ -198,18 +199,23 @@ layer carries (for the captions). Rasterize them to JPEG and WebP in
 
 ## Card schematics
 
-The full schematics in each card page's "See schematics" box are drawn straight
-from the KiCad files, one SVG per sheet, in the site's colours on light paper:
+The full schematics in each card page's "See schematics" box are images of the
+PDFs in the final report's `appendix pdfs` folder. Each sheet has a 2000 px WebP
+for the page and a 300 dpi PNG that opens when it's clicked:
 
-    python3 tools/render-schematic.py INPUT/INPUT.kicad_sch assets/schematics/input.svg --bipolar C3,C4,C33
-    python3 tools/render-schematic.py EQ/EQ.kicad_sch assets/schematics/eq-1.svg
-    python3 tools/render-schematic.py EQ/lf_hf.kicad_sch assets/schematics/eq-2.svg
-    python3 tools/render-schematic.py EQ/lmf.kicad_sch assets/schematics/eq-3.svg
-    python3 tools/render-schematic.py EQ/hmf.kicad_sch assets/schematics/eq-4.svg
-    python3 tools/render-schematic.py COMP/COMP.kicad_sch assets/schematics/comp.svg
-    python3 tools/render-schematic.py PAN_FADER/PAN_FADER.kicad_sch assets/schematics/output.svg
-    python3 tools/render-schematic.py SENDS/SENDS.kicad_sch assets/schematics/sends.svg
+| Image | PDF | PDF page |
+|---|---|---|
+| `input` | `all_other_analog_cards.pdf` | 2 |
+| `eq-1` (top level) | `all_other_analog_cards.pdf` | 3 |
+| `eq-2` (LF and HF) | `all_other_analog_cards.pdf` | 4 |
+| `eq-3` (LMF) | `all_other_analog_cards.pdf` | 6 |
+| `eq-4` (HMF) | `all_other_analog_cards.pdf` | 5 |
+| `sends` | `all_other_analog_cards.pdf` | 1 |
+| `output` (white margin cropped) | `fadervca.pdf` | 1 |
 
+    pdftoppm -r 300 -png -singlefile -f 2 -l 2 all_other_analog_cards.pdf assets/schematics/input
+
+`tools/render-schematic.py` can also draw a schematic straight from its KiCad file.
 `--check` reports how many pin ends land on a wire, junction, label or pin (a
 quick test of the symbol transforms). Labels connected to nothing are left out of
 the drawing (the tool lists them), so a stray label can't stretch the page. `--bipolar` lists electrolytics drawn with a

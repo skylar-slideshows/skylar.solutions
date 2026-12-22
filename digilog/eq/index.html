@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EQ card | Digilog | Skylar Denno</title>
-  <meta name="description" content="Interactive 3D model of the EQ card. One of the five analog mini-boards in Digilog.">
+  <meta name="description" content="Interactive 3D model of the EQ card. One of the four analog mini-boards in Digilog.">
   <link rel="canonical" href="https://skylar.solutions/digilog/eq/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ece8fa">
@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://skylar.solutions/digilog/eq/">
   <meta property="og:site_name" content="Skylar Denno">
   <meta property="og:title" content="EQ card | Digilog">
-  <meta property="og:description" content="One of the five analog mini-boards in Digilog, in 3D.">
+  <meta property="og:description" content="One of the four analog mini-boards in Digilog, in 3D.">
   <meta property="og:image" content="https://skylar.solutions/assets/img/eq-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,12 +67,12 @@
     <header class="article__intro">
       <p class="crumbs"><a href="../">Digilog</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="../analog/">Analog section</a></p>
       <h1 class="article__title">EQ card</h1>
-      <p class="article__meta">One of the five analog mini-boards in Digilog</p>
+      <p class="article__meta">One of the four analog mini-boards in Digilog</p>
     </header>
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/step-to-mesh.mjs. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/eq-card.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/eq-card.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/eq-card.jpg" width="1600" height="900" alt="3D render of the EQ card circuit board">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the EQ card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -91,17 +91,34 @@
       </figure>
     </section>
 
+    <section class="card-section" aria-labelledby="band-title">
+      <h2 class="card-section__title" id="band-title">Inside one band</h2>
+      <p class="card-section__lead">An EQ band is a filter that picks out one part of the sound, plus a gain control that decides how much of that part to add back. Two drawings show the two halves. In both, a triangle with a crossed box on its input is a VCA, and each VCA replaces one knob.</p>
+      <figure class="article__figure shot shot--narrow" style="margin-top: 1.5rem">
+        <a href="../../assets/img/how/eq-boost-cut.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/how/eq-boost-cut.webp"><img class="shot__img" src="../../assets/img/how/eq-boost-cut.jpg" width="1468" height="578" loading="lazy" alt="Simplified circuit: a boost or cut switch feeds a filter block, whose output passes through a VCA labeled g and is summed with the dry signal"></picture></a>
+        <figcaption class="board-figure__caption">The whole band. The filter (SVF) picks out the chosen frequencies, and the VCA marked g sets how much of them is added to the original signal. The switch on the left chooses boost or cut. With g fully off, the signal passes straight through unchanged. Opens full size in a new tab.</figcaption>
+      </figure>
+      <figure class="article__figure shot shot--narrow" style="margin-top: 1.5rem">
+        <a href="../../assets/img/how/eq-filter.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/how/eq-filter.webp"><img class="shot__img" src="../../assets/img/how/eq-filter.jpg" width="1174" height="486" loading="lazy" alt="Simplified circuit of a state variable filter with two VCAs labeled Af in front of the integrators and two labeled Aq in the damping path"></picture></a>
+        <figcaption class="board-figure__caption">Inside the filter block, for one of the two mid bands. The two VCAs marked A<sub>f</sub> move the filter up and down in frequency. The two marked A<sub>q</sub> make it wider or narrower. The low and high bands leave out the A<sub>q</sub> pair. Opens full size in a new tab.</figcaption>
+      </figure>
+    </section>
+
     <section class="card-section" aria-labelledby="notes-title">
       <h2 class="card-section__title" id="notes-title">Design notes</h2>
       <ul class="notes-list">
-        <li>Four bands in series: LF and HF switch between shelf and bell, and LMF and HMF are bells with variable width.</li>
-        <li>Bands: LF 32–590 Hz, LMF 146 Hz–2.68 kHz, HMF 400 Hz–7.37 kHz, HF 1.23–22.7 kHz.</li>
-        <li>Every parameter is a control voltage: each band is a state-variable filter whose integrators are tuned by SSI2164 VCA channels, and an AS2180 VCA sets how much of the band is mixed in.</li>
-        <li>Frequency and Q follow exponential laws, so equal voltage steps are equal musical intervals.</li>
-        <li>Boost or cut is a logic line through an ADG1436, and a cut is the exact mirror of the same boost. 0 V is flat, so the EQ powers up flat.</li>
-        <li>The SSI2164s run in class AB, which in simulation was about 8 dB quieter than class A with a band boosted. The class-A resistors are left unfitted.</li>
-        <li>Ten 47 kΩ NTC thermistors bonded to the VCAs keep the frequencies and gains steady with temperature.</li>
-        <li>The SSI2164s sit on small castellated breakout modules, soldered face-out to the underside of the card.</li>
+        <li>This is the most complicated analog board in the console. It has four bands in series, each with ±15 dB of gain.</li>
+        <li>LF (65 to 550 Hz) and HF (1.5 to 13 kHz) switch between shelf and bell with a fixed Q of 0.7. LMF (180 Hz to 2.5 kHz) and HMF (500 Hz to 7 kHz) are bells with a variable Q from 0.5 to 5.</li>
+        <li>Each band is a state variable filter: a summing amplifier followed by two integrators in a loop. Normally a dual potentiometer would set the frequency by changing both integrator resistors together. Here, an SSI2164 VCA cell sits in front of each integrator and scales the current flowing into it, so a control voltage sets the frequency.</li>
+        <li>The VCA is exponential in its control voltage, so the frequency is too. Equal steps of control voltage move the band by equal musical intervals, which is exactly how an EQ frequency knob should feel.</li>
+        <li>On the two mid bands, two more VCA cells give a voltage-controlled Q while keeping the peak gain constant.</li>
+        <li>An AS2180 VCA sets how much of the filter is added back to the dry signal. For a cut, an ADG1436 switch puts the same filter inside a feedback loop, so a cut is the exact mirror image of the boost.</li>
+        <li>At 0 V a band is completely out of the signal, so the EQ powers up flat and an unused band adds nothing.</li>
+        <li>The SSI2164s are biased in class AB, which in simulation was about 8 dB quieter than class A with a band boosted.</li>
+        <li>Ten thermistors on the card keep the frequencies and gains from drifting. In the <a href="../analog/#temp-title">warm-up test</a>, a 1 kHz band without them went 7% sharp, which is more than a semitone. With them, the change was too small to measure.</li>
+        <li>Two opposing ±7.5 dB bells measured 0.012% THD. That sits between the classic, colorful designs and the modern, transparent ones.</li>
+        <li>The SSI2164s sit on small castellated modules soldered to the underside of the card. These turned out to be the least reliable joints in the console: two of the first ten EQ cards had one dead band each from an open joint that looked fine from above. Reflowing the module with more solder fixed it, and the lesson for the next revision is to solder the SSI2164 directly to the card.</li>
+        <li>Eight EQ cards were assembled, so channels 1 to 8 of the finished console have an EQ.</li>
       </ul>
     </section>
 
@@ -168,42 +185,41 @@
       </ul>
     </section>
 
-    <nav class="card-nav" aria-label="The five mini-boards">
+    <nav class="card-nav" aria-label="The four mini-boards">
       <ul>
         <li><a href="../input/">Input card</a></li>
         <li><a href="../eq/" aria-current="page">EQ card</a></li>
-        <li><a href="../comp/">Comp card</a></li>
         <li><a href="../sends/">Sends card</a></li>
         <li><a href="../output/">Output (fader VCA)</a></li>
       </ul>
     </nav>
 
 
-    <!-- Full schematics, rendered from the KiCad files with tools/render-schematic.py -->
+    <!-- Full schematics, rendered from the PDFs in the final report's appendix (see tools/README.md) -->
     <details class="schematics">
       <summary>See schematics</summary>
       <div class="schematics__pages">
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-1.svg?v=20261109t" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-1.svg?v=20261109t" width="703" height="698" loading="lazy" alt="Full schematic: top level, with the three band sheets">
+          <a href="../../assets/schematics/eq-1.png?v=20261222a" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-1.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: top level, with the three band sheets">
           </a>
           <figcaption>Sheet 1 of 4: Top level, with the three band sheets. Opens full size in a new tab.</figcaption>
         </figure>
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-2.svg?v=20261109t" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-2.svg?v=20261109t" width="1592" height="1059" loading="lazy" alt="Full schematic: lf and hf bands">
+          <a href="../../assets/schematics/eq-2.png?v=20261222a" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-2.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: lf and hf bands">
           </a>
           <figcaption>Sheet 2 of 4: LF and HF bands. Opens full size in a new tab.</figcaption>
         </figure>
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-3.svg?v=20261109t" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-3.svg?v=20261109t" width="1511" height="1062" loading="lazy" alt="Full schematic: lmf band">
+          <a href="../../assets/schematics/eq-3.png?v=20261222a" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-3.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: lmf band">
           </a>
           <figcaption>Sheet 3 of 4: LMF band. Opens full size in a new tab.</figcaption>
         </figure>
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-4.svg?v=20261109t" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-4.svg?v=20261109t" width="1511" height="1062" loading="lazy" alt="Full schematic: hmf band">
+          <a href="../../assets/schematics/eq-4.png?v=20261222a" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-4.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: hmf band">
           </a>
           <figcaption>Sheet 4 of 4: HMF band. Opens full size in a new tab.</figcaption>
         </figure>
@@ -215,8 +231,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/eq/<br><span>File:</span> digilog/eq/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> EQ card</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

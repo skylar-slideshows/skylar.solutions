@@ -37,8 +37,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../assets/site.css?v=20261109t">
-  <script src="../assets/site.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=20261222a">
+  <link rel="stylesheet" href="../assets/tracker.css?v=20261222a">
+  <script src="../assets/site.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +65,37 @@
   <!-- Drawn as schematic sheet "/denoise/" -->
   <main class="sheet article" id="main">
     <div class="sheet-frame" aria-hidden="true"></div>
+
+    <!-- Project progress tracker (assets/tracker.css) -->
+    <div class="tracker">
+      <ol class="tracker__stages" role="list" aria-label="Project progress">
+        <li class="tracker__stage is-done" style="--i:0">
+          <span class="tracker__number" aria-hidden="true">1</span>
+          <span class="tracker__label">Planning</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:1">
+          <span class="tracker__number" aria-hidden="true">2</span>
+          <span class="tracker__label">Design</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:2">
+          <span class="tracker__number" aria-hidden="true">3</span>
+          <span class="tracker__label">Training</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:3">
+          <span class="tracker__number" aria-hidden="true">4</span>
+          <span class="tracker__label">Testing</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:4">
+          <span class="tracker__number" aria-hidden="true">5</span>
+          <span class="tracker__label">Finished</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+      </ol>
+    </div>
 
     <header class="article__intro">
       <h1 class="article__title">Speech noise reduction using LSTM neural networks</h1>
@@ -283,8 +315,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /denoise/<br><span>File:</span> denoise/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> LSTM speech denoiser</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

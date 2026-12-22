@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sends card | Digilog | Skylar Denno</title>
-  <meta name="description" content="Interactive 3D model of the Sends card. One of the five analog mini-boards in Digilog.">
+  <meta name="description" content="Interactive 3D model of the Sends card. One of the four analog mini-boards in Digilog.">
   <link rel="canonical" href="https://skylar.solutions/digilog/sends/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ece8fa">
@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://skylar.solutions/digilog/sends/">
   <meta property="og:site_name" content="Skylar Denno">
   <meta property="og:title" content="Sends card | Digilog">
-  <meta property="og:description" content="One of the five analog mini-boards in Digilog, in 3D.">
+  <meta property="og:description" content="One of the four analog mini-boards in Digilog, in 3D.">
   <meta property="og:image" content="https://skylar.solutions/assets/img/sends-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,12 +67,12 @@
     <header class="article__intro">
       <p class="crumbs"><a href="../">Digilog</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="../analog/">Analog section</a></p>
       <h1 class="article__title">Sends card</h1>
-      <p class="article__meta">One of the five analog mini-boards in Digilog</p>
+      <p class="article__meta">One of the four analog mini-boards in Digilog</p>
     </header>
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/step-to-mesh.mjs. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/sends-card.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/sends-card.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/sends-card.jpg" width="1600" height="900" alt="3D render of the Sends card circuit board">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the Sends card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -87,19 +87,20 @@
       <h2 class="card-section__title" id="schematic-title">How it works</h2>
       <p class="card-section__lead">A simplified schematic: just the signal path, with the details left out. Dashed lines are control voltages from the console’s controller.</p>
       <figure class="schematic">
-        <svg class="sch" viewBox="0 0 1100 360" role="img" aria-labelledby="sch-t sch-d"><title id="sch-t">Sends card, simplified schematic</title><desc id="sch-d">One input buffer feeds seven VCAs side by side: three stereo sends (left and right) and one mono send. Each VCA has its own control voltage, so every send level is set independently.</desc><defs><marker id="sch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><path class="sch-port" d="M68.92 57 L100 57 L110 70 L100 83 L68.92 83Z"/><text class="sch-pt" x="78.92" y="74.5" text-anchor="start">In</text><path class="sch-w" d="M110 70 L140 70"/><path class="sch-p" d="M140 46 L196 70 L140 94Z"/><text class="sch-t" x="162.4" y="34" text-anchor="middle">buffer</text><path class="sch-w" d="M196 70 L1026 70"/><circle class="sch-dot" cx="282" cy="70" r="4.5"/><path class="sch-w" d="M282 70 L282 120"/><path class="sch-p" d="M256 120 L282 184 L308 120Z"/><path class="sch-vca" d="M260 169.92 L306 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M230 150 L260 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M282 184 L282 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="240.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="282" y="259" text-anchor="middle">Send 1 L</text><circle class="sch-dot" cx="406" cy="70" r="4.5"/><path class="sch-w" d="M406 70 L406 120"/><path class="sch-p" d="M380 120 L406 184 L432 120Z"/><path class="sch-vca" d="M384 169.92 L430 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M354 150 L384 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M406 184 L406 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="364.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="406" y="259" text-anchor="middle">Send 1 R</text><circle class="sch-dot" cx="530" cy="70" r="4.5"/><path class="sch-w" d="M530 70 L530 120"/><path class="sch-p" d="M504 120 L530 184 L556 120Z"/><path class="sch-vca" d="M508 169.92 L554 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M478 150 L508 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M530 184 L530 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="488.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="530" y="259" text-anchor="middle">Send 2 L</text><circle class="sch-dot" cx="654" cy="70" r="4.5"/><path class="sch-w" d="M654 70 L654 120"/><path class="sch-p" d="M628 120 L654 184 L680 120Z"/><path class="sch-vca" d="M632 169.92 L678 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M602 150 L632 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M654 184 L654 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="612.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="654" y="259" text-anchor="middle">Send 2 R</text><circle class="sch-dot" cx="778" cy="70" r="4.5"/><path class="sch-w" d="M778 70 L778 120"/><path class="sch-p" d="M752 120 L778 184 L804 120Z"/><path class="sch-vca" d="M756 169.92 L802 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M726 150 L756 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M778 184 L778 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="736.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="778" y="259" text-anchor="middle">Send 3 L</text><circle class="sch-dot" cx="902" cy="70" r="4.5"/><path class="sch-w" d="M902 70 L902 120"/><path class="sch-p" d="M876 120 L902 184 L928 120Z"/><path class="sch-vca" d="M880 169.92 L926 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M850 150 L880 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M902 184 L902 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="860.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="902" y="259" text-anchor="middle">Send 3 R</text><path class="sch-w" d="M1026 70 L1026 120"/><path class="sch-p" d="M1000 120 L1026 184 L1052 120Z"/><path class="sch-vca" d="M1004 169.92 L1050 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M974 150 L1004 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M1026 184 L1026 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="992.38" y="240" width="67.24" height="28" rx="4"/><text class="sch-pt" x="1026" y="259" text-anchor="middle">Send 4</text><text class="sch-s" x="222" y="138" text-anchor="middle">CV</text><text class="sch-s" x="650" y="316" text-anchor="middle">one VCA per send, each with its own control voltage from the controller</text><text class="sch-s" x="650" y="336" text-anchor="middle">(three stereo sends and one mono)</text></svg>
+        <svg class="sch" viewBox="0 0 1100 360" role="img" aria-labelledby="sch-t sch-d"><title id="sch-t">Sends card, simplified schematic</title><desc id="sch-d">One input buffer feeds six VCAs side by side: two stereo sends (left and right) and two mono sends. Each VCA has its own control voltage, so every send level is set independently.</desc><defs><marker id="sch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><g transform="translate(62 0)"><path class="sch-port" d="M68.92 57 L100 57 L110 70 L100 83 L68.92 83Z"/><text class="sch-pt" x="78.92" y="74.5" text-anchor="start">In</text><path class="sch-w" d="M110 70 L140 70"/><path class="sch-p" d="M140 46 L196 70 L140 94Z"/><text class="sch-t" x="162.4" y="34" text-anchor="middle">buffer</text><path class="sch-w" d="M196 70 L902 70"/><circle class="sch-dot" cx="282" cy="70" r="4.5"/><path class="sch-w" d="M282 70 L282 120"/><path class="sch-p" d="M256 120 L282 184 L308 120Z"/><path class="sch-vca" d="M260 169.92 L306 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M230 150 L260 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M282 184 L282 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="240.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="282" y="259" text-anchor="middle">Send 1 L</text><circle class="sch-dot" cx="406" cy="70" r="4.5"/><path class="sch-w" d="M406 70 L406 120"/><path class="sch-p" d="M380 120 L406 184 L432 120Z"/><path class="sch-vca" d="M384 169.92 L430 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M354 150 L384 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M406 184 L406 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="364.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="406" y="259" text-anchor="middle">Send 1 R</text><circle class="sch-dot" cx="530" cy="70" r="4.5"/><path class="sch-w" d="M530 70 L530 120"/><path class="sch-p" d="M504 120 L530 184 L556 120Z"/><path class="sch-vca" d="M508 169.92 L554 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M478 150 L508 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M530 184 L530 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="488.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="530" y="259" text-anchor="middle">Send 2 L</text><circle class="sch-dot" cx="654" cy="70" r="4.5"/><path class="sch-w" d="M654 70 L654 120"/><path class="sch-p" d="M628 120 L654 184 L680 120Z"/><path class="sch-vca" d="M632 169.92 L678 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M602 150 L632 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M654 184 L654 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="612.84" y="240" width="82.32" height="28" rx="4"/><text class="sch-pt" x="654" y="259" text-anchor="middle">Send 2 R</text><circle class="sch-dot" cx="778" cy="70" r="4.5"/><path class="sch-w" d="M778 70 L778 120"/><path class="sch-p" d="M752 120 L778 184 L804 120Z"/><path class="sch-vca" d="M756 169.92 L802 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M726 150 L756 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M778 184 L778 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="744.38" y="240" width="67.24" height="28" rx="4"/><text class="sch-pt" x="778" y="259" text-anchor="middle">Send 3</text><path class="sch-w" d="M902 70 L902 120"/><path class="sch-p" d="M876 120 L902 184 L928 120Z"/><path class="sch-vca" d="M880 169.92 L926 127.68" marker-end="url(#sch-arrow)"/><path class="sch-cv" d="M850 150 L880 150" marker-end="url(#sch-arrow)"/><path class="sch-w" d="M902 184 L902 236" marker-end="url(#sch-arrow)"/><rect class="sch-port" x="868.38" y="240" width="67.24" height="28" rx="4"/><text class="sch-pt" x="902" y="259" text-anchor="middle">Send 4</text><text class="sch-s" x="222" y="138" text-anchor="middle">CV</text><text class="sch-s" x="592" y="316" text-anchor="middle">one VCA per output, each with its own control voltage from the controller</text><text class="sch-s" x="592" y="336" text-anchor="middle">(two stereo sends and two mono)</text></g></svg>
       </figure>
     </section>
 
     <section class="card-section" aria-labelledby="notes-title">
       <h2 class="card-section__title" id="notes-title">Design notes</h2>
       <ul class="notes-list">
-        <li>Four aux sends: sends 1 and 2 are stereo, sends 3 and 4 mono.</li>
-        <li>An inverting input buffer feeds seven SSI2164 VCA channels.</li>
-        <li>Each VCA channel has its own temperature-compensated CV scaler, and the card has its own −2.5 V reference.</li>
-        <li>Range −83 to +10 dB across the DAC range.</li>
-        <li>Class AB for lower noise, as on the EQ; the class-A bias resistors are left unfitted.</li>
-        <li>VCAs rather than digital volume chips: a PGA2320 per send would have cost $14–21 each, and a strip needs about five.</li>
+        <li>The sends card feeds the four auxiliary (aux) buses, which are used for effects such as reverb or for headphone mixes. Sends 1 and 2 are stereo, and sends 3 and 4 are mono.</li>
+        <li>An inverting buffer feeds seven cells of SSI2164 quad VCAs, each with its own temperature-compensated control voltage buffer. The card has left and right cells for send 3, which the console runs as one mono send.</li>
+        <li>The SSI2164 is linear in dB like the 2180, with a larger scale factor. Each send covers −83 to +10 dB.</li>
+        <li>Each VCA drives its bus wire through a 10 kΩ resistor, and the bus is summed at the virtual ground of an op-amp in the master section. The buses themselves are passive, so adding channels just adds resistors onto the same wire.</li>
+        <li>The two sides of a stereo send are set by the same DAC chip in one transfer, so left and right always move together.</li>
+        <li>Class AB bias for lower noise, as on the EQ card. The class-A bias resistors are left unfitted.</li>
+        <li>VCAs were picked over digital volume chips on cost: a PGA2320 per send would have been $14–21 each, and a strip needs about five.</li>
       </ul>
     </section>
 
@@ -150,24 +151,23 @@
       </ul>
     </section>
 
-    <nav class="card-nav" aria-label="The five mini-boards">
+    <nav class="card-nav" aria-label="The four mini-boards">
       <ul>
         <li><a href="../input/">Input card</a></li>
         <li><a href="../eq/">EQ card</a></li>
-        <li><a href="../comp/">Comp card</a></li>
         <li><a href="../sends/" aria-current="page">Sends card</a></li>
         <li><a href="../output/">Output (fader VCA)</a></li>
       </ul>
     </nav>
 
 
-    <!-- Full schematics, rendered from the KiCad files with tools/render-schematic.py -->
+    <!-- Full schematics, rendered from the PDFs in the final report's appendix (see tools/README.md) -->
     <details class="schematics">
       <summary>See schematics</summary>
       <div class="schematics__pages">
         <figure class="schematics__page">
-          <a href="../../assets/schematics/sends.svg?v=20261109t" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/sends.svg?v=20261109t" width="1643" height="1110" loading="lazy" alt="Full schematic: Sends card">
+          <a href="../../assets/schematics/sends.png?v=20261222a" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/sends.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: Sends card">
           </a>
           <figcaption>Sends card. Opens full size in a new tab.</figcaption>
         </figure>
@@ -179,8 +179,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/sends/<br><span>File:</span> digilog/sends/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Sends card</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

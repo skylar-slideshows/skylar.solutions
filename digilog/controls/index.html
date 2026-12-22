@@ -35,10 +35,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
-  <script src="../../assets/surface.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
+  <script src="../../assets/surface.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,7 +74,7 @@
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/build-controls.py.
          Instance groups: 1 = LED rings, 2 = front panel with its knob caps and display glass. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-zoom="1.12" data-src="../../assets/models/controls-assembly.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-zoom="1.12" data-src="../../assets/models/controls-assembly.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/controls-assembly.jpg" width="1600" height="900" alt="3D render of the Digilog control surface: four black anodized panel strips with forty knobs, four fader caps and four display windows, over the green controls and fader boards">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the controls board assembly. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -95,7 +95,7 @@
       <h2 class="card-section__title" id="surface-title">Try the control surface</h2>
       <p class="card-section__lead">The four channel strips, seen from above, running the console's control logic. Drag a knob up or down, or scroll over it, to turn it; press the buttons and slide the faders. The screens are drawn by a port of the firmware's own display code, and the large one follows the channel you touched last.</p>
       <ul class="notes-list surface__help">
-        <li>EQ, COMP and SENDS choose what the eight FX knobs control and what the screen shows. Double-tap one to bypass that section; hold it for 2 seconds to reset it.</li>
+        <li>EQ, COMP and SENDS choose what the eight FX knobs control and what the screen shows. Double-tap one to bypass that section; hold it for 2 seconds to reset it. COMP is on the panel and the screens, but the compressor itself was not built.</li>
         <li>Hold Shift while turning to turn a knob while it&rsquo;s pressed: that sets Q on the HMF and LMF gain knobs, and makes fine steps on the others.</li>
         <li>Hold the HF or LF gain knob still for 2 seconds to switch it between shelf and bell, or the THRESH knob to switch the compressor&rsquo;s detector between PEAK and RMS.</li>
         <li>Double-click an EQ gain knob to set it back to 0&nbsp;dB, or a fader to set it to 0&nbsp;dB.</li>
@@ -106,17 +106,31 @@
       <button class="surface__reset" type="button" data-surface-reset hidden>Reset all controls</button>
     </section>
 
+    <div class="figure-pair">
+      <figure class="shot">
+        <picture><source type="image/webp" srcset="../../assets/img/how/rings.webp"><img class="shot__img" src="../../assets/img/how/rings.jpg" width="900" height="1200" loading="lazy" alt="A bare controls board with forty lit blue LED rings"></picture>
+        <figcaption class="board-figure__caption">A controls board with all 40 LED rings lit. The rings show each setting, so the knobs need no markers.</figcaption>
+      </figure>
+      <figure class="shot">
+        <picture><source type="image/webp" srcset="../../assets/img/how/screen.webp"><img class="shot__img" src="../../assets/img/how/screen.jpg" width="900" height="1200" loading="lazy" alt="A small square screen on the controls board showing plus 7.55 dB and an EQ curve with one peak"></picture>
+        <figcaption class="board-figure__caption">A channel screen while an EQ gain is being turned. It shows the value and the EQ curve worked out from the settings.</figcaption>
+      </figure>
+    </div>
+
     <div class="prose">
       <h2>Design notes</h2>
 
       <ul class="notes-list">
-        <li>Four channel strips, each with ten EC11 encoders with push switches, ten buttons, status LEDs and a screen.</li>
-        <li>Every encoder goes through an RC debounce filter to the MCP23017 I/O expanders: three per strip, with one I2C bus per strip.</li>
-        <li>LED rings: each is a 24 mm, four-layer board with 32 0201 LEDs and four 74HCT595 shift registers. With eight more 595s for the button LEDs, the whole surface is one 1344-bit chain, refreshed over SPI with DMA at 120 Hz.</li>
-        <li>Each ring plugs into two sockets: DATA (data, clock, latch and output enable) and POW (power, ground and cascade out). The LED resistors went from 560 Ω to 2.5 kΩ, since 560 Ω was far too bright.</li>
-        <li>Fader board: four ALPS RSA0N11M9 100 mm motorized faders, each with a DRV8871 motor driver, an AT42QT1011 touch sensor, and INSERT and PRE buttons.</li>
+        <li>The control panel combines hands-on operation with the ability to save and recall a mix. The knobs are endless encoders with no markers on them. Turning one changes a stored number, and a ring of LEDs around it shows where the setting is, so a recalled mix never needs a knob physically turned back.</li>
+        <li>This board carries the 40 encoders and the buttons for four channel strips, and the connectors for their screens. Three MCP23017 expanders per strip read them, and a strip uses exactly the 42 inputs that three expanders have.</li>
+        <li>The encoders are read 1,500 times a second. That is enough to follow a knob at about 40 turns per second, far faster than anyone turns one.</li>
+        <li>Each LED ring is its own 24 mm, four-layer board with 32 LEDs in 0201 packages and the four 74HCT595 shift registers that drive them. The rings and button lights of a bucket form one 1344-bit chain, sent over SPI with DMA 120 times a second.</li>
+        <li>The rings show a filled bar. For signed settings such as gain and pan, the bar extends from the center in either direction.</li>
+        <li>The LED resistors went from 560 Ω to 2.5 kΩ, since 560 Ω was far too bright.</li>
+        <li>The faders are 100 mm motorized ALPS faders, each with a DRV8871 motor driver and an AT42QT1011 touch sensor. On a recall, a feedback loop reads the wiper and drives the motor to the saved position. When a finger touches the lever, the motor turns off and the user takes over.</li>
+        <li>Each strip’s 240 × 240 screen shows the channel’s name, input, EQ curve and pan. The curve is worked out from the stored settings. It is not a measurement of the audio.</li>
         <li>Front panel: 1.6 mm black anodized aluminium, one 36.3 mm strip per channel.</li>
-        <li>Next revision: a ground beside every signal in the board-to-board cables, and terminated, buffered clock and latch lines for the LED chain.</li>
+        <li>For a next revision: a ground beside every signal in the board-to-board cables, and terminated, buffered clock and latch lines for the LED chain.</li>
       </ul>
     </div>
 
@@ -282,8 +296,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/controls/<br><span>File:</span> digilog/controls/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Controls board</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

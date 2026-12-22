@@ -1790,7 +1790,7 @@ a:hover {
   margin-top: clamp(2.5rem, 6vw, 3.5rem);
 }
 
-/* Mini-board pages: breadcrumb, solo viewer, and links between the five cards */
+/* Mini-board pages: breadcrumb, solo viewer, and links between the four cards */
 .crumbs {
   margin-bottom: 0.75rem;
   font-size: 0.9375rem;
@@ -2164,3 +2164,44 @@ h1, h2, h3, h4,
   background: #000; border: 8px solid #141418; border-radius: 10px; box-shadow: 0 10px 30px -12px var(--shadow); }
 .surface__monitor-label { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 @media (max-width: 900px) { .surface__monitor { position: static; flex-basis: 100%; } .surface__monitor-screen { width: min(100%, 360px); } }
+/* Digilog home page: one full-width button per subpage, grouped by console section */
+.console-nav { max-width: 44rem; margin: 0 auto clamp(2.5rem, 6vw, 3.5rem); }
+.console-nav__section + .console-nav__section { margin-top: 1.75rem; }
+.console-nav__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.console-nav__list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.console-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.console-nav__link:hover { border-color: var(--accent); box-shadow: 0 16px 30px -24px var(--shadow); }
+.console-nav__link picture { flex: none; }
+.console-nav__link img { width: 104px; height: 65px; object-fit: cover; background: #e7e5ee; }
+.console-nav__text { padding: 0.4rem 1rem 0.4rem 0; line-height: 1.3; }
+.console-nav__label { display: block; font-weight: 650; }
+.console-nav__note { display: block; color: var(--ink-soft); font-size: 0.875rem; }
+
+/* Keep section spacing even where write-ups, card grids and figures meet */
+.card-section + .prose,
+.prose + .board-cards,
+.card-section + .board-cards {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.card-section__lead + .board-figure {
+  margin-top: 1.25rem;
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Input card | Digilog | Skylar Denno</title>
-  <meta name="description" content="Interactive 3D model of the Input card. One of the five analog mini-boards in Digilog.">
+  <meta name="description" content="Interactive 3D model of the Input card. One of the four analog mini-boards in Digilog.">
   <link rel="canonical" href="https://skylar.solutions/digilog/input/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ece8fa">
@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://skylar.solutions/digilog/input/">
   <meta property="og:site_name" content="Skylar Denno">
   <meta property="og:title" content="Input card | Digilog">
-  <meta property="og:description" content="One of the five analog mini-boards in Digilog, in 3D.">
+  <meta property="og:description" content="One of the four analog mini-boards in Digilog, in 3D.">
   <meta property="og:image" content="https://skylar.solutions/assets/img/input-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261109t">
-  <script src="../../assets/site.js?v=20261109t" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261109t" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
+  <script src="../../assets/site.js?v=20261222a" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,12 +67,12 @@
     <header class="article__intro">
       <p class="crumbs"><a href="../">Digilog</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="../analog/">Analog section</a></p>
       <h1 class="article__title">Input card</h1>
-      <p class="article__meta">One of the five analog mini-boards in Digilog</p>
+      <p class="article__meta">One of the four analog mini-boards in Digilog</p>
     </header>
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/step-to-mesh.mjs. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/input-card.bin?v=20261109t">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/input-card.bin?v=20261222a">
         <img class="board-viewer__poster" src="../../assets/img/input-card.jpg" width="1600" height="900" alt="3D render of the Input card circuit board">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the Input card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -94,13 +94,14 @@
     <section class="card-section" aria-labelledby="notes-title">
       <h2 class="card-section__title" id="notes-title">Design notes</h2>
       <ul class="notes-list">
-        <li>Three front ends: an INA849 mic preamp (+40 dB fixed, or +20 dB with a relay pad), an INA137 line receiver (−6 dB) and a 1 MΩ instrument buffer (+6 dB).</li>
-        <li>An ADG1434 switch picks the source, flips the polarity and switches in a 90 Hz, 12 dB/octave low-cut.</li>
-        <li>An AS2180 dB-linear VCA sets the gain under DAC control, from −76 to +27 dB, with 0 V as mute.</li>
-        <li>A fixed-gain preamp plus a VCA, rather than a variable-gain preamp: the preamp stays at a low-noise gain and all fine gain control happens in the VCA.</li>
-        <li>Phantom power is interlocked in hardware: +48 V needs two logic lines high and is switched by an AQY210 solid-state relay, so a single stuck line can’t put 48 V on a line or instrument input.</li>
-        <li>The end-of-life THAT1512 preamp and THAT2180 VCA were replaced by the INA849 and AS2180.</li>
+        <li>The card has three front ends: an INA849 microphone preamp with a fixed gain of +40 dB (or +20 dB with a relay pad), an INA137 balanced line receiver at −6 dB, and a 1 MΩ buffer for instruments at +6 dB.</li>
+        <li>An ADG1434 analog switch selects the source, flips the polarity, and switches in a 90 Hz, 12 dB/octave low-cut filter.</li>
+        <li>After that, a single AS2180 VCA sets the input gain, anywhere from fully off at 0 V up to about +27 dB.</li>
+        <li>Using a fixed-gain preamp followed by a VCA was a deliberate choice. The usual way to make a preamp recallable is to switch its gain in steps with relays or a digitally controlled preamp chip. Here the preamp always runs at a gain where its noise is low, and all of the continuous control is done by the VCA, like everywhere else in the console.</li>
+        <li>The +48 V phantom power is switched by a solid-state relay and interlocked in hardware. It needs two separate logic lines to be high, so a single stuck line or firmware bug can’t put 48 V onto a line or instrument input.</li>
+        <li>The card was first planned around the THAT1512 preamp and THAT2180 VCA. THAT Corporation discontinued both in September 2026, halfway through the design, so it was redesigned around the INA849 and the pin-compatible AS2180.</li>
         <li>An NTC thermistor bonded to the VCA cancels its temperature drift.</li>
+        <li>Four channels of the finished console have the full input card. To save cost, the other twelve use a line-only build of the same board, with the microphone and instrument parts left off.</li>
       </ul>
     </section>
 
@@ -151,24 +152,23 @@
       </ul>
     </section>
 
-    <nav class="card-nav" aria-label="The five mini-boards">
+    <nav class="card-nav" aria-label="The four mini-boards">
       <ul>
         <li><a href="../input/" aria-current="page">Input card</a></li>
         <li><a href="../eq/">EQ card</a></li>
-        <li><a href="../comp/">Comp card</a></li>
         <li><a href="../sends/">Sends card</a></li>
         <li><a href="../output/">Output (fader VCA)</a></li>
       </ul>
     </nav>
 
 
-    <!-- Full schematics, rendered from the KiCad files with tools/render-schematic.py -->
+    <!-- Full schematics, rendered from the PDFs in the final report's appendix (see tools/README.md) -->
     <details class="schematics">
       <summary>See schematics</summary>
       <div class="schematics__pages">
         <figure class="schematics__page">
-          <a href="../../assets/schematics/input.svg?v=20261109t" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/input.svg?v=20261109t" width="1576" height="1069" loading="lazy" alt="Full schematic: Input card">
+          <a href="../../assets/schematics/input.png?v=20261222a" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/input.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: Input card">
           </a>
           <figcaption>Input card. Opens full size in a new tab.</figcaption>
         </figure>
@@ -180,8 +180,8 @@
       <p class="title-block__wide"><span>Sheet:</span> /digilog/input/<br><span>File:</span> digilog/input/index.html</p>
       <p class="title-block__wide title-block__title"><span>Title:</span> Input card</p>
       <p><span>Size:</span> Responsive</p>
-      <p><span>Date:</span> Nov 2026</p>
-      <p><span>Rev:</span> 01</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 02</p>
       <p class="title-block__wide">Powered by curiosity</p>
     </footer>
   </main>

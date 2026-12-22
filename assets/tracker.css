@@ -1,0 +1,146 @@
+/* Project progress tracker: a numbered, slanted bar at the top of each project page.
+   Each stage is an <li>. Mark it is-done once it's complete, or is-now while it's
+   under way; with neither class it shows as still to come. */
+.tracker {
+  max-width: 44rem;
+  margin: clamp(0.5rem, 3vw, 1.5rem) auto clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.tracker__stages {
+  --slant: 14px;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tracker__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 3rem;
+  color: var(--label);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+/* The colored segment. The fill is a background layer, so it can sweep in. */
+.tracker__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(3px - var(--slant)) 0 0;
+  background: linear-gradient(var(--button), var(--button)) left / 0 100% no-repeat var(--accent-soft);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.tracker__stage:first-child::before {
+  border-radius: 999px 0 0 999px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+.tracker__stage:last-child::before {
+  right: 0;
+  border-radius: 0 999px 999px 0;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.tracker__number,
+.tracker__label {
+  position: relative;
+}
+
+.tracker__number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.tracker__stage.is-done {
+  color: #fff;
+}
+
+.tracker__stage.is-done::before {
+  background-size: 100% 100%;
+}
+
+.tracker__stage.is-now {
+  color: var(--ink);
+}
+
+.tracker__stage.is-now::before {
+  background-size: 50% 100%;
+  background-image: linear-gradient(var(--accent-line), var(--accent-line));
+}
+
+/* Read out by screen readers, not shown */
+.tracker__state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phones: numbers stay in the bar, labels move below it */
+@media (max-width: 760px) {
+  .tracker__stages {
+    --slant: 9px;
+  }
+
+  .tracker__stage {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    height: auto;
+    padding-top: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .tracker__stage::before {
+    bottom: auto;
+    height: 2.2rem;
+  }
+
+  .tracker__stage .tracker__label {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 360px) {
+  .tracker__stage {
+    font-size: 0.6875rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* On load the bar fills once, stage by stage */
+@media (prefers-reduced-motion: no-preference) {
+  .tracker__stage.is-done {
+    animation: tracker-text 0.22s linear calc(var(--i) * 0.22s) backwards;
+  }
+
+  .tracker__stage.is-done::before,
+  .tracker__stage.is-now::before {
+    animation: tracker-fill 0.22s linear calc(var(--i) * 0.22s) backwards;
+  }
+}
+
+@keyframes tracker-fill {
+  from { background-size: 0 100%; }
+}
+
+@keyframes tracker-text {
+  from { color: var(--label); }
+}
