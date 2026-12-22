@@ -35,9 +35,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
-  <script src="../../assets/site.js?v=20261222a" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/card-sim.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222d" defer></script>
+  <script src="../../assets/surface.js?v=20261222d" defer></script>
+  <script src="../../assets/card-sim.js?v=20261222d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +75,7 @@
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/step-to-mesh.mjs. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/eq-card.bin?v=20261222a">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/eq-card.bin?v=20261222d">
         <img class="board-viewer__poster" src="../../assets/img/eq-card.jpg" width="1600" height="900" alt="3D render of the EQ card circuit board">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the EQ card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -102,6 +105,17 @@
         <a href="../../assets/img/how/eq-filter.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/how/eq-filter.webp"><img class="shot__img" src="../../assets/img/how/eq-filter.jpg" width="1174" height="486" loading="lazy" alt="Simplified circuit of a state variable filter with two VCAs labeled Af in front of the integrators and two labeled Aq in the damping path"></picture></a>
         <figcaption class="board-figure__caption">Inside the filter block, for one of the two mid bands. The two VCAs marked A<sub>f</sub> move the filter up and down in frequency. The two marked A<sub>q</sub> make it wider or narrower. The low and high bands leave out the A<sub>q</sub> pair. Opens full size in a new tab.</figcaption>
       </figure>
+    </section>
+
+    <!-- Live control voltages (assets/card-sim.js, with the strip from assets/surface.js). Hidden without JavaScript -->
+    <section class="card-section" data-card-sim="eq" aria-labelledby="sim-title" hidden>
+      <h2 class="card-section__title" id="sim-title">Turn a knob, watch the voltages</h2>
+      <p class="card-section__lead">These are the eight EQ knobs of one channel. The drawing follows the band you touch, and the lists show all sixteen voltages on the card.</p>
+      <ul class="card-sim__key">
+        <li><i aria-hidden="true"></i><span><b>Continuous control voltage</b>: sets an amount</span></li>
+        <li class="is-logic"><i aria-hidden="true"></i><span><b>Logic line</b>: flips a switch, low or high</span></li>
+      </ul>
+      <p class="results-note">Control voltages are shown after their scaling op-amp, right at the VCA’s control pin. They are the design values at 24&nbsp;&deg;C, where the thermistor is 47.0&nbsp;k&Omega;. Logic lines are 3.3&nbsp;V from the shift registers, shown at the switch they control. The response curve is worked out from the filter’s own equations, not measured.</p>
     </section>
 
     <section class="card-section" aria-labelledby="notes-title">
@@ -200,26 +214,26 @@
       <summary>See schematics</summary>
       <div class="schematics__pages">
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-1.png?v=20261222a" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-1.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: top level, with the three band sheets">
+          <a href="../../assets/schematics/eq-1.png?v=20261222d" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-1.webp?v=20261222d" width="2000" height="1414" loading="lazy" alt="Full schematic: top level, with the three band sheets">
           </a>
           <figcaption>Sheet 1 of 4: Top level, with the three band sheets. Opens full size in a new tab.</figcaption>
         </figure>
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-2.png?v=20261222a" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-2.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: lf and hf bands">
+          <a href="../../assets/schematics/eq-2.png?v=20261222d" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-2.webp?v=20261222d" width="2000" height="1414" loading="lazy" alt="Full schematic: lf and hf bands">
           </a>
           <figcaption>Sheet 2 of 4: LF and HF bands. Opens full size in a new tab.</figcaption>
         </figure>
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-3.png?v=20261222a" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-3.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: lmf band">
+          <a href="../../assets/schematics/eq-3.png?v=20261222d" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-3.webp?v=20261222d" width="2000" height="1414" loading="lazy" alt="Full schematic: lmf band">
           </a>
           <figcaption>Sheet 3 of 4: LMF band. Opens full size in a new tab.</figcaption>
         </figure>
         <figure class="schematics__page">
-          <a href="../../assets/schematics/eq-4.png?v=20261222a" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/eq-4.webp?v=20261222a" width="2000" height="1414" loading="lazy" alt="Full schematic: hmf band">
+          <a href="../../assets/schematics/eq-4.png?v=20261222d" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/eq-4.webp?v=20261222d" width="2000" height="1414" loading="lazy" alt="Full schematic: hmf band">
           </a>
           <figcaption>Sheet 4 of 4: HMF band. Opens full size in a new tab.</figcaption>
         </figure>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libra EQ card | Skylar Denno</title>
+  <meta name="description" content="Libra, a four-band analog EQ card for the Arcana System, set entirely by control voltages from a plugin.">
+  <link rel="canonical" href="https://skylar.solutions/arcana/libra/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/arcana/libra/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="Libra EQ card">
+  <meta property="og:description" content="Libra, a four-band analog EQ card for the Arcana System, set entirely by control voltages from a plugin.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/libra-card.jpg">
+  <meta property="og:image:alt" content="3D render of the Libra EQ card">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/arcana.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/arcana/libra/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <header class="article__intro">
+      <p class="crumbs"><a href="../">Arcana System</a></p>
+      <h1 class="article__title">Libra EQ card</h1>
+      <p class="article__meta">Four bands of analog EQ, controlled from a plugin</p>
+    </header>
+
+    <!-- Interactive 3D model (assets/board-viewer.js) -->
+    <figure class="board-figure board-figure--solo">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/libra-card.bin?v=20261222d"
+           data-azimuth="-1.2" data-elevation="0.3" data-zoom="1.08">
+        <img class="board-viewer__poster" src="../../assets/img/libra-card.jpg" width="1600" height="900" alt="3D render of the Libra EQ card: a long, narrow black circuit board with a gold edge connector">
+        <canvas class="board-viewer__canvas" tabindex="0" role="img"
+                aria-label="Interactive 3D model of the Libra EQ card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
+        <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
+        <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
+      </div>
+      <figcaption class="board-figure__caption">Design model. The card is still being adapted to this size and slot. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+      <p class="board-credit">Every PCB pictured above was designed by Skylar Denno. None of these boards has been routed, built or tested yet.</p>
+    </figure>
+
+    <section class="card-section" aria-labelledby="how-title">
+      <h2 class="card-section__title" id="how-title">How it works</h2>
+      <p class="card-section__lead">An equalizer (EQ) makes chosen parts of a sound louder or quieter: the lows, the highs, or a band in between. Libra has four bands in a row, and dashed lines are the control voltages that set them.</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 300" role="img" aria-labelledby="sch-t4 sch-d4"><title id="sch-t4">Libra, block diagram</title><desc id="sch-d4">Audio passes through four EQ bands in series: low, low-mid, high-mid and high. The low and high bands switch between shelf and bell shapes. Ten control voltages set the gain and frequency of every band and the Q of the two mid bands.</desc><defs><marker id="sch-arrow-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><path class="sch-port" d="M54 127 L86 127 L96 140 L86 153 L54 153Z"/><text class="sch-pt" x="64" y="144.5">In</text><path class="sch-w" d="M96 140 L136 140" marker-end="url(#sch-arrow-4)"/><rect class="sch-p" x="136" y="86" width="168" height="108" rx="10"/><text class="sch-code" x="150" y="104">LF</text><path class="sch-icon" d="M188 106 h14 c10 0 14 22 26 22 h24"/><text class="sch-t" x="220" y="164" text-anchor="middle">low band</text><text class="sch-s" x="220" y="181" text-anchor="middle">shelf or bell</text><path class="sch-cv" d="M220 262 L220 198" marker-end="url(#sch-arrow-4)"/><text class="sch-s" x="220" y="281" text-anchor="middle">gain, freq</text><path class="sch-w" d="M304 140 L346 140" marker-end="url(#sch-arrow-4)"/><rect class="sch-p" x="350" y="86" width="168" height="108" rx="10"/><text class="sch-code" x="364" y="104">LMF</text><path class="sch-icon" d="M402 128 h12 c12 0 12 -24 20 -24 c8 0 8 24 20 24 h12"/><text class="sch-t" x="434" y="164" text-anchor="middle">low-mid band</text><text class="sch-s" x="434" y="181" text-anchor="middle">bell</text><path class="sch-cv" d="M434 262 L434 198" marker-end="url(#sch-arrow-4)"/><text class="sch-s" x="434" y="281" text-anchor="middle">gain, freq, Q</text><path class="sch-w" d="M518 140 L560 140" marker-end="url(#sch-arrow-4)"/><rect class="sch-p" x="564" y="86" width="168" height="108" rx="10"/><text class="sch-code" x="578" y="104">HMF</text><path class="sch-icon" d="M616 128 h12 c12 0 12 -24 20 -24 c8 0 8 24 20 24 h12"/><text class="sch-t" x="648" y="164" text-anchor="middle">high-mid band</text><text class="sch-s" x="648" y="181" text-anchor="middle">bell</text><path class="sch-cv" d="M648 262 L648 198" marker-end="url(#sch-arrow-4)"/><text class="sch-s" x="648" y="281" text-anchor="middle">gain, freq, Q</text><path class="sch-w" d="M732 140 L774 140" marker-end="url(#sch-arrow-4)"/><rect class="sch-p" x="778" y="86" width="168" height="108" rx="10"/><text class="sch-code" x="792" y="104">HF</text><path class="sch-icon" d="M830 128 h24 c12 0 16 -22 26 -22 h14"/><text class="sch-t" x="862" y="164" text-anchor="middle">high band</text><text class="sch-s" x="862" y="181" text-anchor="middle">shelf or bell</text><path class="sch-cv" d="M862 262 L862 198" marker-end="url(#sch-arrow-4)"/><text class="sch-s" x="862" y="281" text-anchor="middle">gain, freq</text><path class="sch-w" d="M946 140 L1000 140" marker-end="url(#sch-arrow-4)"/><path class="sch-port" d="M1000 127 L1042 127 L1052 140 L1042 153 L1000 153Z"/><text class="sch-pt" x="1008" y="144.5">Out</text></svg>
+      </figure>
+    </section>
+
+    <section class="card-section" aria-labelledby="notes-title">
+      <h2 class="card-section__title" id="notes-title">Design notes</h2>
+      <ul class="notes-list">
+        <li>Every knob in the <a href="../software/#plugin-title">Libra plugin</a> maps to one control voltage on this card. There are ten: four gains, four frequencies and two Qs. Q is how wide or narrow a band is.</li>
+        <li>The low and high bands can each be a shelf, which moves everything past a point, or a bell, which moves only the area around it. A logic line switches between them.</li>
+        <li>VCAs do all of the work: four AS2180s set the gains, and three SSI2164s, with four VCAs in each, set the frequencies and Qs.</li>
+        <li>A machine assembles most of the card on one side. The VCAs are fitted by hand on the other side, with a thermistor bonded beside them to cancel their temperature drift.</li>
+        <li>The card lies on its long edge, which is how a full EQ fits in a rack that is only 1U tall.</li>
+        <li>Each card type is named after a constellation, which is printed on the board. Black is the standard color, and purple is the collectible one.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="capstone-title">
+      <h2 class="card-section__title" id="capstone-title">From the capstone</h2>
+      <p class="card-section__lead">Libra starts from an EQ that has already been built and measured.</p>
+      <figure class="article__figure shot shot--narrow">
+        <picture>
+          <source type="image/webp" srcset="../../assets/img/arcana/capstone-eq.webp">
+          <img src="../../assets/img/arcana/capstone-eq.jpg" width="1100" height="1037" loading="lazy" alt="The green Digilog EQ card, a long narrow board with small VCA carrier boards standing up from it">
+        </picture>
+        <figcaption class="board-figure__caption">Capstone: the EQ card from Digilog. Libra adapts this circuit to a new shape and a new connector.</figcaption>
+      </figure>
+      <ul class="notes-list">
+        <li>The <a href="../../digilog/eq/">Digilog EQ card</a> page explains the circuit in more depth, and the <a href="../../digilog/analog/#results-title">measured results</a> show how it performed. Those numbers belong to the capstone. Libra still has to earn its own.</li>
+        <li>On the capstone card, the SSI2164s sat on small carrier boards, and their solder joints turned out to be the least reliable in the console. Libra is designed with them soldered straight to the card.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="status-title">
+      <h2 class="card-section__title" id="status-title">Where it stands</h2>
+      <ul class="notes-list">
+        <li>The circuit exists and is being adapted to the new card size and slot.</li>
+        <li>The board layout for the new size is not finished, so the final card may look different from this model.</li>
+      </ul>
+    </section>
+
+    <nav class="card-nav arcana-nav" aria-label="Arcana System pages">
+      <ul>
+        <li><a href="../">System overview</a></li>
+        <li><a href="../software/">Software</a></li>
+        <li><a href="../motherboard/">Motherboard</a></li>
+        <li><a href="../libra/" aria-current="page">Libra EQ card</a></li>
+        <li><a href="../aquarius/">Aquarius color card</a></li>
+      </ul>
+    </nav>
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /arcana/libra/<br><span>File:</span> arcana/libra/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> Libra EQ card</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by curiosity</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the Arcana System</a>
+  </footer>
+</body>
+</html>

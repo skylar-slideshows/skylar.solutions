@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcana System | Skylar Denno</title>
+  <meta name="description" content="A modular rack of analog effect cards, controlled by plugins inside the DAW. Skylar Denno’s first product design, in progress.">
+  <link rel="canonical" href="https://skylar.solutions/arcana/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/arcana/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="Arcana System">
+  <meta property="og:description" content="A modular rack of analog effect cards, controlled by plugins inside the DAW. Skylar Denno’s first product design, in progress.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/arcana-system.jpg">
+  <meta property="og:image:alt" content="3D render of the Arcana System motherboard with analog cards fitted">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../assets/arcana.css?v=20261222d">
+  <script src="../assets/site.js?v=20261222d" defer></script>
+  <script src="../assets/board-viewer.js?v=20261222d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/arcana/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <!-- Project progress tracker (assets/tracker.css) -->
+    <div class="tracker">
+      <ol class="tracker__stages" role="list" aria-label="Project progress">
+        <li class="tracker__stage is-done" style="--i:0">
+          <span class="tracker__number" aria-hidden="true">1</span>
+          <span class="tracker__label">Planning</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-now" style="--i:1">
+          <span class="tracker__number" aria-hidden="true">2</span>
+          <span class="tracker__label">Design</span>
+          <span class="tracker__state">(in progress)</span>
+        </li>
+        <li class="tracker__stage" style="--i:2">
+          <span class="tracker__number" aria-hidden="true">3</span>
+          <span class="tracker__label">Prototyping</span>
+          <span class="tracker__state">(not started)</span>
+        </li>
+        <li class="tracker__stage" style="--i:3">
+          <span class="tracker__number" aria-hidden="true">4</span>
+          <span class="tracker__label">Testing</span>
+          <span class="tracker__state">(not started)</span>
+        </li>
+        <li class="tracker__stage" style="--i:4">
+          <span class="tracker__number" aria-hidden="true">5</span>
+          <span class="tracker__label">Finished</span>
+          <span class="tracker__state">(not started)</span>
+        </li>
+      </ol>
+    </div>
+
+    <header class="article__intro">
+      <h1 class="article__title">Arcana System</h1>
+      <p class="article__meta">Analog Remote Control and Native Automation: real analog effects that work like plugins. My first try at a commercial product, in design and about 15% done.</p>
+    </header>
+
+    <!-- Interactive 3D model (assets/board-viewer.js) -->
+    <figure class="board-figure board-figure--solo">
+      <div class="board-viewer" data-board-viewer data-src="../assets/models/arcana-system.bin?v=20261222d"
+           data-azimuth="-2.2" data-elevation="0.55" data-zoom="0.86">
+        <img class="board-viewer__poster" src="../assets/img/arcana-system.jpg" width="1600" height="900" alt="3D model of the MB-16 motherboard with seven cards standing in its slots and an eighth held above slot nine">
+        <canvas class="board-viewer__canvas" tabindex="0" role="img"
+                aria-label="Interactive 3D model of the Arcana System motherboard with cards fitted. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
+        <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
+        <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
+        <fieldset class="board-viewer__toggles">
+          <legend class="visually-hidden">Parts to show</legend>
+          <label><input type="checkbox" data-viewer-group="2" checked> Libra cards</label>
+          <label><input type="checkbox" data-viewer-group="3" checked> Aquarius cards</label>
+        </fieldset>
+      </div>
+      <figcaption class="board-figure__caption">The motherboard with seven cards plugged in, and one lifted out to show how it seats. Untick a card type to pull those cards out. The card layouts are not final. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+      <p class="board-credit">Every PCB pictured above was designed by Skylar Denno. None of these boards has been routed, built or tested yet.</p>
+    </figure>
+
+    <!-- One button per subpage, like the Digilog home page -->
+    <nav class="console-nav" aria-label="Arcana System pages">
+      <section class="console-nav__section" aria-labelledby="nav-software">
+        <h2 class="console-nav__title" id="nav-software">Software</h2>
+        <ul class="console-nav__list">
+          <li>
+            <a class="console-nav__link" href="software/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/arcana/icon-software.webp">
+                <img src="../assets/img/arcana/icon-software.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Plugins and control app</span><span class="console-nav__note">How the hardware is controlled, with a demo to try</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="console-nav__section" aria-labelledby="nav-hardware">
+        <h2 class="console-nav__title" id="nav-hardware">Hardware</h2>
+        <ul class="console-nav__list">
+          <li>
+            <a class="console-nav__link" href="motherboard/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/arcana/icon-motherboard.webp">
+                <img src="../assets/img/arcana/icon-motherboard.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">MB-16 motherboard</span><span class="console-nav__note">Sixteen slots, the controller, the power and the audio connections</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="libra/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/arcana/icon-libra.webp">
+                <img src="../assets/img/arcana/icon-libra.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Libra EQ card</span><span class="console-nav__note">Four voltage-controlled bands, adapted from the capstone</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="console-nav__link" href="aquarius/">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/arcana/icon-aquarius.webp">
+                <img src="../assets/img/arcana/icon-aquarius.jpg" width="320" height="200" alt="">
+              </picture>
+              <span class="console-nav__text"><span class="console-nav__label">Aquarius color card</span><span class="console-nav__note">Tape-style saturation</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </nav>
+
+    <div class="prose">
+      <h2>The short version</h2>
+
+      <p>A plugin is an effect that runs as software inside a digital audio workstation (DAW), the program music is recorded and mixed in. Plugins are convenient: every setting is saved with the song, and opening the song brings all of it back. Analog hardware is loved for its sound, but it does none of that. Its settings live in the positions of real knobs, and somebody has to write them down and turn them all back by hand.</p>
+
+      <p>The Arcana System is designed to do both. It is a one-unit rack box with 16 slots for small analog effect cards, and no knobs at all. Every card is controlled by a plugin. On screen it looks and works like any other effect, but the audio is processed by a real circuit in the rack.</p>
+    </div>
+
+    <section class="card-section" aria-labelledby="split-title">
+      <h2 class="card-section__title" id="split-title">The one idea behind it</h2>
+      <p class="card-section__lead">A knob on analog gear does two jobs at once: it remembers a setting, and it applies that setting to the audio. The Arcana System gives each job to whichever side is good at it.</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 400" role="img" aria-labelledby="sch-t1 sch-d1"><title id="sch-t1">Where the setting lives, before and after</title><desc id="sch-d1">In ordinary analog gear, one knob both remembers the setting and changes the sound. In the Arcana System, the plugin remembers the setting as a number, and a control voltage tells the analog card how to change the sound.</desc><defs><marker id="sch-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><text class="sch-s" x="20" y="36" text-anchor="start">ORDINARY ANALOG GEAR</text><path class="sch-port" d="M20 87 L100 87 L110 100 L100 113 L20 113Z"/><text class="sch-pt" x="30" y="104.5">Audio in</text><path class="sch-w" d="M110 100 L400 100" marker-end="url(#sch-arrow-1)"/><rect class="sch-p" x="400" y="58" width="300" height="84" rx="10"/><text class="sch-t" x="550" y="87" text-anchor="middle">A knob</text><text class="sch-s" x="550" y="105" text-anchor="middle">remembers the setting</text><text class="sch-s" x="550" y="123" text-anchor="middle">and changes the sound</text><path class="sch-w" d="M700 100 L960 100" marker-end="url(#sch-arrow-1)"/><path class="sch-port" d="M960 87 L1060 87 L1070 100 L1060 113 L960 113Z"/><text class="sch-pt" x="970" y="104.5">Audio out</text><path class="sch-axis" d="M20 178 L1080 178"/><text class="sch-s" x="20" y="212" text-anchor="start">ARCANA SYSTEM</text><rect class="sch-p" x="400" y="196" width="300" height="64" rx="10"/><text class="sch-t" x="550" y="224" text-anchor="middle">A plugin in the DAW</text><text class="sch-s" x="550" y="242" text-anchor="middle">remembers the setting, as a number</text><path class="sch-cv" d="M550 260 L550 306" marker-end="url(#sch-arrow-1)"/><text class="sch-s" x="564" y="288" text-anchor="start">control voltage</text><path class="sch-port" d="M20 335 L100 335 L110 348 L100 361 L20 361Z"/><text class="sch-pt" x="30" y="352.5">Audio in</text><path class="sch-w" d="M110 348 L400 348" marker-end="url(#sch-arrow-1)"/><rect class="sch-p" x="400" y="310" width="300" height="76" rx="10"/><text class="sch-t" x="550" y="344" text-anchor="middle">An analog card</text><text class="sch-s" x="550" y="362" text-anchor="middle">changes the sound</text><path class="sch-w" d="M700 348 L960 348" marker-end="url(#sch-arrow-1)"/><path class="sch-port" d="M960 335 L1060 335 L1070 348 L1060 361 L960 361Z"/><text class="sch-pt" x="970" y="352.5">Audio out</text></svg>
+      </figure>
+      <ul class="notes-list">
+        <li>The number in the plugin becomes a <strong>control voltage</strong>, a steady DC voltage that is not audio and that nobody hears.</li>
+        <li>On the card, a <strong>voltage-controlled amplifier (VCA)</strong> turns the audio up or down by however much that voltage asks for. Inside a filter, the same part can also set a frequency, which is how the EQ works.</li>
+        <li>So the plugin never processes the sound itself. It only tells the analog circuit how to be set.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="loop-title">
+      <h2 class="card-section__title" id="loop-title">What happens when you turn a knob</h2>
+      <p class="card-section__lead">Two separate things travel between the computer and the rack: the audio (solid lines) and the settings (dashed lines).</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 440" role="img" aria-labelledby="sch-t2 sch-d2"><title id="sch-t2">One plugin and the card it controls</title><desc id="sch-d2">The audio leaves the DAW track, is converted to analog, passes through a card in the rack, is converted back and returns to the same track. Separately, the plugin sends its settings over USB to the controller, which sets control voltages on the card.</desc><defs><marker id="sch-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><text class="sch-s" x="190" y="26" text-anchor="middle">YOUR COMPUTER</text><text class="sch-s" x="770" y="26" text-anchor="middle">THE RACK</text><rect class="sch-off" x="20" y="40" width="340" height="380" rx="14"/><rect class="sch-off" x="470" y="40" width="610" height="380" rx="14"/><rect class="sch-p" x="60" y="108" width="260" height="86" rx="10"/><text class="sch-t" x="190" y="147" text-anchor="middle">Audio track</text><text class="sch-s" x="190" y="165" text-anchor="middle">in the DAW</text><rect class="sch-p" x="60" y="300" width="260" height="86" rx="10"/><text class="sch-t" x="190" y="339" text-anchor="middle">Arcana plugin</text><text class="sch-s" x="190" y="357" text-anchor="middle">on that track: knobs and curves</text><path class="sch-cv" d="M190 300 L190 200"/><text class="sch-s" x="204" y="254" text-anchor="start">one session file</text><rect class="sch-p" x="500" y="118" width="130" height="66" rx="10"/><text class="sch-t" x="565" y="147" text-anchor="middle">D/A</text><text class="sch-s" x="565" y="165" text-anchor="middle">to analog</text><rect class="sch-p" x="700" y="96" width="170" height="110" rx="10"/><text class="sch-t" x="785" y="147" text-anchor="middle">Card</text><text class="sch-s" x="785" y="165" text-anchor="middle">analog circuit</text><rect class="sch-p" x="930" y="118" width="120" height="66" rx="10"/><text class="sch-t" x="990" y="147" text-anchor="middle">A/D</text><text class="sch-s" x="990" y="165" text-anchor="middle">to digital</text><path class="sch-w" d="M320 151 L500 151" marker-end="url(#sch-arrow-2)"/><path class="sch-w" d="M630 151 L700 151" marker-end="url(#sch-arrow-2)"/><path class="sch-w" d="M870 151 L930 151" marker-end="url(#sch-arrow-2)"/><path class="sch-w" d="M990 118 L990 66 L190 66 L190 108" marker-end="url(#sch-arrow-2)"/><text class="sch-s" x="415" y="58" text-anchor="middle">audio back</text><text class="sch-s" x="415" y="140" text-anchor="middle">audio out</text><rect class="sch-p" x="500" y="300" width="130" height="86" rx="10"/><text class="sch-t" x="565" y="339" text-anchor="middle">Controller</text><text class="sch-s" x="565" y="357" text-anchor="middle">STM32</text><rect class="sch-p" x="700" y="300" width="170" height="86" rx="10"/><text class="sch-t" x="785" y="339" text-anchor="middle">DACs</text><text class="sch-s" x="785" y="357" text-anchor="middle">numbers to voltages</text><path class="sch-cv" d="M320 343 L500 343" marker-end="url(#sch-arrow-2)"/><text class="sch-s" x="415" y="332" text-anchor="middle">settings, USB</text><path class="sch-cv" d="M630 343 L700 343" marker-end="url(#sch-arrow-2)"/><path class="sch-cv" d="M785 300 L785 210" marker-end="url(#sch-arrow-2)"/><text class="sch-s" x="799" y="260" text-anchor="start">control voltages</text></svg>
+        <figcaption class="board-figure__caption">Shown for the MB-16ADA, which has converters built in. On the plain MB-16, the two converter steps happen in the audio interface you already own.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><strong>You add the plugin to a track.</strong> It finds a free card of the right type in the rack and claims it, so no other track can take it.</li>
+        <li><strong>The track’s audio goes through that card.</strong> It leaves the DAW, passes through the analog circuit, and comes back to the same track.</li>
+        <li><strong>You turn a knob on screen.</strong> The plugin sends the new value over USB. The controller in the rack changes one control voltage, and the card’s sound changes with it.</li>
+        <li><strong>You save the song.</strong> The settings are numbers in the plugin, so the DAW saves them in the session file, exactly as it does for any plugin.</li>
+        <li><strong>You open the song next year.</strong> The plugin loads its numbers and sends them to the rack, and every card is set the way you left it.</li>
+      </ol>
+      <p class="steps__more"><a href="software/#demo-title">Try this yourself on the software page</a></p>
+    </section>
+
+    <section class="card-section" aria-labelledby="modular-title">
+      <h2 class="card-section__title" id="modular-title">A rack you fill one card at a time</h2>
+      <p class="card-section__lead">The rack is only a home for cards. It gives every slot the same power, audio and control connections, and the card decides what the effect is.</p>
+      <ul class="notes-list">
+        <li>Each card is one channel of one effect: one audio input and one audio output. Two identical cards make a stereo pair.</li>
+        <li>All 16 slots are identical, so any card can go in any slot. The rack detects which slots are filled.</li>
+        <li>A track can use several cards in a row, such as an EQ and then a color card. The software sends the audio through one after the other.</li>
+        <li>New effects can be added later by plugging in another card, in the spirit of the 500-series format that studios already use.</li>
+      </ul>
+      <ul class="card-types">
+        <li class="card-type">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/art-libra.webp">
+            <img src="../assets/img/arcana/art-libra.jpg" width="352" height="356" loading="lazy" alt="The Libra card artwork: its constellation inside a ring, printed in white on black">
+          </picture>
+          <div><h3><a href="libra/">Libra</a></h3><p class="card-type__kind">Four-band EQ</p><p>Being adapted from the EQ card in my capstone.</p></div>
+        </li>
+        <li class="card-type">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/art-aquarius.webp">
+            <img src="../assets/img/arcana/art-aquarius.jpg" width="352" height="356" loading="lazy" alt="The Aquarius card artwork: its constellation inside a ring, printed in white on black">
+          </picture>
+          <div><h3><a href="aquarius/">Aquarius</a></h3><p class="card-type__kind">Color</p><p>Tape-style saturation. The circuit is drawn and has been checked in simulation.</p></div>
+        </li>
+        <li class="card-type">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/art-taurus.webp">
+            <img src="../assets/img/arcana/art-taurus.jpg" width="352" height="356" loading="lazy" alt="The Taurus card artwork: its constellation inside a ring, printed in white on black">
+          </picture>
+          <div><h3>Taurus</h3><p class="card-type__kind">Compressor</p><p>Planned. Only a concept so far.</p></div>
+        </li>
+        <li class="card-type">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/art-pisces.webp">
+            <img src="../assets/img/arcana/art-pisces.jpg" width="352" height="356" loading="lazy" alt="The Pisces card artwork: its constellation inside a ring, printed in white on purple">
+          </picture>
+          <div><h3>Pisces</h3><p class="card-type__kind">Color</p><p>Planned. A second color voice, only a concept so far.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="versions-title">
+      <h2 class="card-section__title" id="versions-title">Two versions of the same rack</h2>
+      <p class="card-section__lead">Both use the same motherboard and the same cards. The difference is how the audio gets there.</p>
+      <div class="versions">
+        <section class="version" aria-labelledby="v-mb16">
+          <h3 class="version__title" id="v-mb16">MB-16</h3>
+          <p class="version__kind">Audio through your own interface</p>
+          <p>For studios that already have an audio interface with plenty of inputs and outputs. Audio reaches the cards through the DAW’s hardware inserts.</p>
+          <dl class="version__specs">
+            <div><dt>Audio</dt><dd>16 in and 16 out, analog, on four DB25 connectors</dd></div>
+            <div><dt>Settings</dt><dd>USB</dd></div>
+          </dl>
+        </section>
+        <section class="version" aria-labelledby="v-ada">
+          <h3 class="version__title" id="v-ada">MB-16ADA</h3>
+          <p class="version__kind">Converters built in</p>
+          <p>Adds a plug-in converter board, so one USB cable carries both the audio and the settings. This is the version that is meant to feel exactly like a normal plugin.</p>
+          <dl class="version__specs">
+            <div><dt>Audio</dt><dd>USB, plus ADAT optical</dd></div>
+            <div><dt>Settings</dt><dd>The same USB cable</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="card-section" aria-labelledby="capstone-title">
+      <h2 class="card-section__title" id="capstone-title">Where it came from</h2>
+      <p class="card-section__lead">The Arcana System is my first try at a commercial product. It grew out of <a href="../digilog/">Digilog</a>, my team’s capstone console, which proved that this kind of control works. These photos are all from the capstone.</p>
+      <div class="results-grid">
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/capstone-console.webp">
+            <img src="../assets/img/arcana/capstone-console.jpg" width="1200" height="900" loading="lazy" alt="The finished Digilog console in its clear acrylic case, with rows of knobs, faders and a central screen">
+          </picture>
+          <figcaption>Capstone: the Digilog console. Every knob sets a number, and the number sets a control voltage. It is the same idea with hundreds of physical controls.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/capstone-cards.webp">
+            <img src="../assets/img/arcana/capstone-cards.jpg" width="1070" height="880" loading="lazy" alt="Rows of green Digilog analog cards plugged side by side into a routing board">
+          </picture>
+          <figcaption>Capstone: analog cards plugged into Digilog’s routing board. The Arcana System keeps the plug-in cards and gives them one standard slot.</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="../assets/img/arcana/capstone-remote.webp">
+            <img src="../assets/img/arcana/capstone-remote.jpg" width="1200" height="697" loading="lazy" alt="The Digilog Remote app: a dark window of knobs for input, sends, EQ and compressor">
+          </picture>
+          <figcaption>Capstone: the Digilog Remote app. It already controls the analog circuits from a computer, which is what made leaving out the knobs realistic.</figcaption>
+        </figure>
+      </div>
+      <ul class="notes-list">
+        <li><strong>Kept:</strong> VCAs set by control voltages, thermistors that cancel their temperature drift, and the EQ card. The capstone’s <a href="../digilog/analog/#results-title">measured results</a> are for that console, not for this product.</li>
+        <li><strong>Changed:</strong> the control surface is gone. It was one of the most expensive parts of the console, and a plugin can do the same job.</li>
+        <li><strong>The goal:</strong> something smaller, simpler and cheaper that can test the market.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="status-title">
+      <h2 class="card-section__title" id="status-title">Where it stands</h2>
+      <p class="card-section__lead">About 15% done, as of December 2026. Nothing has been built or measured yet, so every number on these pages is a design target.</p>
+      <div class="versions">
+        <section class="version" aria-labelledby="s-done">
+          <h3 class="version__title" id="s-done">Done so far</h3>
+          <ul class="notes-list">
+            <li>System architecture and the card slot standard</li>
+            <li>Motherboard design, with every part placed on the board</li>
+            <li>Chassis design</li>
+            <li>A first working prototype of the plugin and the control app</li>
+          </ul>
+        </section>
+        <section class="version" aria-labelledby="s-next">
+          <h3 class="version__title" id="s-next">Still to do</h3>
+          <ul class="notes-list">
+            <li>Route the motherboard and order the first boards</li>
+            <li>Finish the card layouts for the new slot</li>
+            <li>Write the motherboard firmware</li>
+            <li>Bring everything up, measure it, and test it in real DAWs</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="talk" aria-labelledby="talk-title">
+      <h2 class="talk__title" id="talk-title">Do you want to talk about this one too?</h2>
+      <p class="talk__text">I’d love to!!!</p>
+      <div class="talk__actions">
+        <a class="button" href="mailto:skylar.denno@gmail.com?subject=The%20Arcana%20System">Email me</a>
+        <a class="button button--quiet" href="../digilog/">See the capstone it came from</a>
+      </div>
+    </section>
+
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /arcana/<br><span>File:</span> arcana/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> Arcana System</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by curiosity</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the portfolio</a>
+  </footer>
+</body>
+</html>

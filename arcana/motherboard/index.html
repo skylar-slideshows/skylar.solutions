@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MB-16 motherboard | Skylar Denno</title>
+  <meta name="description" content="The motherboard of the Arcana System: 16 identical card slots, an STM32 controller, control voltages and power on one six-layer board.">
+  <link rel="canonical" href="https://skylar.solutions/arcana/motherboard/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/arcana/motherboard/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="MB-16 motherboard">
+  <meta property="og:description" content="The motherboard of the Arcana System: 16 identical card slots, an STM32 controller, control voltages and power on one six-layer board.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/arcana-mb16.jpg">
+  <meta property="og:image:alt" content="3D render of the black MB-16 motherboard">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/arcana.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/arcana/motherboard/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <header class="article__intro">
+      <p class="crumbs"><a href="../">Arcana System</a></p>
+      <h1 class="article__title">MB-16 motherboard</h1>
+      <p class="article__meta">The board that every Arcana card plugs into</p>
+    </header>
+
+    <!-- Interactive 3D model (assets/board-viewer.js) -->
+    <figure class="board-figure board-figure--solo">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/arcana-mb16.bin?v=20261222d"
+           data-azimuth="-1.35" data-elevation="0.85" data-zoom="0.95">
+        <img class="board-viewer__poster" src="../../assets/img/arcana-mb16.jpg" width="1600" height="900" alt="3D render of the MB-16: a wide black circuit board with sixteen card slots along the back edge and white silkscreen art of stars, planets and orbits">
+        <canvas class="board-viewer__canvas" tabindex="0" role="img"
+                aria-label="Interactive 3D model of the MB-16 motherboard. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
+        <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
+        <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
+      </div>
+      <figcaption class="board-figure__caption">Rendered from its STEP model, with the silkscreen from the board’s own gerber files. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+      <p class="board-credit">Every PCB pictured above was designed by Skylar Denno. None of these boards has been routed, built or tested yet.</p>
+    </figure>
+
+    <section class="card-section" aria-labelledby="fit-title">
+      <h2 class="card-section__title" id="fit-title">How it fits together</h2>
+      <p class="card-section__lead">One board covers the whole floor of the rack. Its job is to give 16 slots exactly the same connections. Dashed lines are control signals.</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 400" role="img" aria-labelledby="sch-t3 sch-d3"><title id="sch-t3">What the motherboard gives each slot</title><desc id="sch-d3">The motherboard carries audio connectors, a controller, DACs and a power supply. All of them reach sixteen identical card slots. Each slot gets audio in and out, control voltages, logic lines, a data link and power.</desc><defs><marker id="sch-arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><rect class="sch-off" x="20" y="40" width="1060" height="340" rx="14"/><text class="sch-s" x="550" y="26" text-anchor="middle">MB-16 MOTHERBOARD</text><rect class="sch-p" x="50" y="70" width="230" height="70" rx="10"/><text class="sch-t" x="165" y="101" text-anchor="middle">Audio connectors</text><text class="sch-s" x="165" y="119" text-anchor="middle">16 in, 16 out</text><rect class="sch-p" x="50" y="170" width="230" height="70" rx="10"/><text class="sch-t" x="165" y="201" text-anchor="middle">STM32 controller</text><text class="sch-s" x="165" y="219" text-anchor="middle">listens to the plugins over USB</text><rect class="sch-p" x="50" y="290" width="230" height="70" rx="10"/><text class="sch-t" x="165" y="321" text-anchor="middle">Power supply</text><text class="sch-s" x="165" y="339" text-anchor="middle">24 V in, &#177;15 V made on board</text><rect class="sch-p" x="370" y="170" width="170" height="70" rx="10"/><text class="sch-t" x="455" y="201" text-anchor="middle">DACs</text><text class="sch-s" x="455" y="219" text-anchor="middle">12-bit, 11 per slot</text><rect class="sch-p" x="640" y="70" width="44" height="290" rx="8"/><text class="sch-t" x="662" y="220" text-anchor="middle">I</text><rect class="sch-p" x="702" y="70" width="44" height="290" rx="8"/><text class="sch-t" x="724" y="220" text-anchor="middle">II</text><rect class="sch-p" x="764" y="70" width="44" height="290" rx="8"/><text class="sch-t" x="786" y="220" text-anchor="middle">III</text><text class="sch-t" x="846" y="220" text-anchor="middle">&#8230;</text><rect class="sch-p" x="876" y="70" width="44" height="290" rx="8"/><text class="sch-t" x="898" y="220" text-anchor="middle">XIV</text><rect class="sch-p" x="938" y="70" width="44" height="290" rx="8"/><text class="sch-t" x="960" y="220" text-anchor="middle">XV</text><rect class="sch-p" x="1000" y="70" width="44" height="290" rx="8"/><text class="sch-t" x="1022" y="220" text-anchor="middle">XVI</text><path class="sch-w" d="M280 105 L636 105" marker-end="url(#sch-arrow-3)"/><text class="sch-s" x="460" y="94" text-anchor="middle">one in, one out per slot</text><path class="sch-cv" d="M280 205 L370 205" marker-end="url(#sch-arrow-3)"/><path class="sch-cv" d="M540 205 L636 205" marker-end="url(#sch-arrow-3)"/><text class="sch-s" x="588" y="194" text-anchor="middle">voltages</text><path class="sch-cv" d="M165 240 L165 262 L636 262" marker-end="url(#sch-arrow-3)"/><text class="sch-s" x="460" y="281" text-anchor="middle">on/off lines and data</text><path class="sch-w" d="M280 325 L636 325" marker-end="url(#sch-arrow-3)"/><text class="sch-s" x="460" y="348" text-anchor="middle">power, switched per slot</text></svg>
+      </figure>
+    </section>
+
+    <section class="card-section" aria-labelledby="notes-title">
+      <h2 class="card-section__title" id="notes-title">Design notes</h2>
+      <ul class="notes-list">
+        <li>The slots along the back take the cards. The connector is the kind used for PCI Express x4 cards in a PC, but the signals on it are specific to this system, so it is not a PCI Express port.</li>
+        <li>Each slot gets 11 control voltages and 8 on/off logic lines. Libra needs ten voltages: a gain and a frequency for all four bands, and a Q for two of them.</li>
+        <li>An STM32G474 runs the board, the same microcontroller that runs each bucket in <a href="../../digilog/stm32/">Digilog</a>. It takes settings from the computer over USB and passes them to the DACs.</li>
+        <li>Cards that need their own microcontroller can talk to the controller over a shared CAN bus. Simple cards only need the voltages.</li>
+        <li>An external 24 V supply feeds the board, and the ±15 V for the analog circuits is made on it. Every slot has its own current-limited switch, which is meant to keep a faulty card from taking down the others.</li>
+        <li>Air is drawn in at the front, between the cards, and out through two quiet 40 mm fans at the back. A VCA’s gain drifts with temperature, so the fans are there to hold a steady temperature as much as a low one.</li>
+        <li>The artwork puts the controller at the center of a sun, with the planets on orbits across the empty floor under the cards.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="ada-title">
+      <h2 class="card-section__title" id="ada-title">The converter board</h2>
+      <p class="card-section__lead">The MB-16ADA uses this same motherboard with one more board plugged in.</p>
+      <ul class="notes-list">
+        <li>It holds 16 channels of analog-to-digital and digital-to-analog conversion and a USB audio processor, so the computer sees the rack as an audio interface.</li>
+        <li>It also has ADAT optical connections.</li>
+        <li>Its circuit is drawn. Its layout has not been started.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="targets-title">
+      <h2 class="card-section__title" id="targets-title">Design targets</h2>
+      <p class="card-section__lead">These describe the design. None of them has been measured.</p>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Target</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Format</th><td>1U, 19 in rack</td></tr>
+            <tr><th scope="row">Slots</th><td>16</td></tr>
+            <tr><th scope="row">Motherboard</th><td>423.6 × 318 mm, 6 layers, about 1,500 parts</td></tr>
+            <tr><th scope="row">Card</th><td>280 × 30.36 mm, lying on its long edge</td></tr>
+            <tr><th scope="row">Per slot</th><td>11 control voltages (12-bit), 8 logic lines, ±15 V, card detection</td></tr>
+            <tr><th scope="row">Controller</th><td>STM32G474</td></tr>
+            <tr><th scope="row">Enclosure</th><td>Black anodized sheet metal, with one light and one roman numeral per slot on the front</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Every part has been placed on the board. Routing the copper between them is the next step.</p>
+    </section>
+
+    <nav class="card-nav arcana-nav" aria-label="Arcana System pages">
+      <ul>
+        <li><a href="../">System overview</a></li>
+        <li><a href="../software/">Software</a></li>
+        <li><a href="../motherboard/" aria-current="page">Motherboard</a></li>
+        <li><a href="../libra/">Libra EQ card</a></li>
+        <li><a href="../aquarius/">Aquarius color card</a></li>
+      </ul>
+    </nav>
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /arcana/motherboard/<br><span>File:</span> arcana/motherboard/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> MB-16 motherboard</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by curiosity</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the Arcana System</a>
+  </footer>
+</body>
+</html>

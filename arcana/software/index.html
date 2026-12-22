@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcana System software | Skylar Denno</title>
+  <meta name="description" content="The plugins and app that control the Arcana System’s analog cards from inside the DAW, with a demo to try.">
+  <link rel="canonical" href="https://skylar.solutions/arcana/software/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/arcana/software/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="Arcana System software">
+  <meta property="og:description" content="The plugins and app that control the Arcana System’s analog cards from inside the DAW, with a demo to try.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/arcana/plugin-libra.jpg">
+  <meta property="og:image:alt" content="The Libra EQ plugin">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/arcana.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/arcana-demo.js?v=20261222d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/arcana/software/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <header class="article__intro">
+      <p class="crumbs"><a href="../">Arcana System</a></p>
+      <h1 class="article__title">Software</h1>
+      <p class="article__meta">The plugins and the app that replace the front panel</p>
+    </header>
+
+    <div class="prose">
+      <p>There is nothing to turn on the front of the rack, so the software is the whole user interface. It has two parts. A <strong>plugin</strong> goes on each track and holds the knobs. The <strong>Arcana Hardware Control app</strong> runs in the background, talks to the rack, and keeps track of which cards are in use.</p>
+    </div>
+
+    <!-- Everything inside is filled in by assets/arcana-demo.js -->
+    <section class="card-section demo" aria-labelledby="demo-title" data-arcana-demo hidden>
+      <h2 class="card-section__title" id="demo-title">Try it</h2>
+      <p class="card-section__lead">A pretend song, a pretend rack with four Libra cards, and the real math of the EQ. Turn something on the plugin and watch what it does to the voltages inside the card.</p>
+
+      <div class="demo__panel">
+        <h3 class="demo__title"><span>1</span> Pick a track</h3>
+        <p class="demo__text">Each track with a plugin has claimed one card in the rack.</p>
+        <div class="demo__tracks" role="group" aria-label="Tracks" data-demo-tracks></div>
+        <ol class="demo__rack" data-demo-rack aria-label="The 16 card slots"></ol>
+      </div>
+
+      <div class="demo__panel">
+        <h3 class="demo__title"><span>2</span> Turn something on the plugin</h3>
+        <div data-demo-plugin>
+          <p class="demo__text" data-demo-name></p>
+          <svg class="demo__curve" viewBox="0 0 800 200" role="img" aria-label="Frequency response of the EQ">
+            <path class="sch-axis" d="M0 50H800M0 100H800M0 150H800M186 0V200M453 0V200M720 0V200"/>
+            <g class="sch-code"><text x="6" y="45">+10 dB</text><text x="6" y="145">&minus;10 dB</text><text x="192" y="194">100 Hz</text><text x="459" y="194">1 kHz</text><text x="726" y="194">10 kHz</text></g>
+            <path class="sch-w" data-demo-curve d="M0 100H800"/>
+            <g data-demo-marks></g>
+          </svg>
+          <div class="demo__bands" data-demo-bands></div>
+        </div>
+        <p class="demo__closed" data-demo-closed hidden>The song is closed. Its settings are safe in the session file.</p>
+      </div>
+
+      <p class="demo__status" role="status" data-demo-status></p>
+
+      <div class="demo__panel">
+        <h3 class="demo__title"><span>3</span> <b data-demo-circuit-title></b></h3>
+        <p class="demo__text">Solid lines are audio, and faded ones are not in use right now. Dashed lines are control voltages. Each triangle is a VCA, which lets more or less signal through depending on its voltage.</p>
+        <div class="demo__scroll"><svg class="sch demo__circuit" viewBox="0 0 1110 530" role="img" data-demo-circuit></svg></div>
+        <h4 class="demo__volts-title" data-demo-volts-title></h4>
+        <ul class="demo__volts" data-demo-volts></ul>
+      </div>
+
+      <div class="demo__panel">
+        <h3 class="demo__title"><span>4</span> Close the song, then bring it back</h3>
+        <div class="demo__actions">
+          <button class="button" type="button" data-demo-session>Save and close the song</button>
+          <button class="button button--quiet" type="button" data-demo-add>Add another track</button>
+        </div>
+      </div>
+      <p class="results-note">The drawing is simplified to the parts that matter, and leaves out a second Q cell that keeps the level steady. The voltages follow the control laws of the capstone&rsquo;s <a href="../../digilog/eq/">EQ card</a>, which Libra is adapted from. They are the voltages that leave the converters, while the EQ card page shows them after the scaling circuit, at the VCA. The numbers sent are 12-bit, from 0 to 4095.</p>
+    </section>
+
+    <section class="card-section" aria-labelledby="plugin-title">
+      <h2 class="card-section__title" id="plugin-title">The plugin</h2>
+      <p class="card-section__lead">One plugin per card. This is the panel for Libra, the EQ card.</p>
+      <figure class="article__figure shot software-shot">
+        <picture>
+          <source type="image/webp" srcset="../../assets/img/arcana/plugin-libra.webp">
+          <img src="../../assets/img/arcana/plugin-libra.jpg" width="800" height="548" alt="The Libra EQ plugin: a response curve above four columns of purple knobs for the low, low-mid, high-mid and high bands">
+        </picture>
+        <figcaption class="board-figure__caption">The early prototype of the Libra plugin. The curve shows what the ten knobs are asking the card to do.</figcaption>
+      </figure>
+      <ul class="notes-list">
+        <li>It is built with JUCE, a common framework for audio plugins. VST3 is first, and AU and AAX are planned, which together cover the major DAWs.</li>
+        <li>Because it is a normal plugin, it is designed to use everything the DAW already does for plugins: saving, undo, presets, copying to another track, and automation.</li>
+        <li><strong>Recall</strong> is opening an old song and getting the same sound back. The settings are saved inside the DAW’s own session file, so there is no second file to look after.</li>
+        <li><strong>Automation</strong> is a setting that changes by itself during the song. The DAW plays back the moves, and the plugin passes each one on to the card as a new control voltage.</li>
+        <li>The panel always shows which slot it is using, so the software and the hardware are easy to match up.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="app-title">
+      <h2 class="card-section__title" id="app-title">The Hardware Control app</h2>
+      <p class="card-section__lead">A plugin only knows about its own track. The app sees the whole rack.</p>
+      <figure class="article__figure shot software-shot">
+        <picture>
+          <source type="image/webp" srcset="../../assets/img/arcana/app-rack.webp">
+          <img src="../../assets/img/arcana/app-rack.jpg" width="1076" height="662" loading="lazy" alt="The rack page of the control app: sixteen numbered slots, twelve with purple Libra cards showing the track name and band settings, four empty">
+        </picture>
+        <figcaption class="board-figure__caption">The early prototype of the rack page, showing simulated data. No hardware was connected.</figcaption>
+      </figure>
+      <ul class="notes-list">
+        <li>It shows which card is in each slot, which track is using it, and how it is set.</li>
+        <li>Two tracks can never claim the same card. When every card of a type is taken, the plugin says so, and nothing is quietly left unprocessed.</li>
+        <li>The software is also designed to pair two identical cards for stereo, and to send a track through several cards in a row.</li>
+        <li>A new card is plugged in and registered here before its first use.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="differences-title">
+      <h2 class="card-section__title" id="differences-title">What is different from a normal plugin</h2>
+      <p class="card-section__lead">The processing happens in real circuits, and that has a few consequences that no software can hide.</p>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Normal plugin</th><th scope="col">Arcana plugin</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Where the sound is processed</th><td>On the computer’s processor</td><td>In an analog card in the rack</td></tr>
+            <tr><th scope="row">How many you can use</th><td>As many as the computer can run</td><td>One track per card</td></tr>
+            <tr><th scope="row">Settings saved with the song</th><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Automation</th><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Exporting the song</th><td>Can run faster than real time</td><td>Runs in real time, because the audio has to pass through the hardware</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-section" aria-labelledby="status-title">
+      <h2 class="card-section__title" id="status-title">Where it stands</h2>
+      <p class="card-section__lead">The software is an early prototype.</p>
+      <ul class="notes-list">
+        <li>The plugin, with its Libra panel, and the app’s rack page both work.</li>
+        <li>The rules for claiming cards pass all 35 automated checks, using a test program on Linux that loads the real plugin.</li>
+        <li>It has not been tested on macOS or Windows, or in a real DAW.</li>
+        <li>It does not talk to hardware yet, because the USB link and the motherboard’s firmware come next.</li>
+      </ul>
+    </section>
+
+    <nav class="card-nav arcana-nav" aria-label="Arcana System pages">
+      <ul>
+        <li><a href="../">System overview</a></li>
+        <li><a href="../software/" aria-current="page">Software</a></li>
+        <li><a href="../motherboard/">Motherboard</a></li>
+        <li><a href="../libra/">Libra EQ card</a></li>
+        <li><a href="../aquarius/">Aquarius color card</a></li>
+      </ul>
+    </nav>
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /arcana/software/<br><span>File:</span> arcana/software/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> Arcana software</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by curiosity</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the Arcana System</a>
+  </footer>
+</body>
+</html>

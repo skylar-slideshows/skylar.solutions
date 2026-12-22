@@ -144,3 +144,11 @@
 @keyframes tracker-text {
   from { color: var(--label); }
 }
+
+/* Very narrow phones: keep long stage names apart */
+@media (max-width: 379px) {
+  .tracker .tracker__label {
+    font-size: 0.625rem;
+    letter-spacing: -0.01em;
+  }
+}

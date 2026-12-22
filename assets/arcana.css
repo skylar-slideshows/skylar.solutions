@@ -1,0 +1,186 @@
+/* Arcana System pages: the numbered steps, the card types, the software
+   screenshots and the "Try it" demo. Everything else comes from site.css, and
+   the colors are its variables, so both themes work. */
+
+.arcana-nav { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+.card-section .versions { max-width: none; margin: 1.25rem 0 0; }
+.version .notes-list { margin-top: 0.6rem; }
+.version > p:not(.version__kind) { margin-top: 0.8rem; }
+
+/* What happens when you turn a knob */
+.steps {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 48rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li { position: relative; padding-left: 3rem; counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--button);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+.steps__more { margin-top: 1.25rem; padding-left: 3rem; font-weight: 650; }
+
+/* The four card types, with their silkscreen art */
+.card-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card-type {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--sunk);
+}
+.card-type picture { flex: none; align-self: stretch; background: #191b1c; }
+.card-type img { width: 9rem; height: 100%; min-height: 9rem; object-fit: cover; }
+.card-type > div { padding: 0.8rem 1rem 0.8rem 0; line-height: 1.45; font-size: 0.9375rem; }
+.card-type h3 { font-size: 1.15rem; }
+.card-type__kind { margin: 0.15rem 0 0.4rem; color: var(--ink-soft); font-weight: 650; }
+
+.software-shot { max-width: 52rem; margin: 1.25rem 0 0; }
+
+/* Try it: an imitation of the plugin, the card and the rack (assets/arcana-demo.js).
+   Each kind of control voltage keeps one color from its slider to its VCA. */
+.demo { --freq: #2560c4; --q: #14733f; --gain: #b04a08; }
+[data-theme="dark"] .demo { --freq: #86b4ff; --q: #63d79c; --gain: #ffad66; }
+.demo .is-freq { --cv: var(--freq); }
+.demo .is-q { --cv: var(--q); }
+.demo .is-gain { --cv: var(--gain); }
+.demo[hidden], .demo [hidden] { display: none; }
+.demo__panel {
+  margin-top: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--sunk);
+}
+.demo__title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.15rem; }
+.demo__title b { font-weight: inherit; }
+.demo__title span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--button);
+  color: #fff;
+  font-size: 0.875rem;
+}
+.demo__text { max-width: 46rem; margin: 0.45rem 0 0.9rem; color: var(--ink-soft); font-size: 0.9375rem; }
+.demo__tracks { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.demo__tracks button, .demo__shape, .demo__band legend button {
+  min-height: 2.3rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font: 600 0.9375rem/1.3 var(--font);
+  cursor: pointer;
+}
+.demo__tracks button[disabled] { opacity: 0.45; cursor: default; }
+.demo__tracks button[aria-pressed="true"], .demo__band legend button[aria-pressed="true"] { border-color: var(--button); background: var(--button); color: #fff; }
+
+.demo__rack { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 0.3rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.demo__rack li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  min-height: 3.9rem;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--label);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+.demo__rack li b { font-size: 0.8125rem; }
+.demo__rack li.is-fitted { border: 1px solid #45434f; background: #1f1e26; color: #dddbe8; }
+.demo__rack li.is-used { border-color: #a99aff; background: #3c2584; color: #fff; }
+.demo__rack li.is-picked { outline: 3px solid var(--link); outline-offset: 1px; }
+
+.demo__curve { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-chip); background: var(--surface); }
+.demo__curve .sch-w { stroke-width: 3; }
+.demo__mark { fill: var(--accent); }
+.demo__mark.is-active { fill: var(--button); stroke: var(--surface); stroke-width: 3; }
+.demo__bands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+.demo__band { min-width: 0; margin: 0; padding: 0.3rem 0.85rem 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-chip); background: var(--surface); }
+.demo__band.is-active { border-color: var(--button); }
+.demo__band legend { padding: 0 0.3rem; }
+.demo__slider { display: grid; grid-template-columns: 1fr auto; column-gap: 0.4rem; margin-top: 0.35rem; font-size: 0.875rem; font-weight: 650; }
+.demo__slider span { color: var(--cv); }
+.demo__slider output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.demo__slider input { grid-column: 1 / -1; width: 100%; min-width: 0; height: 1.9rem; margin: 0; accent-color: var(--cv); }
+.demo__shape { width: 100%; margin-top: 0.4rem; padding-inline: 0.4rem; font-size: 0.875rem; }
+.demo__shape-note { margin-top: 0.5rem; color: var(--ink-soft); font-size: 0.875rem; text-align: center; }
+.demo__closed { margin-top: 0.8rem; padding: 2rem 1rem; border: 1px dashed var(--label); border-radius: var(--radius-chip); color: var(--ink-soft); text-align: center; }
+.demo__status { min-height: 3.4rem; margin: 1rem 0 0; padding: 0.8rem 1.1rem; border-left: 4px solid var(--button); background: var(--accent-soft); font-weight: 600; line-height: 1.5; }
+
+/* The circuit of one band */
+.demo__scroll { overflow-x: auto; }
+.demo__circuit .is-off { opacity: 0.26; }
+.cir-group { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.cir-vca { fill: var(--surface); stroke: var(--cv); stroke-width: 3; stroke-linejoin: round; }
+.cir-vca.is-hot { fill: var(--cv); }
+.cir-cv { fill: none; stroke: var(--cv); stroke-width: 2.2; stroke-dasharray: 6 5; }
+.cir-cv.is-hot { stroke-width: 4; }
+.cir-badge rect { fill: var(--surface); stroke: var(--cv); stroke-width: 2.2; }
+.cir-badge.is-hot rect { stroke-width: 5; }
+.cir-badge text { fill: var(--cv); font-family: var(--font); text-anchor: middle; }
+.cir-badge__title { font-size: 12.5px; font-weight: 750; letter-spacing: 0.04em; }
+.cir-badge__volts { font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* All ten voltages */
+.demo__volts-title { margin: 1.1rem 0 0.6rem; font-size: 1rem; }
+.demo__volts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.demo__volt { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.4rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.8125rem; }
+.demo__volt.is-hot { border-color: var(--cv); box-shadow: 0 0 0 2px var(--cv); }
+.demo__volt-name { color: var(--cv); font-weight: 700; }
+.demo__volt b { font-variant-numeric: tabular-nums; }
+.demo__volt small { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.demo__bar { grid-column: 1 / -1; height: 0.45rem; overflow: hidden; border-radius: 999px; background: var(--accent-soft); }
+.demo__bar i { display: block; height: 100%; border-radius: inherit; background: var(--cv); }
+.demo__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
+.demo__actions .button { font-family: var(--font); font-size: 1rem; cursor: pointer; }
+.demo__actions .button[disabled] { opacity: 0.45; cursor: default; }
+.demo .results-note { margin-top: 1rem; }
+.demo + .card-section { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+
+@media (max-width: 860px) {
+  .demo__rack { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .demo__bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo__volts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .demo__panel { padding: 0.9rem 0.7rem; }
+  .demo__band { padding-inline: 0.55rem; }
+  .demo__rack li { font-size: 0.5625rem; }
+  .card-type img { width: 7rem; }
+  .steps li, .steps__more { padding-left: 2.6rem; }
+}
+.card-section .shot--narrow { margin: 1.25rem auto 1.5rem; }

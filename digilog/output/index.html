@@ -35,9 +35,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261222a">
-  <script src="../../assets/site.js?v=20261222a" defer></script>
-  <script src="../../assets/board-viewer.js?v=20261222a" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/card-sim.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222d" defer></script>
+  <script src="../../assets/surface.js?v=20261222d" defer></script>
+  <script src="../../assets/card-sim.js?v=20261222d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +75,7 @@
 
     <!-- Interactive 3D model (assets/board-viewer.js). Rebuild the .bin with tools/step-to-mesh.mjs. -->
     <figure class="board-figure board-figure--solo">
-      <div class="board-viewer" data-board-viewer data-src="../../assets/models/fader-vca-card.bin?v=20261222a">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/fader-vca-card.bin?v=20261222d">
         <img class="board-viewer__poster" src="../../assets/img/fader-vca-card.jpg" width="1600" height="900" alt="3D render of the Output card circuit board">
         <canvas class="board-viewer__canvas" tabindex="0" role="img"
                 aria-label="Interactive 3D model of the Output card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
@@ -116,6 +119,17 @@
         <a href="../../assets/img/how/vca-stage.jpg" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="../../assets/img/how/vca-stage.webp"><img class="shot__img" src="../../assets/img/how/vca-stage.jpg" width="1228" height="733" loading="lazy" alt="Schematic of the VCA stage: an input resistor, a THAT2180A VCA and an op-amp that turns its output current back into a voltage"></picture></a>
         <figcaption class="board-figure__caption">The VCA itself. The audio goes through from left to right. The control voltage comes in at the top (E<sub>C+</sub>) and only sets the gain. The VCA works with currents, so a resistor turns the audio into a current on the way in, and an op-amp turns it back into a voltage on the way out. Opens full size in a new tab.</figcaption>
       </figure>
+    </section>
+
+    <!-- Live control voltages (assets/card-sim.js, with the strip from assets/surface.js). Hidden without JavaScript -->
+    <section class="card-section" data-card-sim="output" aria-labelledby="sim-title" hidden>
+      <h2 class="card-section__title" id="sim-title">Turn a knob, watch the voltages</h2>
+      <p class="card-section__lead">The fader and the pan knob share the same two voltages, one for the left VCA and one for the right.</p>
+      <ul class="card-sim__key">
+        <li><i aria-hidden="true"></i><span><b>Continuous control voltage</b>: sets an amount</span></li>
+        <li class="is-logic"><i aria-hidden="true"></i><span><b>Logic line</b>: flips a switch, low or high</span></li>
+      </ul>
+      <p class="results-note">Control voltages are shown after their scaling op-amp, right at the VCA’s control pin. They are the design values at 24&nbsp;&deg;C, where the thermistor is 47.0&nbsp;k&Omega;. The mix switch sits on the routing board, right after this card, and gets its 3.3&nbsp;V straight from a shift register. The waves are only a picture of level, not a measurement.</p>
     </section>
 
     <section class="card-section" aria-labelledby="notes-title">
@@ -197,8 +211,8 @@
       <summary>See schematics</summary>
       <div class="schematics__pages">
         <figure class="schematics__page">
-          <a href="../../assets/schematics/output.png?v=20261222a" target="_blank" rel="noopener">
-            <img src="../../assets/schematics/output.webp?v=20261222a" width="2000" height="1396" loading="lazy" alt="Full schematic: Output (pan/fader) card">
+          <a href="../../assets/schematics/output.png?v=20261222d" target="_blank" rel="noopener">
+            <img src="../../assets/schematics/output.webp?v=20261222d" width="2000" height="1396" loading="lazy" alt="Full schematic: Output (pan/fader) card">
           </a>
           <figcaption>Output (pan/fader) card. Opens full size in a new tab.</figcaption>
         </figure>

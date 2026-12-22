@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aquarius color card | Skylar Denno</title>
+  <meta name="description" content="Aquarius, a tape-style saturation card for the Arcana System, controlled from a plugin. An early concept.">
+  <link rel="canonical" href="https://skylar.solutions/arcana/aquarius/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/arcana/aquarius/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="Aquarius color card">
+  <meta property="og:description" content="Aquarius, a tape-style saturation card for the Arcana System, controlled from a plugin. An early concept.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/aquarius-card.jpg">
+  <meta property="og:image:alt" content="3D render of the Aquarius color card concept">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/arcana.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/arcana/aquarius/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <header class="article__intro">
+      <p class="crumbs"><a href="../">Arcana System</a></p>
+      <h1 class="article__title">Aquarius color card</h1>
+      <p class="article__meta">Tape-style saturation, at an early design stage</p>
+    </header>
+
+    <!-- Interactive 3D model (assets/board-viewer.js) -->
+    <figure class="board-figure board-figure--solo">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/aquarius-card.bin?v=20261222d"
+           data-azimuth="-1.2" data-elevation="0.3" data-zoom="1.08">
+        <img class="board-viewer__poster" src="../../assets/img/aquarius-card.jpg" width="1600" height="900" alt="3D render of the Aquarius color card concept: a long, narrow black circuit board with a gold edge connector">
+        <canvas class="board-viewer__canvas" tabindex="0" role="img"
+                aria-label="Interactive 3D model of the Aquarius color card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
+        <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
+        <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
+      </div>
+      <figcaption class="board-figure__caption">Concept model. The parts are the real mix from the design, but the layout isn’t final. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+      <p class="board-credit">Every PCB pictured above was designed by Skylar Denno. None of these boards has been routed, built or tested yet.</p>
+    </figure>
+
+    <section class="card-section" aria-labelledby="how-title">
+      <h2 class="card-section__title" id="how-title">What a color card does</h2>
+      <p class="card-section__lead">An EQ is meant to be clean. A color card is meant to change the sound on purpose, the way recording to magnetic tape used to. As a signal gets louder, tape gradually runs out of room.</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 270" role="img" aria-labelledby="sch-t5 sch-d5"><title id="sch-t5">Hard clipping compared with tape-style saturation</title><desc id="sch-d5">Three waveforms. The first is a sine wave that is too loud. The second is the same wave hard clipped, with flat tops and sharp corners. The third is the same wave saturated, with tops that round off gradually.</desc><defs><marker id="sch-arrow-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><path class="sch-axis" d="M50 150 h250"/><path class="sch-axis" d="M425 150 h250"/><path class="sch-axis" d="M800 150 h250"/><path class="sch-w" d="M50.0 150.0 L51.0 144.8 L52.1 139.6 L53.1 134.4 L54.2 129.3 L55.2 124.2 L56.2 119.2 L57.3 114.3 L58.3 109.4 L59.4 104.7 L60.4 100.1 L61.5 95.7 L62.5 91.4 L63.5 87.2 L64.6 83.3 L65.6 79.5 L66.7 75.9 L67.7 72.5 L68.8 69.3 L69.8 66.3 L70.8 63.6 L71.9 61.1 L72.9 58.9 L74.0 56.9 L75.0 55.1 L76.0 53.6 L77.1 52.4 L78.1 51.5 L79.2 50.8 L80.2 50.4 L81.2 50.3 L82.3 50.4 L83.3 50.8 L84.4 51.5 L85.4 52.4 L86.5 53.6 L87.5 55.1 L88.5 56.9 L89.6 58.9 L90.6 61.1 L91.7 63.6 L92.7 66.3 L93.8 69.3 L94.8 72.5 L95.8 75.9 L96.9 79.5 L97.9 83.3 L99.0 87.2 L100.0 91.4 L101.0 95.7 L102.1 100.1 L103.1 104.7 L104.2 109.4 L105.2 114.3 L106.2 119.2 L107.3 124.2 L108.3 129.3 L109.4 134.4 L110.4 139.6 L111.5 144.8 L112.5 150.0 L113.5 155.2 L114.6 160.4 L115.6 165.6 L116.7 170.7 L117.7 175.8 L118.8 180.8 L119.8 185.7 L120.8 190.6 L121.9 195.3 L122.9 199.9 L124.0 204.3 L125.0 208.6 L126.0 212.8 L127.1 216.7 L128.1 220.5 L129.2 224.1 L130.2 227.5 L131.2 230.7 L132.3 233.7 L133.3 236.4 L134.4 238.9 L135.4 241.1 L136.5 243.1 L137.5 244.9 L138.5 246.4 L139.6 247.6 L140.6 248.5 L141.7 249.2 L142.7 249.6 L143.8 249.8 L144.8 249.6 L145.8 249.2 L146.9 248.5 L147.9 247.6 L149.0 246.4 L150.0 244.9 L151.0 243.1 L152.1 241.1 L153.1 238.9 L154.2 236.4 L155.2 233.7 L156.2 230.7 L157.3 227.5 L158.3 224.1 L159.4 220.5 L160.4 216.7 L161.5 212.8 L162.5 208.6 L163.5 204.3 L164.6 199.9 L165.6 195.3 L166.7 190.6 L167.7 185.7 L168.8 180.8 L169.8 175.8 L170.8 170.7 L171.9 165.6 L172.9 160.4 L174.0 155.2 L175.0 150.0 L176.0 144.8 L177.1 139.6 L178.1 134.4 L179.2 129.3 L180.2 124.2 L181.2 119.2 L182.3 114.3 L183.3 109.4 L184.4 104.7 L185.4 100.1 L186.5 95.7 L187.5 91.4 L188.5 87.2 L189.6 83.3 L190.6 79.5 L191.7 75.9 L192.7 72.5 L193.8 69.3 L194.8 66.3 L195.8 63.6 L196.9 61.1 L197.9 58.9 L199.0 56.9 L200.0 55.1 L201.0 53.6 L202.1 52.4 L203.1 51.5 L204.2 50.8 L205.2 50.4 L206.2 50.3 L207.3 50.4 L208.3 50.8 L209.4 51.5 L210.4 52.4 L211.5 53.6 L212.5 55.1 L213.5 56.9 L214.6 58.9 L215.6 61.1 L216.7 63.6 L217.7 66.3 L218.8 69.3 L219.8 72.5 L220.8 75.9 L221.9 79.5 L222.9 83.3 L224.0 87.2 L225.0 91.4 L226.0 95.7 L227.1 100.1 L228.1 104.7 L229.2 109.4 L230.2 114.3 L231.2 119.2 L232.3 124.2 L233.3 129.3 L234.4 134.4 L235.4 139.6 L236.5 144.8 L237.5 150.0 L238.5 155.2 L239.6 160.4 L240.6 165.6 L241.7 170.7 L242.7 175.8 L243.8 180.8 L244.8 185.7 L245.8 190.6 L246.9 195.3 L247.9 199.9 L249.0 204.3 L250.0 208.6 L251.0 212.8 L252.1 216.7 L253.1 220.5 L254.2 224.1 L255.2 227.5 L256.2 230.7 L257.3 233.7 L258.3 236.4 L259.4 238.9 L260.4 241.1 L261.5 243.1 L262.5 244.9 L263.5 246.4 L264.6 247.6 L265.6 248.5 L266.7 249.2 L267.7 249.6 L268.8 249.8 L269.8 249.6 L270.8 249.2 L271.9 248.5 L272.9 247.6 L274.0 246.4 L275.0 244.9 L276.0 243.1 L277.1 241.1 L278.1 238.9 L279.2 236.4 L280.2 233.7 L281.2 230.7 L282.3 227.5 L283.3 224.1 L284.4 220.5 L285.4 216.7 L286.5 212.8 L287.5 208.6 L288.5 204.3 L289.6 199.9 L290.6 195.3 L291.7 190.6 L292.7 185.7 L293.8 180.8 L294.8 175.8 L295.8 170.7 L296.9 165.6 L297.9 160.4 L299.0 155.2 L300.0 150.0"/><path class="sch-w" d="M425.0 150.0 L426.0 144.5 L427.1 139.0 L428.1 133.6 L429.2 128.2 L430.2 122.8 L431.2 117.6 L432.3 112.4 L433.3 107.3 L434.4 102.3 L435.4 97.5 L436.5 92.8 L437.5 88.3 L438.5 83.9 L439.6 80.0 L440.6 80.0 L441.7 80.0 L442.7 80.0 L443.8 80.0 L444.8 80.0 L445.8 80.0 L446.9 80.0 L447.9 80.0 L449.0 80.0 L450.0 80.0 L451.0 80.0 L452.1 80.0 L453.1 80.0 L454.2 80.0 L455.2 80.0 L456.2 80.0 L457.3 80.0 L458.3 80.0 L459.4 80.0 L460.4 80.0 L461.5 80.0 L462.5 80.0 L463.5 80.0 L464.6 80.0 L465.6 80.0 L466.7 80.0 L467.7 80.0 L468.8 80.0 L469.8 80.0 L470.8 80.0 L471.9 80.0 L472.9 80.0 L474.0 83.9 L475.0 88.3 L476.0 92.8 L477.1 97.5 L478.1 102.3 L479.2 107.3 L480.2 112.4 L481.2 117.6 L482.3 122.8 L483.3 128.2 L484.4 133.6 L485.4 139.0 L486.5 144.5 L487.5 150.0 L488.5 155.5 L489.6 161.0 L490.6 166.4 L491.7 171.8 L492.7 177.2 L493.8 182.4 L494.8 187.6 L495.8 192.7 L496.9 197.7 L497.9 202.5 L499.0 207.2 L500.0 211.7 L501.0 216.1 L502.1 220.0 L503.1 220.0 L504.2 220.0 L505.2 220.0 L506.2 220.0 L507.3 220.0 L508.3 220.0 L509.4 220.0 L510.4 220.0 L511.5 220.0 L512.5 220.0 L513.5 220.0 L514.6 220.0 L515.6 220.0 L516.7 220.0 L517.7 220.0 L518.8 220.0 L519.8 220.0 L520.8 220.0 L521.9 220.0 L522.9 220.0 L524.0 220.0 L525.0 220.0 L526.0 220.0 L527.1 220.0 L528.1 220.0 L529.2 220.0 L530.2 220.0 L531.2 220.0 L532.3 220.0 L533.3 220.0 L534.4 220.0 L535.4 220.0 L536.5 216.1 L537.5 211.7 L538.5 207.2 L539.6 202.5 L540.6 197.7 L541.7 192.7 L542.7 187.6 L543.8 182.4 L544.8 177.2 L545.8 171.8 L546.9 166.4 L547.9 161.0 L549.0 155.5 L550.0 150.0 L551.0 144.5 L552.1 139.0 L553.1 133.6 L554.2 128.2 L555.2 122.8 L556.2 117.6 L557.3 112.4 L558.3 107.3 L559.4 102.3 L560.4 97.5 L561.5 92.8 L562.5 88.3 L563.5 83.9 L564.6 80.0 L565.6 80.0 L566.7 80.0 L567.7 80.0 L568.8 80.0 L569.8 80.0 L570.8 80.0 L571.9 80.0 L572.9 80.0 L574.0 80.0 L575.0 80.0 L576.0 80.0 L577.1 80.0 L578.1 80.0 L579.2 80.0 L580.2 80.0 L581.2 80.0 L582.3 80.0 L583.3 80.0 L584.4 80.0 L585.4 80.0 L586.5 80.0 L587.5 80.0 L588.5 80.0 L589.6 80.0 L590.6 80.0 L591.7 80.0 L592.7 80.0 L593.8 80.0 L594.8 80.0 L595.8 80.0 L596.9 80.0 L597.9 80.0 L599.0 83.9 L600.0 88.3 L601.0 92.8 L602.1 97.5 L603.1 102.3 L604.2 107.3 L605.2 112.4 L606.2 117.6 L607.3 122.8 L608.3 128.2 L609.4 133.6 L610.4 139.0 L611.5 144.5 L612.5 150.0 L613.5 155.5 L614.6 161.0 L615.6 166.4 L616.7 171.8 L617.7 177.2 L618.8 182.4 L619.8 187.6 L620.8 192.7 L621.9 197.7 L622.9 202.5 L624.0 207.2 L625.0 211.7 L626.0 216.1 L627.1 220.0 L628.1 220.0 L629.2 220.0 L630.2 220.0 L631.2 220.0 L632.3 220.0 L633.3 220.0 L634.4 220.0 L635.4 220.0 L636.5 220.0 L637.5 220.0 L638.5 220.0 L639.6 220.0 L640.6 220.0 L641.7 220.0 L642.7 220.0 L643.8 220.0 L644.8 220.0 L645.8 220.0 L646.9 220.0 L647.9 220.0 L649.0 220.0 L650.0 220.0 L651.0 220.0 L652.1 220.0 L653.1 220.0 L654.2 220.0 L655.2 220.0 L656.2 220.0 L657.3 220.0 L658.3 220.0 L659.4 220.0 L660.4 220.0 L661.5 216.1 L662.5 211.7 L663.5 207.2 L664.6 202.5 L665.6 197.7 L666.7 192.7 L667.7 187.6 L668.8 182.4 L669.8 177.2 L670.8 171.8 L671.9 166.4 L672.9 161.0 L674.0 155.5 L675.0 150.0"/><path class="sch-w" d="M800.0 150.0 L801.0 143.2 L802.1 136.5 L803.1 130.0 L804.2 124.0 L805.2 118.5 L806.2 113.4 L807.3 109.0 L808.3 105.0 L809.4 101.6 L810.4 98.6 L811.5 96.1 L812.5 93.9 L813.5 92.1 L814.6 90.5 L815.6 89.2 L816.7 88.1 L817.7 87.2 L818.8 86.4 L819.8 85.8 L820.8 85.2 L821.9 84.8 L822.9 84.4 L824.0 84.1 L825.0 83.8 L826.0 83.6 L827.1 83.5 L828.1 83.4 L829.2 83.3 L830.2 83.2 L831.2 83.2 L832.3 83.2 L833.3 83.3 L834.4 83.4 L835.4 83.5 L836.5 83.6 L837.5 83.8 L838.5 84.1 L839.6 84.4 L840.6 84.8 L841.7 85.2 L842.7 85.8 L843.8 86.4 L844.8 87.2 L845.8 88.1 L846.9 89.2 L847.9 90.5 L849.0 92.1 L850.0 93.9 L851.0 96.1 L852.1 98.6 L853.1 101.6 L854.2 105.0 L855.2 109.0 L856.2 113.4 L857.3 118.5 L858.3 124.0 L859.4 130.0 L860.4 136.5 L861.5 143.2 L862.5 150.0 L863.5 156.8 L864.6 163.5 L865.6 170.0 L866.7 176.0 L867.7 181.5 L868.8 186.6 L869.8 191.0 L870.8 195.0 L871.9 198.4 L872.9 201.4 L874.0 203.9 L875.0 206.1 L876.0 207.9 L877.1 209.5 L878.1 210.8 L879.2 211.9 L880.2 212.8 L881.2 213.6 L882.3 214.2 L883.3 214.8 L884.4 215.2 L885.4 215.6 L886.5 215.9 L887.5 216.2 L888.5 216.4 L889.6 216.5 L890.6 216.6 L891.7 216.7 L892.7 216.8 L893.8 216.8 L894.8 216.8 L895.8 216.7 L896.9 216.6 L897.9 216.5 L899.0 216.4 L900.0 216.2 L901.0 215.9 L902.1 215.6 L903.1 215.2 L904.2 214.8 L905.2 214.2 L906.2 213.6 L907.3 212.8 L908.3 211.9 L909.4 210.8 L910.4 209.5 L911.5 207.9 L912.5 206.1 L913.5 203.9 L914.6 201.4 L915.6 198.4 L916.7 195.0 L917.7 191.0 L918.8 186.6 L919.8 181.5 L920.8 176.0 L921.9 170.0 L922.9 163.5 L924.0 156.8 L925.0 150.0 L926.0 143.2 L927.1 136.5 L928.1 130.0 L929.2 124.0 L930.2 118.5 L931.2 113.4 L932.3 109.0 L933.3 105.0 L934.4 101.6 L935.4 98.6 L936.5 96.1 L937.5 93.9 L938.5 92.1 L939.6 90.5 L940.6 89.2 L941.7 88.1 L942.7 87.2 L943.8 86.4 L944.8 85.8 L945.8 85.2 L946.9 84.8 L947.9 84.4 L949.0 84.1 L950.0 83.8 L951.0 83.6 L952.1 83.5 L953.1 83.4 L954.2 83.3 L955.2 83.2 L956.2 83.2 L957.3 83.2 L958.3 83.3 L959.4 83.4 L960.4 83.5 L961.5 83.6 L962.5 83.8 L963.5 84.1 L964.6 84.4 L965.6 84.8 L966.7 85.2 L967.7 85.8 L968.8 86.4 L969.8 87.2 L970.8 88.1 L971.9 89.2 L972.9 90.5 L974.0 92.1 L975.0 93.9 L976.0 96.1 L977.1 98.6 L978.1 101.6 L979.2 105.0 L980.2 109.0 L981.2 113.4 L982.3 118.5 L983.3 124.0 L984.4 130.0 L985.4 136.5 L986.5 143.2 L987.5 150.0 L988.5 156.8 L989.6 163.5 L990.6 170.0 L991.7 176.0 L992.7 181.5 L993.8 186.6 L994.8 191.0 L995.8 195.0 L996.9 198.4 L997.9 201.4 L999.0 203.9 L1000.0 206.1 L1001.0 207.9 L1002.1 209.5 L1003.1 210.8 L1004.2 211.9 L1005.2 212.8 L1006.2 213.6 L1007.3 214.2 L1008.3 214.8 L1009.4 215.2 L1010.4 215.6 L1011.5 215.9 L1012.5 216.2 L1013.5 216.4 L1014.6 216.5 L1015.6 216.6 L1016.7 216.7 L1017.7 216.8 L1018.8 216.8 L1019.8 216.8 L1020.8 216.7 L1021.9 216.6 L1022.9 216.5 L1024.0 216.4 L1025.0 216.2 L1026.0 215.9 L1027.1 215.6 L1028.1 215.2 L1029.2 214.8 L1030.2 214.2 L1031.2 213.6 L1032.3 212.8 L1033.3 211.9 L1034.4 210.8 L1035.4 209.5 L1036.5 207.9 L1037.5 206.1 L1038.5 203.9 L1039.6 201.4 L1040.6 198.4 L1041.7 195.0 L1042.7 191.0 L1043.8 186.6 L1044.8 181.5 L1045.8 176.0 L1046.9 170.0 L1047.9 163.5 L1049.0 156.8 L1050.0 150.0"/><text class="sch-t" x="175" y="28" text-anchor="middle">A loud signal</text><text class="sch-t" x="550" y="28" text-anchor="middle">Hard clipping</text><text class="sch-t" x="925" y="28" text-anchor="middle">Tape-style saturation</text><text class="sch-s" x="550" y="258" text-anchor="middle">flat tops, sharp corners: harsh</text><text class="sch-s" x="925" y="258" text-anchor="middle">tops round off gradually: warm</text></svg>
+        <figcaption class="board-figure__caption">An illustration of the idea, not a measurement of the card.</figcaption>
+      </figure>
+      <ul class="notes-list">
+        <li>Rounding off the peaks adds harmonics, which are quieter notes at multiples of the original one. The ear tends to hear that as warmth or thickness.</li>
+        <li>It also evens out the loudest peaks, so the sound seems denser without being turned up.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="notes-title">
+      <h2 class="card-section__title" id="notes-title">Design notes</h2>
+      <ul class="notes-list">
+        <li>The amount of saturation is voltage controlled, so it is set, saved and automated from a plugin like everything else in the system.</li>
+        <li>Aquarius uses the same slot as <a href="../libra/">Libra</a>. The motherboard doesn’t need to know what a card does, only which voltages to send.</li>
+        <li>It is the first card designed for this system from the start, without a capstone version behind it.</li>
+        <li>A second color card, Pisces, is planned with a different character.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="status-title">
+      <h2 class="card-section__title" id="status-title">Where it stands</h2>
+      <ul class="notes-list">
+        <li>The circuit is drawn and has been checked in simulation.</li>
+        <li>The board layout is at the very beginning, and nothing has been built or measured.</li>
+        <li>Its plugin panel has not been made yet.</li>
+      </ul>
+    </section>
+
+    <nav class="card-nav arcana-nav" aria-label="Arcana System pages">
+      <ul>
+        <li><a href="../">System overview</a></li>
+        <li><a href="../software/">Software</a></li>
+        <li><a href="../motherboard/">Motherboard</a></li>
+        <li><a href="../libra/">Libra EQ card</a></li>
+        <li><a href="../aquarius/" aria-current="page">Aquarius color card</a></li>
+      </ul>
+    </nav>
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /arcana/aquarius/<br><span>File:</span> arcana/aquarius/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> Aquarius color card</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by curiosity</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the Arcana System</a>
+  </footer>
+</body>
+</html>
