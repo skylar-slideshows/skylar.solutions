@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFC-powered business card | Skylar Denno</title>
+  <meta name="description" content="A credit card sized PCB with no battery. Lay it on a phone and it lights up and plays animations. Try the pattern pads on a working model of the front.">
+  <link rel="canonical" href="https://skylar.solutions/business-card/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/business-card/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="NFC-powered business card">
+  <meta property="og:description" content="A credit card sized PCB with no battery. Lay it on a phone and it lights up and plays animations. Try the pattern pads on a working model of the front.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/business-card.jpg">
+  <meta property="og:image:alt" content="3D render of a black circuit board business card with a grid of LEDs">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../assets/business-card.css?v=20261230a">
+  <script src="../assets/site.js?v=20261222d" defer></script>
+  <script src="../assets/board-viewer.js?v=20261222d" defer></script>
+  <script src="../assets/business-card.js?v=20261230a" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/business-card/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <!-- Project progress tracker (assets/tracker.css) -->
+    <div class="tracker">
+      <ol class="tracker__stages" role="list" aria-label="Project progress">
+        <li class="tracker__stage is-done" style="--i:0">
+          <span class="tracker__number" aria-hidden="true">1</span>
+          <span class="tracker__label">Planning</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-done" style="--i:1">
+          <span class="tracker__number" aria-hidden="true">2</span>
+          <span class="tracker__label">Design</span>
+          <span class="tracker__state">(complete)</span>
+        </li>
+        <li class="tracker__stage is-now" style="--i:2">
+          <span class="tracker__number" aria-hidden="true">3</span>
+          <span class="tracker__label">Prototyping</span>
+          <span class="tracker__state">(in progress)</span>
+        </li>
+        <li class="tracker__stage" style="--i:3">
+          <span class="tracker__number" aria-hidden="true">4</span>
+          <span class="tracker__label">Testing</span>
+          <span class="tracker__state">(not started)</span>
+        </li>
+        <li class="tracker__stage" style="--i:4">
+          <span class="tracker__number" aria-hidden="true">5</span>
+          <span class="tracker__label">Finished</span>
+          <span class="tracker__state">(not started)</span>
+        </li>
+      </ol>
+    </div>
+
+    <header class="article__intro">
+      <h1 class="article__title">NFC-powered business card</h1>
+      <p class="article__meta">A business card that is also a circuit board. It has no battery: lay it on a phone, and it lights up and plays animations. The design is done, the first version of the firmware is written, and the first prototype is ordered. About 40% complete.</p>
+      <p class="article__report"><a class="button button--quiet" href="https://github.com/skylar-slideshows/nfc_business_card" target="_blank" rel="noopener">See the project on GitHub</a></p>
+    </header>
+
+    <!-- Interactive 3D model (assets/board-viewer.js), built from the gerbers by tools/build-business-card.py -->
+    <figure class="board-figure board-figure--solo">
+      <div class="board-viewer" data-board-viewer data-src="../assets/models/business-card.bin?v=20261230a"
+           data-azimuth="-1.95" data-elevation="0.22" data-zoom="0.95">
+        <img class="board-viewer__poster" src="../assets/img/business-card.jpg" width="1600" height="900" alt="3D render of the front of the card: a black circuit board with Skylar’s name across the top, a grid of LEDs, handwritten equations and four pairs of gold pads">
+        <canvas class="board-viewer__canvas" tabindex="0" role="img"
+                aria-label="Interactive 3D model of the business card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
+        <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
+        <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
+      </div>
+      <figcaption class="board-figure__caption">Both sides of the card, modeled from the board’s production files. The faint rings on the left are the antenna. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+      <p class="board-credit">The PCB pictured above was designed by Skylar Denno. This is a render: the first prototype is ordered and has not arrived yet.</p>
+    </figure>
+
+    <!-- The front of the card, working (assets/business-card.js). Hidden without JavaScript -->
+    <section class="card-section card-demo" data-card-demo aria-labelledby="demo-title" hidden>
+      <h2 class="card-section__title" id="demo-title">Try it</h2>
+      <p class="card-section__lead">On the real card, you touch a coin or a key across a pair of gold pads to pick a pattern. Here, click one of the four pairs. The LEDs show the same patterns, computed the same way, as the card’s firmware.</p>
+      <div class="card-demo__board" data-card>
+        <img src="../assets/img/business-card-front.webp" width="2140" height="1350" alt="Front of the card, with 72 LEDs in nine columns and eight rows and four pairs of pads labeled Name, Snake, Sand and Fireworks">
+        <svg viewBox="0 0 85.6 54" aria-hidden="true">
+          <defs>
+            <radialGradient id="card-halo"><stop offset="0" stop-color="#ff3a24" stop-opacity="0.95"/><stop offset="0.3" stop-color="#ff2a18" stop-opacity="0.5"/><stop offset="1" stop-color="#ff1a10" stop-opacity="0"/></radialGradient>
+            <symbol id="card-led" overflow="visible">
+              <rect x="-0.4" y="-0.8" width="0.8" height="1.6" rx="0.06" fill="#cfc9b8"/>
+              <rect x="-0.4" y="-0.52" width="0.8" height="1.04" fill="#ece0d6"/>
+              <circle class="card-led__halo" r="2.5" fill="url(#card-halo)"/>
+              <rect class="card-led__lens" x="-0.44" y="-0.62" width="0.88" height="1.24" rx="0.2" fill="#ff6a50"/>
+              <rect class="card-led__lens" x="-0.24" y="-0.36" width="0.48" height="0.72" rx="0.2" fill="#ffe6dc"/>
+            </symbol>
+          </defs>
+        </svg>
+        <button class="card-pad" type="button" data-pad aria-pressed="false" aria-label="Name pads"></button>
+        <button class="card-pad" type="button" data-pad aria-pressed="false" aria-label="Snake pads"></button>
+        <button class="card-pad" type="button" data-pad aria-pressed="false" aria-label="Sand pads"></button>
+        <button class="card-pad" type="button" data-pad aria-pressed="false" aria-label="Fireworks pads"></button>
+      </div>
+      <div class="card-demo__controls" role="group" aria-label="Patterns">
+        <button class="card-demo__button" type="button" data-pick aria-pressed="false">Name</button>
+        <button class="card-demo__button" type="button" data-pick aria-pressed="false">Snake</button>
+        <button class="card-demo__button" type="button" data-pick aria-pressed="false">Sand</button>
+        <button class="card-demo__button" type="button" data-pick aria-pressed="false">Fireworks</button>
+        <button class="card-demo__button card-demo__button--quiet" type="button" data-card-pause>Pause</button>
+      </div>
+      <p class="card-demo__status" data-card-status role="status"></p>
+      <p class="card-demo__meter" data-card-meter></p>
+      <ul class="notes-list">
+        <li>Each pattern is computed as it plays, on the card and here. No frames are stored, and snake, sand and fireworks are different every time.</li>
+        <li>Watch how the LEDs dim when more of them are lit. The phone only provides enough power for about one LED, so all of the lit ones share it.</li>
+      </ul>
+    </section>
+
+    <div class="prose">
+      <h2>The idea</h2>
+
+      <p>I wanted a business card that shows what I do instead of just saying it. The card has no battery. When it lies on a phone, an antenna drawn in copper on the board collects energy from the phone’s NFC field, the same field that is used for tap to pay. That boots a small STM32 microcontroller, and a 9 by 8 grid of red LEDs scrolls my name.</p>
+
+      <p>The starting point was an open-source NFC business card with an ATtiny816 and a ring of 20 LEDs around the edge. I kept the concept and redesigned everything else: a low-power STM32, a full LED matrix, a new antenna, a protected power path, and pads on the back for programming a lot of cards quickly.</p>
+    </div>
+
+    <section class="card-section" aria-labelledby="power-title">
+      <h2 class="card-section__title" id="power-title">Everything runs on about 15 mW</h2>
+      <p class="card-section__lead">The NFC tag chip can hand over about 15 mW at best, which is roughly 5 mA, and less on a weak phone. That one number drove every major decision.</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 232" role="img" aria-labelledby="sch-t1 sch-d1"><title id="sch-t1">How the card is powered</title><desc id="sch-d1">The phone’s NFC field reaches a coil on the card. An NFC tag chip turns it into DC, a 4.7 volt zener limits it, a 3.3 volt regulator steadies it, and that runs the STM32 microcontroller, which lights the LEDs one at a time. Four pattern pads feed the microcontroller.</desc><defs><marker id="sch-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><path class="sch-cv" d="M118 116 L186 116" marker-end="url(#sch-arrow-1)"/><text class="sch-s" x="152" y="100" text-anchor="middle">field</text><rect class="sch-p" x="14" y="70" width="104" height="92" rx="10"/><text class="sch-t" x="66.0" y="108" text-anchor="middle">Phone</text><text class="sch-s" x="66.0" y="128" text-anchor="middle">NFC, 13.56</text><text class="sch-s" x="66.0" y="146" text-anchor="middle">MHz</text><rect class="sch-p" x="190" y="70" width="130" height="92" rx="10"/><text class="sch-t" x="255.0" y="108" text-anchor="middle">Coil</text><text class="sch-s" x="255.0" y="128" text-anchor="middle">7 turns of</text><text class="sch-s" x="255.0" y="146" text-anchor="middle">copper trace</text><path class="sch-w" d="M320 116 L356 116" marker-end="url(#sch-arrow-1)"/><rect class="sch-p" x="360" y="70" width="150" height="92" rx="10"/><text class="sch-t" x="435.0" y="108" text-anchor="middle">NFC tag chip</text><text class="sch-s" x="435.0" y="128" text-anchor="middle">turns the field</text><text class="sch-s" x="435.0" y="146" text-anchor="middle">into DC</text><path class="sch-w" d="M510 116 L546 116" marker-end="url(#sch-arrow-1)"/><rect class="sch-p" x="550" y="70" width="170" height="92" rx="10"/><text class="sch-t" x="635.0" y="108" text-anchor="middle">Zener and LDO</text><text class="sch-s" x="635.0" y="128" text-anchor="middle">clamps at 4.7 V,</text><text class="sch-s" x="635.0" y="146" text-anchor="middle">regulates to 3.3 V</text><path class="sch-w" d="M720 116 L756 116" marker-end="url(#sch-arrow-1)"/><rect class="sch-p" x="760" y="70" width="130" height="92" rx="10"/><text class="sch-t" x="825.0" y="108" text-anchor="middle">STM32</text><text class="sch-s" x="825.0" y="128" text-anchor="middle">runs the</text><text class="sch-s" x="825.0" y="146" text-anchor="middle">patterns</text><path class="sch-w" d="M890 116 L926 116" marker-end="url(#sch-arrow-1)"/><rect class="sch-p" x="930" y="70" width="156" height="92" rx="10"/><text class="sch-t" x="1008.0" y="108" text-anchor="middle">72 LEDs</text><text class="sch-s" x="1008.0" y="128" text-anchor="middle">only one on</text><text class="sch-s" x="1008.0" y="146" text-anchor="middle">at a time</text><path class="sch-cv" d="M825 206 L825 166" marker-end="url(#sch-arrow-1)"/><text class="sch-s" x="825" y="224" text-anchor="middle">pattern pads</text></svg>
+      </figure>
+      <ul class="notes-list">
+        <li><strong>Charlieplexing.</strong> This is a way of wiring LEDs so that nine microcontroller pins can control all 72. Only one LED is ever on, and they switch too quickly for your eye to notice. The power budget forces that anyway, and it needs no driver chips.</li>
+        <li><strong>Efficient LEDs.</strong> The total light is about one LED’s worth, no matter how many are lit, so a more efficient LED makes everything brighter for free.</li>
+        <li><strong>Sparse patterns.</strong> Fewer lit pixels means brighter pixels, so the patterns are text, outlines and particles instead of filled shapes.</li>
+        <li><strong>A slow clock.</strong> The STM32 starts at 16 MHz, which would use about a third of the power. The firmware runs it at 2 MHz, which is plenty for 30 frames per second.</li>
+        <li><strong>Protection.</strong> The STM32 can’t take more than 4.0 V, and a wireless charger is a much stronger field than a phone. A 4.7 V zener and a 3.3 V regulator sit in between. The card still asks nicely: no wireless chargers please!</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="board-title">
+      <h2 class="card-section__title" id="board-title">The board</h2>
+      <p class="card-section__lead">It is the size of a credit card, 85.6 by 54 mm and 0.8 mm thick, with two copper layers.</p>
+      <ul class="notes-list">
+        <li><strong>Antenna:</strong> seven turns in a 30 by 37.2 mm rectangle, with no other copper inside it. It is sized to suit the coils in phones, not to fill the card. In simulation, a bigger coil gained up to 16% on phones with large coils but lost 25 to 40% on phones with small ones.</li>
+        <li><strong>Tuning:</strong> it is tuned slightly above 13.56 MHz on purpose, because the metal in a phone pulls it down. The empty spot labeled “tuning” is for a capacitor, in case the real board needs correcting.</li>
+        <li><strong>Bending:</strong> cards get bent in wallets. The LEDs are turned so that their long side runs along the card’s short edge, and the microcontroller sits at a short edge, where the board flexes least.</li>
+        <li><strong>Programming:</strong> the five gold pads on the back line up with a clip, so flashing a card should take a few seconds.</li>
+        <li><strong>Artwork:</strong> the handwriting on the front is the actual math for the antenna and the power it collects, so the card explains its own physics.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="checks-title">
+      <h2 class="card-section__title" id="checks-title">Checked before ordering</h2>
+      <p class="card-section__lead">I didn’t want to find problems on the bench that I could find at my desk. I wrote Python simulations that read the board file directly, covering the power it can collect, crosstalk between traces, and radiated emissions. I ran them on four revisions of the board, and they caught these:</p>
+      <table class="card-fixes">
+        <thead><tr><th scope="col">Found</th><th scope="col">Fixed</th></tr></thead>
+        <tbody>
+          <tr><td>Two LED lines were on pins that the datasheet limits to 3 mA and says must not drive LEDs</td><td>Moved them to full-strength pins</td></tr>
+          <tr><td>The NFC chip’s data lines were on pins with no hardware I2C</td><td>Moved them to pins that have it</td></tr>
+          <tr><td>The NFC chip’s supply pin had no decoupling capacitor</td><td>Added 100 nF</td></tr>
+          <tr><td>An LED line ran next to the data lines for 30 mm, coupling 186 mV into one of them</td><td>Rerouted it with ground in between, which brought that down to 8 mV</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card-section" aria-labelledby="status-title">
+      <h2 class="card-section__title" id="status-title">Where it stands</h2>
+      <p class="card-section__lead">About 40% complete, as of December 2026. Nothing has run on real hardware yet, so the numbers on this page come from simulation and datasheets.</p>
+      <div class="versions">
+        <section class="version" aria-labelledby="s-done">
+          <h3 class="version__title" id="s-done">Done so far</h3>
+          <ul class="notes-list">
+            <li>Schematic, antenna, layout and artwork</li>
+            <li>Simulations of power, crosstalk and emissions</li>
+            <li>First version of the firmware, with all four patterns</li>
+            <li>First prototype ordered</li>
+          </ul>
+        </section>
+        <section class="version" aria-labelledby="s-next">
+          <h3 class="version__title" id="s-next">Still to do</h3>
+          <ul class="notes-list">
+            <li>Bring up the prototype and measure the antenna’s tuning</li>
+            <li>Test the power and brightness on several phones</li>
+            <li>Compare LED options and pick one</li>
+            <li>Make a tap open this website, too</li>
+            <li>Build the programming clip and order a full batch</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="talk" aria-labelledby="talk-title">
+      <h2 class="talk__title" id="talk-title">Do you want one of these?</h2>
+      <p class="talk__text">Me too!!!</p>
+      <div class="talk__actions">
+        <a class="button" href="mailto:skylar.denno@gmail.com?subject=Your%20NFC%20business%20card">Email me</a>
+        <a class="button button--quiet" href="https://github.com/skylar-slideshows/nfc_business_card" target="_blank" rel="noopener">See the project on GitHub</a>
+      </div>
+    </section>
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /business-card/<br><span>File:</span> business-card/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> NFC-powered business card</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by your phone</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the portfolio</a>
+  </footer>
+</body>
+</html>

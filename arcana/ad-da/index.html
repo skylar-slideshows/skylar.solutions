@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AD/DA card | Arcana System | Skylar Denno</title>
+  <meta name="description" content="The AD/DA card of the Arcana System: 16 channels in and 16 out over USB, on one plug-in board. In design, not built yet.">
+  <link rel="canonical" href="https://skylar.solutions/arcana/ad-da/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ece8fa">
+
+  <!-- Apply the saved (or system) theme before first paint -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <!-- Link previews (LinkedIn, iMessage, Slack...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skylar.solutions/arcana/ad-da/">
+  <meta property="og:site_name" content="Skylar Denno">
+  <meta property="og:title" content="AD/DA card">
+  <meta property="og:description" content="The AD/DA card of the Arcana System: 16 channels in and 16 out over USB, on one plug-in board. In design, not built yet.">
+  <meta property="og:image" content="https://skylar.solutions/assets/img/arcana-adda.jpg">
+  <meta property="og:image:alt" content="3D render of the black AD/DA card">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Recursive:wght,CASL,MONO@300..1000,0..1,0..1&display=swap">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/tracker.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/arcana.css?v=20261222d">
+  <script src="../../assets/site.js?v=20261222d" defer></script>
+  <script src="../../assets/board-viewer.js?v=20261222d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-header__home" href="../../">Skylar Denno</a>
+    <div class="site-header__end">
+      <a href="mailto:skylar.denno@gmail.com">Email me</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="theme-switch__thumb" aria-hidden="true">
+          <svg class="theme-switch__icon theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-switch__icon theme-switch__moon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawn as schematic sheet "/arcana/ad-da/" -->
+  <main class="sheet article" id="main">
+    <div class="sheet-frame" aria-hidden="true"></div>
+
+    <header class="article__intro">
+      <p class="crumbs"><a href="../">Arcana System</a></p>
+      <h1 class="article__title">AD/DA card</h1>
+      <p class="article__meta">Sixteen channels in and out of the rack over one USB cable</p>
+    </header>
+
+    <!-- Interactive 3D model (assets/board-viewer.js) -->
+    <figure class="board-figure board-figure--solo">
+      <div class="board-viewer" data-board-viewer data-src="../../assets/models/arcana-adda.bin?v=20261230a"
+           data-azimuth="0.3" data-elevation="0.85" data-zoom="1.1">
+        <img class="board-viewer__poster" src="../../assets/img/arcana-adda.jpg" width="1600" height="900" alt="3D render of the AD/DA card: a long, narrow black circuit board with a large square processor in the middle, rows of small chips toward both ends and gold pin headers underneath">
+        <canvas class="board-viewer__canvas" tabindex="0" role="img"
+                aria-label="Interactive 3D model of the AD/DA card. Arrow keys rotate, Shift with arrows pans, plus and minus zoom, 0 resets the view."></canvas>
+        <p class="board-viewer__status" data-viewer-status role="status" hidden></p>
+        <button class="board-viewer__reset" type="button" data-viewer-reset hidden>Reset view</button>
+      </div>
+      <figcaption class="board-figure__caption">Built from the board’s own layout file. Turn it over to see the three headers that plug into the motherboard. Copper traces are left out. Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.</figcaption>
+      <p class="board-credit">The PCB pictured above was designed by Skylar Denno. Its routing is almost finished. It has not been built or tested yet.</p>
+    </figure>
+
+    <section class="card-section" aria-labelledby="what-title">
+      <h2 class="card-section__title" id="what-title">What it does</h2>
+      <p class="card-section__lead">A computer works with audio as numbers, and the effect cards work with it as voltage. This card converts between the two, in both directions, for all 16 slots at once. Dashed lines are the clock.</p>
+      <figure class="schematic">
+        <svg class="sch" viewBox="0 0 1100 410" role="img" aria-labelledby="sch-t9 sch-d9"><title id="sch-t9">How audio moves through the AD/DA card</title><desc id="sch-d9">Audio arrives from the computer over USB, or over ADAT, and enters a USB audio processor. The processor feeds two eight-channel DACs. Output amplifiers bring the signals up to studio level and send one to each of the sixteen card slots. The output of each slot returns through input amplifiers and two eight-channel ADCs to the processor. A clock section times the processor and all the converters.</desc><defs><marker id="sch-arrow-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><text class="sch-s" x="535" y="26" text-anchor="middle">AD/DA CARD</text><rect class="sch-off" x="160" y="40" width="750" height="355" rx="14"/><rect class="sch-p" x="190" y="80" width="190" height="200" rx="10"/><text class="sch-t" x="285" y="167" text-anchor="middle">Audio processor</text><text class="sch-s" x="285" y="185" text-anchor="middle">talks USB</text><text class="sch-s" x="285" y="203" text-anchor="middle">to the computer</text><rect class="sch-p" x="190" y="325" width="190" height="52" rx="10"/><text class="sch-t" x="285" y="356" text-anchor="middle">Clocks</text><rect class="sch-p" x="460" y="80" width="160" height="70" rx="10"/><text class="sch-t" x="540" y="111" text-anchor="middle">2 DACs</text><text class="sch-s" x="540" y="129" text-anchor="middle">8 channels each</text><rect class="sch-p" x="710" y="80" width="170" height="70" rx="10"/><text class="sch-t" x="795" y="111" text-anchor="middle">Output amps</text><text class="sch-s" x="795" y="129" text-anchor="middle">up to studio level</text><rect class="sch-p" x="460" y="210" width="160" height="70" rx="10"/><text class="sch-t" x="540" y="241" text-anchor="middle">2 ADCs</text><text class="sch-s" x="540" y="259" text-anchor="middle">8 channels each</text><rect class="sch-p" x="710" y="210" width="170" height="70" rx="10"/><text class="sch-t" x="795" y="241" text-anchor="middle">Input amps</text><text class="sch-s" x="795" y="259" text-anchor="middle">down to ADC level</text><rect class="sch-p" x="970" y="60" width="110" height="240" rx="10"/><text class="sch-t" x="1025" y="167" text-anchor="middle">16 slots</text><text class="sch-s" x="1025" y="185" text-anchor="middle">one in and</text><text class="sch-s" x="1025" y="203" text-anchor="middle">one out each</text><text class="sch-t" x="20" y="135">USB</text><text class="sch-t" x="20" y="235">ADAT</text><path class="sch-w" d="M76 130 L190 130" marker-end="url(#sch-arrow-9)" marker-start="url(#sch-arrow-9)"/><path class="sch-w" d="M76 230 L190 230" marker-end="url(#sch-arrow-9)" marker-start="url(#sch-arrow-9)"/><path class="sch-w" d="M380 115 L460 115" marker-end="url(#sch-arrow-9)"/><path class="sch-w" d="M620 115 L710 115" marker-end="url(#sch-arrow-9)"/><path class="sch-w" d="M880 115 L970 115" marker-end="url(#sch-arrow-9)"/><path class="sch-w" d="M970 245 L880 245" marker-end="url(#sch-arrow-9)"/><path class="sch-w" d="M710 245 L620 245" marker-end="url(#sch-arrow-9)"/><path class="sch-w" d="M460 245 L380 245" marker-end="url(#sch-arrow-9)"/><path class="sch-cv" d="M285 325 L285 282" marker-end="url(#sch-arrow-9)"/><path class="sch-cv" d="M380 351 L660 351 L660 180 L540 180"/><path class="sch-cv" d="M540 180 L540 152" marker-end="url(#sch-arrow-9)"/><path class="sch-cv" d="M540 180 L540 208" marker-end="url(#sch-arrow-9)"/><text class="sch-s" x="470" y="341" text-anchor="middle">one shared clock</text></svg>
+      </figure>
+      <ul class="notes-list">
+        <li>A <strong>digital-to-analog converter (DAC)</strong> turns the track’s audio into a voltage for the effect card. An <strong>analog-to-digital converter (ADC)</strong> turns the card’s output back into numbers.</li>
+        <li>Each slot has its own channel in each direction: channel 1 is slot 1, and so on up to 16.</li>
+        <li>To the computer, the rack is meant to appear as an audio interface with 16 inputs and 16 outputs.</li>
+        <li>This is what turns an MB-16 into an MB-16ADA. It plugs into its own sockets on the <a href="../motherboard/">motherboard</a>, so it doesn’t use up a card slot.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="notes-title">
+      <h2 class="card-section__title" id="notes-title">Design notes</h2>
+      <ul class="notes-list">
+        <li>The converters are split into two matching halves, one for slots 1 to 8 and one for slots 9 to 16. Each half has its own filtered analog supply.</li>
+        <li>Each ADC channel has an amplifier in front of it that measures a card’s output against that card’s own ground reference, so noise shared by both is meant to cancel.</li>
+        <li>Two oscillators cover the two families of sample rates, one for 44.1 kHz and its multiples and one for 48 kHz. Only one runs at a time.</li>
+        <li>When the rack has to follow another device over ADAT or word clock, the processor makes a clock locked to that device instead.</li>
+        <li>The outputs stay muted until the processor is running, to avoid sending a pop into the cards at power-up.</li>
+        <li>The card sits 11 mm above the motherboard on three pin headers. The design estimate is about 9 W of heat, which has to leave through the air and the header pins.</li>
+      </ul>
+    </section>
+
+    <section class="card-section" aria-labelledby="targets-title">
+      <h2 class="card-section__title" id="targets-title">Design targets</h2>
+      <p class="card-section__lead">These describe the design. None of them has been measured.</p>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Target</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Channels</th><td>16 in and 16 out, one pair per slot</td></tr>
+            <tr><th scope="row">Connections</th><td>USB, two ADAT inputs and two outputs, word clock in and out</td></tr>
+            <tr><th scope="row">Full-scale level</th><td>+18 dBu in both directions</td></tr>
+            <tr><th scope="row">Board</th><td>34 × 135.9 mm, 8 layers, about 620 parts on two sides</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">ADAT and word clock are wired as far as the motherboard. Their sockets on the back of the rack are still to be designed.</p>
+    </section>
+
+    <section class="card-section" aria-labelledby="status-title">
+      <h2 class="card-section__title" id="status-title">Where it stands</h2>
+      <ul class="notes-list">
+        <li>The circuit is drawn and every part is placed.</li>
+        <li>The routing is about 98% done: 1,437 of 1,473 connections. The 36 still open are mostly power, ground and slow control lines.</li>
+        <li>Next come those last connections and a full check before any boards are ordered.</li>
+      </ul>
+    </section>
+
+    <nav class="card-nav arcana-nav" aria-label="Arcana System pages">
+      <ul>
+        <li><a href="../">System overview</a></li>
+        <li><a href="../software/">Software</a></li>
+        <li><a href="../motherboard/">Motherboard</a></li>
+        <li><a href="../ad-da/" aria-current="page">AD/DA card</a></li>
+        <li><a href="../libra/">Libra EQ card</a></li>
+        <li><a href="../aquarius/">Aquarius color card</a></li>
+      </ul>
+    </nav>
+
+    <!-- Schematic title block. Update the date and rev when you change the page. -->
+    <footer class="title-block" aria-hidden="true">
+      <p class="title-block__wide"><span>Sheet:</span> /arcana/ad-da/<br><span>File:</span> arcana/ad-da/index.html</p>
+      <p class="title-block__wide title-block__title"><span>Title:</span> AD/DA card</p>
+      <p><span>Size:</span> Responsive</p>
+      <p><span>Date:</span> Dec 2026</p>
+      <p><span>Rev:</span> 01</p>
+      <p class="title-block__wide">Powered by curiosity</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <a href="../">Back to the Arcana System</a>
+  </footer>
+</body>
+</html>
